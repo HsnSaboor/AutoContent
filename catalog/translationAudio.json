@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T21:37:36.811Z",
+    "source": "Mualim-Quran app data",
+    "rules": "see scripts/build-catalog.ts"
+  },
+  "count": 40,
+  "items": [
+    {
+      "id": 8,
+      "label": "English - Sahih International",
+      "language": "English",
+      "name": "Sahih International",
+      "cdnSlug": "english-sahih",
+      "rank": 1
+    },
+    {
+      "id": 41,
+      "label": "Urdu - Syed Abul A'la Maududi",
+      "language": "Urdu",
+      "name": "Syed Abul A'la Maududi",
+      "cdnSlug": "urdu-maududi",
+      "rank": 2
+    },
+    {
+      "id": 12,
+      "label": "Indonesian - The Sabiq Company",
+      "language": "Indonesian",
+      "name": "The Sabiq Company",
+      "cdnSlug": "indonesian-the-sabiq-company",
+      "rank": 3
+    },
+    {
+      "id": 18,
+      "label": "Pashto - Rawwd Translation",
+      "language": "Pashto",
+      "name": "Rawwd Translation",
+      "cdnSlug": "pashto-rawwd-translation",
+      "rank": 4
+    },
+    {
+      "id": 25,
+      "label": "Punjabi - Roshan Kakar",
+      "language": "Punjabi",
+      "name": "Roshan Kakar",
+      "cdnSlug": "punjabi-roshan-kakar",
+      "rank": 5
+    },
+    {
+      "id": 28,
+      "label": "Sindhi - Taj Mehmood Amroti",
+      "language": "Sindhi",
+      "name": "Taj Mehmood Amroti",
+      "cdnSlug": "sindhi-amroti",
+      "rank": 6
+    },
+    {
+      "id": 9,
+      "label": "French - Muhammad Hamidullah",
+      "language": "French",
+      "name": "Muhammad Hamidullah",
+      "cdnSlug": "french-hamidullah",
+      "rank": 7
+    },
+    {
+      "id": 10,
+      "label": "German - Amir Zaidan",
+      "language": "German",
+      "name": "Amir Zaidan",
+      "cdnSlug": "german-amir-zaidan",
+      "rank": 8
+    },
+    {
+      "id": 26,
+      "label": "Russian - Unknown",
+      "language": "Russian",
+      "name": "Unknown",
+      "cdnSlug": "russian-unknown",
+      "rank": 9
+    },
+    {
+      "id": 6,
+      "label": "Chinese - Unknown",
+      "language": "Chinese",
+      "name": "Unknown",
+      "cdnSlug": "chinese-unknown",
+      "rank": 10
+    },
+    {
+      "id": 1,
+      "label": "Arabic - Abdullah Al-Asmari Commentary",
+      "language": "Arabic",
+      "name": "Abdullah Al-Asmari Commentary",
+      "cdnSlug": "arabic-abdullah-al-asmari-commentary",
+      "rank": 11
+    },
+    {
+      "id": 38,
+      "label": "Urdu - Muhammad Junagarhi",
+      "language": "Urdu",
+      "name": "Muhammad Junagarhi",
+      "cdnSlug": "urdu-junagarhi",
+      "rank": 12
+    },
+    {
+      "id": 37,
+      "label": "Urdu - Mufti Taqi Usmani",
+      "language": "Urdu",
+      "name": "Mufti Taqi Usmani",
+      "cdnSlug": "urdu-taqi-usmani",
+      "rank": 13
+    },
+    {
+      "id": 30,
+      "label": "Urdu - Ahmed Raza Khan Barelvi",
+      "language": "Urdu",
+      "name": "Ahmed Raza Khan Barelvi",
+      "cdnSlug": "urdu-ahmed-raza-khan-barelvi",
+      "rank": 14
+    },
+    {
+      "id": 31,
+      "label": "Urdu - Allama Ghulam Rasool Saeedi",
+      "language": "Urdu",
+      "name": "Allama Ghulam Rasool Saeedi",
+      "cdnSlug": "urdu-allama-ghulam-rasool-saeedi",
+      "rank": 15
+    },
+    {
+      "id": 33,
+      "label": "Urdu - Dr. Tahir-Ul-Qadri",
+      "language": "Urdu",
+      "name": "Dr. Tahir-Ul-Qadri",
+      "cdnSlug": "urdu-dr-tahir-ul-qadri",
+      "rank": 16
+    },
+    {
+      "id": 32,
+      "label": "Urdu - Dr. Tahir-Ul-Qadri (Tasleem Ahmed Sabri)",
+      "language": "Urdu",
+      "name": "Dr. Tahir-Ul-Qadri (Tasleem Ahmed Sabri)",
+      "cdnSlug": "urdu-dr-tahir-ul-qadri-tasleem-ahmed-sabri",
+      "rank": 17
+    },
+    {
+      "id": 34,
+      "label": "Urdu - Farhat Hashmi",
+      "language": "Urdu",
+      "name": "Farhat Hashmi",
+      "cdnSlug": "urdu-farhat-hashmi",
+      "rank": 18
+    },
+    {
+      "id": 35,
+      "label": "Urdu - Ilm Foundation",
+      "language": "Urdu",
+      "name": "Ilm Foundation",
+      "cdnSlug": "urdu-ilm-foundation",
+      "rank": 19
+    },
+    {
+      "id": 39,
+      "label": "Urdu - Nighat Hashmi",
+      "language": "Urdu",
+      "name": "Nighat Hashmi",
+      "cdnSlug": "urdu-nighat-hashmi",
+      "rank": 20
+    },
+    {
+      "id": 40,
+      "label": "Urdu - Shamshad Ali Khan (Fateh Muhammad Jalandahri)",
+      "language": "Urdu",
+      "name": "Shamshad Ali Khan (Fateh Muhammad Jalandahri)",
+      "cdnSlug": "urdu-shamshad-ali-khan-fateh-muhammad-jalandahri",
+      "rank": 21
+    },
+    {
+      "id": 19,
+      "label": "Persian - Fooladvand Hedayatfar",
+      "language": "Persian",
+      "name": "Fooladvand Hedayatfar",
+      "cdnSlug": "fooladvand-hedayatfar",
+      "rank": 22
+    },
+    {
+      "id": 20,
+      "label": "Persian - Makarem Kabiri",
+      "language": "Persian",
+      "name": "Makarem Kabiri",
+      "cdnSlug": "makarem-kabiri",
+      "rank": 23
+    },
+    {
+      "id": 21,
+      "label": "Persian - Shah Waliullah",
+      "language": "Persian",
+      "name": "Shah Waliullah",
+      "cdnSlug": "persian-shah-waliullah",
+      "rank": 24
+    },
+    {
+      "id": 7,
+      "label": "English - Abul A'la Maududi",
+      "language": "English",
+      "name": "Abul A'la Maududi",
+      "cdnSlug": "english-maududi",
+      "rank": 25
+    },
+    {
+      "id": 17,
+      "label": "Pashto - Maulana Muhammad Idrees",
+      "language": "Pashto",
+      "name": "Maulana Muhammad Idrees",
+      "cdnSlug": "pashto-maulana-muhammad-idrees",
+      "rank": 26
+    },
+    {
+      "id": 29,
+      "label": "Sindhi - Unknown",
+      "language": "Sindhi",
+      "name": "Unknown",
+      "cdnSlug": "sindhi-unknown",
+      "rank": 27
+    },
+    {
+      "id": 24,
+      "label": "Punjabi - Hadayat Ullah",
+      "language": "Punjabi",
+      "name": "Hadayat Ullah",
+      "cdnSlug": "punjabi-hadayatullah",
+      "rank": 28
+    },
+    {
+      "id": 15,
+      "label": "Korean - Hamed Choi Young Kil",
+      "language": "Korean",
+      "name": "Hamed Choi Young Kil",
+      "cdnSlug": "korean-hamed-choi-young-kil",
+      "rank": 29
+    },
+    {
+      "id": 13,
+      "label": "Italian - Hamza Roberto Piccardo",
+      "language": "Italian",
+      "name": "Hamza Roberto Piccardo",
+      "cdnSlug": "italian-hamza-roberto-piccardo",
+      "rank": 30
+    },
+    {
+      "id": 22,
+      "label": "Portuguese - Helmi Nasr",
+      "language": "Portuguese",
+      "name": "Helmi Nasr",
+      "cdnSlug": "portuguese-helmi-nasr",
+      "rank": 31
+    },
+    {
+      "id": 5,
+      "label": "Bosnian - Besim Korkut",
+      "language": "Bosnian",
+      "name": "Besim Korkut",
+      "cdnSlug": "bosnian-besim-korkut",
+      "rank": 32
+    },
+    {
+      "id": 2,
+      "label": "Azerbaijani - Alikhan Musayev",
+      "language": "Azerbaijani",
+      "name": "Alikhan Musayev",
+      "cdnSlug": "azerbaijani-alikhan-musayev",
+      "rank": 33
+    },
+    {
+      "id": 11,
+      "label": "Gojri - Abid Hussain",
+      "language": "Gojri",
+      "name": "Abid Hussain",
+      "cdnSlug": "gojri-abid-hussain-rehmani",
+      "rank": 34
+    },
+    {
+      "id": 14,
+      "label": "Kashmiri - Maqbool Subhani",
+      "language": "Kashmiri",
+      "name": "Maqbool Subhani",
+      "cdnSlug": "kashmiri-maqbool-subhani",
+      "rank": 35
+    },
+    {
+      "id": 16,
+      "label": "Marathi - Unknown",
+      "language": "Marathi",
+      "name": "Unknown",
+      "cdnSlug": "marathi-unknown",
+      "rank": 36
+    },
+    {
+      "id": 23,
+      "label": "Potohari - Raja Sharif Shaad",
+      "language": "Potohari",
+      "name": "Raja Sharif Shaad",
+      "cdnSlug": "potohari-raja-sharif-shaad",
+      "rank": 37
+    },
+    {
+      "id": 27,
+      "label": "Seraiki - Dr. Mehr Abdul Haq",
+      "language": "Seraiki",
+      "name": "Dr. Mehr Abdul Haq",
+      "cdnSlug": "seraiki-dr-mehr-abdul-haq",
+      "rank": 38
+    },
+    {
+      "id": 3,
+      "label": "Balochi - Qazi Abdul Samad Sarbazi",
+      "language": "Balochi",
+      "name": "Qazi Abdul Samad Sarbazi",
+      "cdnSlug": "balochi-qazi-abdul-samad-sarbazi",
+      "rank": 39
+    },
+    {
+      "id": 4,
+      "label": "Bangali - Sharif Bayzid",
+      "language": "Bangali",
+      "name": "Sharif Bayzid",
+      "cdnSlug": "bangali-sharif-bayzid",
+      "rank": 40
+    }
+  ]
+}

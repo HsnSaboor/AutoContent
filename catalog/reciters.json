@@ -1,0 +1,1026 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T21:37:36.811Z",
+    "source": "Mualim-Quran app data",
+    "rules": "see scripts/build-catalog.ts"
+  },
+  "count": 127,
+  "items": [
+    {
+      "id": 1,
+      "name": "Mishari Rashid Al-Afasy",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mishari-rashid-al-afasy-murattal",
+      "rank": 1
+    },
+    {
+      "id": 6,
+      "name": "Ahmad Al-Nufais",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmad-alnufais-murattal",
+      "rank": 2
+    },
+    {
+      "id": 2,
+      "name": "Abdul Rahman Al-Sudais",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdul-rahman-al-sudais-murattal",
+      "rank": 3
+    },
+    {
+      "id": 4,
+      "name": "Maher Al-Muaiqly",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "maher-al-muaiqly-murattal",
+      "rank": 4
+    },
+    {
+      "id": 3,
+      "name": "Saud Al-Shuraim",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "saud-al-shuraim-murattal",
+      "rank": 5
+    },
+    {
+      "id": 5,
+      "name": "Saad Al-Ghamdi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "saad-al-ghamdi-murattal",
+      "rank": 6
+    },
+    {
+      "id": 11,
+      "name": "Yasser Al-Dosari",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "yasser-al-dosari-murattal",
+      "rank": 7
+    },
+    {
+      "id": 22,
+      "name": "Muhammad Siddiq Al-Minshawi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-siddiq-al-minshawi-murattal",
+      "rank": 8
+    },
+    {
+      "id": 17,
+      "name": "Abdul Basit Abdul Samad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdul-basit-abdul-samad-murattal",
+      "rank": 9
+    },
+    {
+      "id": 16,
+      "name": "Abdul Basit Abdul Samad",
+      "style": "Mujawwad",
+      "category": "Mujawwad",
+      "cdnSlug": "abdul-basit-abdul-samad-mujawwad",
+      "rank": 10
+    },
+    {
+      "id": 18,
+      "name": "Mahmoud Khalil Al-Husary",
+      "style": "Murattal",
+      "category": "Muallim",
+      "cdnSlug": "mahmoud-khalil-al-husary-murattal",
+      "rank": 11
+    },
+    {
+      "id": 20,
+      "name": "Mahmoud Khalil Al-Husary",
+      "style": "Murattal V2",
+      "category": "Murattal",
+      "cdnSlug": "mahmoud-khalil-al-husary-murattal",
+      "rank": 12
+    },
+    {
+      "id": 19,
+      "name": "Mahmoud Khalil Al-Husary",
+      "style": "Mujawwad",
+      "category": "Mujawwad",
+      "cdnSlug": "mahmoud-khalil-al-husary-mujawwad",
+      "rank": 13
+    },
+    {
+      "id": 9,
+      "name": "Bandar Baleela",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "bandar-baleela-murattal",
+      "rank": 14
+    },
+    {
+      "id": 27,
+      "name": "Abu Bakr Al-Shatri",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abu-bakr-al-shatri-murattal",
+      "rank": 15
+    },
+    {
+      "id": 25,
+      "name": "Raad Mohammad Al-Kurdi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "raad-mohammad-al-kurdi-murattal",
+      "rank": 16
+    },
+    {
+      "id": 85,
+      "name": "Fares Abbad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "fares-abbad-murattal",
+      "rank": 17
+    },
+    {
+      "id": 99,
+      "name": "Mohamed Ayoub",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohamed-ayoub-murattal",
+      "rank": 18
+    },
+    {
+      "id": 28,
+      "name": "Ahmed ibn Ali Al-Ajmy",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-ibn-ali-al-ajmy-murattal",
+      "rank": 19
+    },
+    {
+      "id": 32,
+      "name": "Idris Abkar",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "idris-abkar-murattal",
+      "rank": 20
+    },
+    {
+      "id": 7,
+      "name": "Khalid Al-Jalil",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "khalid-al-jalil-murattal",
+      "rank": 21
+    },
+    {
+      "id": 24,
+      "name": "Hani Ar-Rifai",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "hani-ar-rifai-murattal",
+      "rank": 22
+    },
+    {
+      "id": 112,
+      "name": "Nasser Al Qatami",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "nasser-al-qatami-murattal",
+      "rank": 23
+    },
+    {
+      "id": 76,
+      "name": "Ali Abdur-Rahman al-Huthaify",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ali-abdur-rahman-al-huthaify-murattal",
+      "rank": 24
+    },
+    {
+      "id": 23,
+      "name": "Mohamed Al-Tablawi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohamed-al-tablawi-murattal",
+      "rank": 25
+    },
+    {
+      "id": 26,
+      "name": "Ayman Suwaid",
+      "style": "Muallim",
+      "category": "Muallim",
+      "cdnSlug": "ayman-suwaid-muallim",
+      "rank": 26
+    },
+    {
+      "id": 10,
+      "name": "Abdullah Hamad Abu Sharida",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-hamad-abu-sharida-murattal",
+      "rank": 27
+    },
+    {
+      "id": 13,
+      "name": "Badr Al-Turki",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "badr-al-turki-murattal",
+      "rank": 28
+    },
+    {
+      "id": 14,
+      "name": "Muhammad Al-Luhaidan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-al-luhaidan-murattal",
+      "rank": 29
+    },
+    {
+      "id": 15,
+      "name": "Nabil Ar-Rifai",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "nabil-ar-rifai-murattal",
+      "rank": 30
+    },
+    {
+      "id": 29,
+      "name": "Alijon Qari",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "alijon-qari-murattal",
+      "rank": 31
+    },
+    {
+      "id": 30,
+      "name": "Fatih Seferagic",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "fatih-seferagic-murattal",
+      "rank": 32
+    },
+    {
+      "id": 31,
+      "name": "Alzain Mohammad Ahmad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "alzain-mohammad-ahmad-murattal",
+      "rank": 33
+    },
+    {
+      "id": 34,
+      "name": "Hady Toure",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "hade-toure-murattal",
+      "rank": 34
+    },
+    {
+      "id": 12,
+      "name": "Tawfeeq bin Saeed As-Sawaaigh",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "tawfeeq-bin-saeed-as-sawaaigh-murattal",
+      "rank": 35
+    },
+    {
+      "id": 98,
+      "name": "Mansour Al Salmi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mansour-al-salmi-murattal",
+      "rank": 36
+    },
+    {
+      "id": 108,
+      "name": "Muhammad Jibreel",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-jibreel-murattal",
+      "rank": 37
+    },
+    {
+      "id": 120,
+      "name": "Salah al-Budair",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "salah-al-budair-murattal",
+      "rank": 38
+    },
+    {
+      "id": 121,
+      "name": "Salah Bukhatir",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "salah-bukhatir-murattal",
+      "rank": 39
+    },
+    {
+      "id": 36,
+      "name": "Noreen Muhammad Siddiq",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "noreen-muhammad-siddiq-murattal",
+      "rank": 40
+    },
+    {
+      "id": 113,
+      "name": "Okasha Kameny",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "okasha-kameny-murattal",
+      "rank": 41
+    },
+    {
+      "id": 49,
+      "name": "Abdullah Ali Jabir",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-ali-jabir-murattal",
+      "rank": 42
+    },
+    {
+      "id": 106,
+      "name": "Muhammad Al Ghazali",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-al-ghazali-murattal",
+      "rank": 43
+    },
+    {
+      "id": 100,
+      "name": "Mohamed Ellhidan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohamed-ellhidan-murattal",
+      "rank": 44
+    },
+    {
+      "id": 60,
+      "name": "Adel Kalbani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "adel-kalbani-murattal",
+      "rank": 45
+    },
+    {
+      "id": 96,
+      "name": "Khalid al-Qahtani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "khalid-al-qahtani-murattal",
+      "rank": 46
+    },
+    {
+      "id": 54,
+      "name": "AbdulMuhsin al-Qasim",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulmuhsin-al-qasim-murattal",
+      "rank": 47
+    },
+    {
+      "id": 94,
+      "name": "Imams of Al Masjid Al Haram",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "immas-of-al-masjed-al-haram-murattal",
+      "rank": 48
+    },
+    {
+      "id": 50,
+      "name": "Abdullah Awad al-Juhani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-awad-al-juhani-murattal",
+      "rank": 49
+    },
+    {
+      "id": 51,
+      "name": "Abdullah Basfar",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-basfar-murattal",
+      "rank": 50
+    },
+    {
+      "id": 84,
+      "name": "Faisal Alhajri",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "faisal-alhajri-murattal",
+      "rank": 51
+    },
+    {
+      "id": 87,
+      "name": "Haitham Al Dukhin",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "haitham-al-dukhin-murattal",
+      "rank": 52
+    },
+    {
+      "id": 88,
+      "name": "Haitham Al Jadaani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "haitham-al-jadaani-murattal",
+      "rank": 53
+    },
+    {
+      "id": 114,
+      "name": "Osama Al-Safi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "osama-al-safi-murattal",
+      "rank": 54
+    },
+    {
+      "id": 125,
+      "name": "Youssef Al Aidarous",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "youssef-al-aidarous-murattal",
+      "rank": 55
+    },
+    {
+      "id": 119,
+      "name": "Sahl Yasin",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "sahl-yasin-murattal",
+      "rank": 56
+    },
+    {
+      "id": 107,
+      "name": "Muhammad Hassan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-hassan-murattal",
+      "rank": 57
+    },
+    {
+      "id": 104,
+      "name": "Mostafa Ismaeel",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mostafa-ismaeel-murattal",
+      "rank": 58
+    },
+    {
+      "id": 81,
+      "name": "Asim Al Luhaidan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "asim-al-luhaidan-murattal",
+      "rank": 59
+    },
+    {
+      "id": 37,
+      "name": "Abdallah Abdal",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdallah-abdal-murattal",
+      "rank": 60
+    },
+    {
+      "id": 39,
+      "name": "Abdul Rashid Sufi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdul-rashid-sufi-murattal",
+      "rank": 61
+    },
+    {
+      "id": 38,
+      "name": "Abdul-Munim Abdul-Mubdi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdul-munim-abdul-mubdi-murattal",
+      "rank": 62
+    },
+    {
+      "id": 40,
+      "name": "AbdulAzeez al-Ahmad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulazeez-al-ahmad-murattal",
+      "rank": 63
+    },
+    {
+      "id": 41,
+      "name": "Abdulaziz bin Saleh al-Zahrani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulaziz-bin-saleh-al-zahrani-murattal",
+      "rank": 64
+    },
+    {
+      "id": 42,
+      "name": "Abdulbadi Ghailan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulbadi-ghailan-murattal",
+      "rank": 65
+    },
+    {
+      "id": 43,
+      "name": "AbdulBari ath-Thubaity",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulbari-ath-thubaity-murattal",
+      "rank": 66
+    },
+    {
+      "id": 44,
+      "name": "AbdulBaset AbdulSamad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulbaset-abdulsamad-warsh",
+      "rank": 67
+    },
+    {
+      "id": 45,
+      "name": "AbdulKareem Al Hazmi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulkareem-al-hazmi-murattal",
+      "rank": 68
+    },
+    {
+      "id": 46,
+      "name": "Abdullah Al Buaijan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-al-buaijan-murattal",
+      "rank": 69
+    },
+    {
+      "id": 47,
+      "name": "Abdullah Al Musa",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-al-musa-murattal",
+      "rank": 70
+    },
+    {
+      "id": 48,
+      "name": "Abdullah Al Qarafi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-al-qarafi-murattal",
+      "rank": 71
+    },
+    {
+      "id": 52,
+      "name": "Abdullah Khayat",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-khayat-murattal",
+      "rank": 72
+    },
+    {
+      "id": 53,
+      "name": "Abdullah Matroud",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdullah-matroud-murattal",
+      "rank": 73
+    },
+    {
+      "id": 55,
+      "name": "Abdulrahman al-Shahat",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulrahman-al-shahat-murattal",
+      "rank": 74
+    },
+    {
+      "id": 56,
+      "name": "Abdulrahman Al-Zawawi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulrahman-al-zawawi-murattal",
+      "rank": 75
+    },
+    {
+      "id": 57,
+      "name": "AbdulWadud Haneef",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdulwadud-haneef-murattal",
+      "rank": 76
+    },
+    {
+      "id": 58,
+      "name": "Abdur-Rashid Sufi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "abdur-rashid-sufi-murattal",
+      "rank": 77
+    },
+    {
+      "id": 59,
+      "name": "Abdur-Razaq bin Abtan al-Dulaimi",
+      "style": "Mujawwad",
+      "category": "Mujawwad",
+      "cdnSlug": "abdur-razaq-bin-abtan-al-dulaimi-mujawwad",
+      "rank": 78
+    },
+    {
+      "id": 61,
+      "name": "Ahmad Nauina",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmad-nauina-murattal",
+      "rank": 79
+    },
+    {
+      "id": 62,
+      "name": "Ahmed Abdel Razeq Nasr",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-abdel-razeq-nasr-murattal",
+      "rank": 80
+    },
+    {
+      "id": 127,
+      "name": "Ahmed Abdelhamid Tahoun",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-abdelhamid-tahoun-murattal",
+      "rank": 81
+    },
+    {
+      "id": 63,
+      "name": "Ahmed Al Haddad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-al-haddad-murattal",
+      "rank": 82
+    },
+    {
+      "id": 64,
+      "name": "Ahmed Al Maasrawi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-al-maasrawi-murattal",
+      "rank": 83
+    },
+    {
+      "id": 66,
+      "name": "Ahmed Al Shafi’i",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-al-shafii-murattal",
+      "rank": 84
+    },
+    {
+      "id": 65,
+      "name": "Ahmed Al-Ruzaiqi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-al-ruzaiqi-murattal",
+      "rank": 85
+    },
+    {
+      "id": 67,
+      "name": "Ahmed bin Talib Hamid",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-bin-talib-hamid-murattal",
+      "rank": 86
+    },
+    {
+      "id": 68,
+      "name": "Ahmed Diban",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-diban-murattal",
+      "rank": 87
+    },
+    {
+      "id": 69,
+      "name": "Ahmed El Batal",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-el-batal-murattal",
+      "rank": 88
+    },
+    {
+      "id": 70,
+      "name": "Ahmed Kaseb",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-kaseb-murattal",
+      "rank": 89
+    },
+    {
+      "id": 71,
+      "name": "Ahmed Tamim Al-Maraghi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ahmed-tamim-al-maraghi-murattal",
+      "rank": 90
+    },
+    {
+      "id": 72,
+      "name": "Akram Al-Alaqmi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "akram-al-alaqmi-murattal",
+      "rank": 91
+    },
+    {
+      "id": 74,
+      "name": "Al Shahat Muhammad Anwar",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "al-shahat-muhammad-anwar-murattal",
+      "rank": 92
+    },
+    {
+      "id": 73,
+      "name": "Al-Hussayni Al-Azazy",
+      "style": "Muallim",
+      "category": "Muallim",
+      "cdnSlug": "al-hussayni-al-azazy-children-murattal",
+      "rank": 93
+    },
+    {
+      "id": 75,
+      "name": "Alaa Aql",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "alaa-aql-murattal",
+      "rank": 94
+    },
+    {
+      "id": 77,
+      "name": "Ali Hajjaj Alsouasi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ali-hajjaj-alsouasi-murattal",
+      "rank": 95
+    },
+    {
+      "id": 78,
+      "name": "Amer Al Kazemi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "amer-al-kazemi-murattal",
+      "rank": 96
+    },
+    {
+      "id": 79,
+      "name": "Antar Said Muslim",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "antar-said-muslim-murattal",
+      "rank": 97
+    },
+    {
+      "id": 80,
+      "name": "Asim Abdul Aleem",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "asim-abdul-aleem-murattal",
+      "rank": 98
+    },
+    {
+      "id": 82,
+      "name": "Aziz Alili",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "aziz-alili-murattal",
+      "rank": 99
+    },
+    {
+      "id": 83,
+      "name": "Elias Hagari",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "elias-hagari-murattal",
+      "rank": 100
+    },
+    {
+      "id": 86,
+      "name": "Farman Shawani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "farman-shawani-murattal",
+      "rank": 101
+    },
+    {
+      "id": 89,
+      "name": "Hamad Sinan",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "hamad-sinan-murattal",
+      "rank": 102
+    },
+    {
+      "id": 90,
+      "name": "Hamed Shaker Najad",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "hamed-shaker-najad-murattal",
+      "rank": 103
+    },
+    {
+      "id": 91,
+      "name": "Hassan Al Wajdi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "hassan-al-wajdi-murattal",
+      "rank": 104
+    },
+    {
+      "id": 92,
+      "name": "Ibrahim Al Akhdar",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "ibrahim-al-akhdar-murattal",
+      "rank": 105
+    },
+    {
+      "id": 93,
+      "name": "Imad Zuhair Hafez",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "imad-zuhair-hafez-murattal",
+      "rank": 106
+    },
+    {
+      "id": 95,
+      "name": "Islam Othman",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "islam-othman-murattal",
+      "rank": 107
+    },
+    {
+      "id": 8,
+      "name": "Khalifa Al-Tunaiji",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "khalifa-al-tunaiji-murattal",
+      "rank": 108
+    },
+    {
+      "id": 97,
+      "name": "Mahmood Ali Al-Bana",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mahmood-ali-al-bana-murattal",
+      "rank": 109
+    },
+    {
+      "id": 35,
+      "name": "Mahmoud Husary",
+      "style": "Muallim",
+      "category": "Muallim",
+      "cdnSlug": "mahmoud-khalil-al-husary-mualim",
+      "rank": 110
+    },
+    {
+      "id": 101,
+      "name": "Mohamed Salem Ould Zine",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohamed-salem-ould-zine-murattal",
+      "rank": 111
+    },
+    {
+      "id": 102,
+      "name": "Mohammad Ismaeel Al-Muqaddim",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohammad-ismaeel-al-muqaddim-murattal",
+      "rank": 112
+    },
+    {
+      "id": 103,
+      "name": "Mohammed Alfaqih",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mohammed-alfaqih-murattal",
+      "rank": 113
+    },
+    {
+      "id": 105,
+      "name": "Muhammad Abdul-Kareem",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-abdul-kareem-murattal",
+      "rank": 114
+    },
+    {
+      "id": 21,
+      "name": "Muhammad Siddiq Al-Minshawi",
+      "style": "Kids",
+      "category": "Kids Repeat",
+      "cdnSlug": "muhammad-siddiq-al-minshawi-kids",
+      "rank": 115
+    },
+    {
+      "id": 109,
+      "name": "Muhammad Sulaiman Patel",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "muhammad-sulaiman-patel-murattal",
+      "rank": 116
+    },
+    {
+      "id": 110,
+      "name": "Mukhtar Al-Hajj",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mukhtar-al-hajj-murattal",
+      "rank": 117
+    },
+    {
+      "id": 111,
+      "name": "Mustafa al-Azawi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "mustafa-al-azawi-murattal",
+      "rank": 118
+    },
+    {
+      "id": 115,
+      "name": "Osama Muhammad Abu Zaid",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "osama-muhammad-abu-zaid-murattal",
+      "rank": 119
+    },
+    {
+      "id": 116,
+      "name": "Peshawa Qadir al-Kurdi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "peshawa-qadir-al-kurdi-murattal",
+      "rank": 120
+    },
+    {
+      "id": 126,
+      "name": "Qari Bilal Muaz",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "qari-bilal-muaz-murattal",
+      "rank": 121
+    },
+    {
+      "id": 128,
+      "name": "Qari Khushi Muhammad Al-Azhari",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "qari-khushi-muhammad-al-azhari-murattal",
+      "rank": 122
+    },
+    {
+      "id": 117,
+      "name": "Rayyan Al-Muhaisani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "rayyan-al-muhaisani-murattal",
+      "rank": 123
+    },
+    {
+      "id": 118,
+      "name": "Sadaqat Ali",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "sadaqat-ali-murattal",
+      "rank": 124
+    },
+    {
+      "id": 122,
+      "name": "Salman Obaid Al Mutairi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "salman-obaid-al-mutairi-murattal",
+      "rank": 125
+    },
+    {
+      "id": 123,
+      "name": "Shaya Al Tamimi",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "shaya-al-tamimi-murattal",
+      "rank": 126
+    },
+    {
+      "id": 124,
+      "name": "Wadee Hammadi Al Yamani",
+      "style": "Murattal",
+      "category": "Murattal",
+      "cdnSlug": "wadee-hammadi-al-yamani-murattal",
+      "rank": 127
+    }
+  ]
+}

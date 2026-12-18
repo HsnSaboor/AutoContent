@@ -1,0 +1,2550 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T21:37:36.811Z",
+    "source": "Mualim-Quran app data",
+    "rules": "see scripts/build-catalog.ts"
+  },
+  "count": 318,
+  "items": [
+    {
+      "id": 160,
+      "name": "Saheeh International",
+      "language": "English",
+      "slug": "english-saheeh-international",
+      "hasAudio": true,
+      "rank": 1
+    },
+    {
+      "id": 93,
+      "name": "Syed Abul A'la Maududi",
+      "language": "Urdu",
+      "slug": "urdu-tafheem-ul-quran",
+      "hasAudio": true,
+      "rank": 2
+    },
+    {
+      "id": 252,
+      "name": "The Sabiq company",
+      "language": "Indonesian",
+      "slug": "indonesian-sabiq",
+      "hasAudio": true,
+      "rank": 3
+    },
+    {
+      "id": 115,
+      "name": "Muhiuddin Khan",
+      "language": "Bengali",
+      "slug": "bengali-muhiuddin-khan",
+      "hasAudio": true,
+      "rank": 4
+    },
+    {
+      "id": 87,
+      "name": "Diyanet Isleri",
+      "language": "Turkish",
+      "slug": "turkish-diyanet",
+      "hasAudio": false,
+      "rank": 5
+    },
+    {
+      "id": 184,
+      "name": "Jalal ad-Din al-Mahalli & Jalal ad-Din al-Suyuti",
+      "language": "Indonesian",
+      "slug": "indonesian-jalal-ad-din-al-mahalli",
+      "hasAudio": false,
+      "rank": 6
+    },
+    {
+      "id": 183,
+      "name": "King Fahad Complex",
+      "language": "Indonesian",
+      "slug": "indonesian-complex",
+      "hasAudio": false,
+      "rank": 7
+    },
+    {
+      "id": 185,
+      "name": "Muhammad Quraish Shihab",
+      "language": "Indonesian",
+      "slug": "indonesian-muhammadquraish",
+      "hasAudio": false,
+      "rank": 8
+    },
+    {
+      "id": 111,
+      "name": "Asseraj",
+      "language": "Arabic",
+      "slug": "arabic-asseraj",
+      "hasAudio": false,
+      "rank": 9
+    },
+    {
+      "id": 283,
+      "name": "Professor Abdur Rehman Tahir",
+      "language": "Arabic",
+      "slug": "arabic-abdur-rehman-tahir",
+      "hasAudio": false,
+      "rank": 10
+    },
+    {
+      "id": 7,
+      "name": "Rawai Al-bayan",
+      "language": "Bengali",
+      "slug": "bengali-rawai",
+      "hasAudio": true,
+      "rank": 11
+    },
+    {
+      "id": 6,
+      "name": "Sheikh Shahidullah Khan Madani",
+      "language": "Bengali",
+      "slug": "bengali-fathul-majid",
+      "hasAudio": true,
+      "rank": 12
+    },
+    {
+      "id": 8,
+      "name": "Taisirul Quran",
+      "language": "Bengali",
+      "slug": "bengali-taisirul",
+      "hasAudio": true,
+      "rank": 13
+    },
+    {
+      "id": 116,
+      "name": "Darussalaam Publication",
+      "language": "Bengali",
+      "slug": "bengali-mujibur-rahman",
+      "hasAudio": false,
+      "rank": 14
+    },
+    {
+      "id": 113,
+      "name": "Dr. Abu Bakr Muhammad Zakaria",
+      "language": "Bengali",
+      "slug": "bengali-abu-bakr-muhammad-zakaria",
+      "hasAudio": false,
+      "rank": 15
+    },
+    {
+      "id": 114,
+      "name": "Mufti Muhammad Taqi Usmani",
+      "language": "Bengali",
+      "slug": "bengali-mufti-taqi-usmani",
+      "hasAudio": false,
+      "rank": 16
+    },
+    {
+      "id": 117,
+      "name": "Zohurul Hoque",
+      "language": "Bengali",
+      "slug": "bengali-zohurul-hoque",
+      "hasAudio": false,
+      "rank": 17
+    },
+    {
+      "id": 289,
+      "name": "Syed Abul A'la Maududi (Roman)",
+      "language": "Urdu",
+      "slug": "roman-urdu-maududi",
+      "hasAudio": false,
+      "rank": 18
+    },
+    {
+      "id": 240,
+      "name": "Mufti Muhammad Taqi Usmani",
+      "language": "Urdu",
+      "slug": "urdu-mufti-taqi-usmani",
+      "hasAudio": true,
+      "rank": 19
+    },
+    {
+      "id": 250,
+      "name": "Ahmed Raza Khan Barelvi",
+      "language": "Urdu",
+      "slug": "urdu-kanzul-iman",
+      "hasAudio": true,
+      "rank": 20
+    },
+    {
+      "id": 311,
+      "name": "Allama Ghulam Rasool Saeedi",
+      "language": "Urdu",
+      "slug": "urdu-tibyan",
+      "hasAudio": true,
+      "rank": 21
+    },
+    {
+      "id": 313,
+      "name": "Dr. Nighat Hashmi",
+      "language": "Urdu",
+      "slug": "urdu-nighat-hashmi",
+      "hasAudio": true,
+      "rank": 22
+    },
+    {
+      "id": 249,
+      "name": "Dr. Tahir ul Qadri",
+      "language": "Urdu",
+      "slug": "urdu-tahir-ul-qadri",
+      "hasAudio": true,
+      "rank": 23
+    },
+    {
+      "id": 91,
+      "name": "Fatah Muhammad Jalandhari",
+      "language": "Urdu",
+      "slug": "urdu-jalandhari",
+      "hasAudio": true,
+      "rank": 24
+    },
+    {
+      "id": 314,
+      "name": "Ilm Foundation (Mutafiqqa)",
+      "language": "Urdu",
+      "slug": "urdu-mutafiqqa",
+      "hasAudio": true,
+      "rank": 25
+    },
+    {
+      "id": 92,
+      "name": "Maulana Muhammad Junagarhi",
+      "language": "Urdu",
+      "slug": "urdu-junagarhi",
+      "hasAudio": true,
+      "rank": 26
+    },
+    {
+      "id": 305,
+      "name": "Ahmed Ali",
+      "language": "Urdu",
+      "slug": "urdu-ahmed-ali",
+      "hasAudio": false,
+      "rank": 27
+    },
+    {
+      "id": 255,
+      "name": "Dr. Hasan Rizvi",
+      "language": "Urdu",
+      "slug": "urdu-hassan-rizvi",
+      "hasAudio": false,
+      "rank": 28
+    },
+    {
+      "id": 90,
+      "name": "Dr. Israr Ahmad",
+      "language": "Urdu",
+      "slug": "urdu-israr",
+      "hasAudio": false,
+      "rank": 29
+    },
+    {
+      "id": 293,
+      "name": "Dr. Muhammad Tahir Mustafa",
+      "language": "Urdu",
+      "slug": "urdu-muhammad-tahir-mustafa",
+      "hasAudio": false,
+      "rank": 30
+    },
+    {
+      "id": 294,
+      "name": "Dr. Usman",
+      "language": "Urdu",
+      "slug": "urdu-dr-usman",
+      "hasAudio": false,
+      "rank": 31
+    },
+    {
+      "id": 288,
+      "name": "Fateh Muhammad Jalandhry (Roman)",
+      "language": "Urdu",
+      "slug": "roman-urdu-jalandhry",
+      "hasAudio": false,
+      "rank": 32
+    },
+    {
+      "id": 312,
+      "name": "Hafiz Abdus Salam",
+      "language": "Urdu",
+      "slug": "urdu-abdul-salam",
+      "hasAudio": false,
+      "rank": 33
+    },
+    {
+      "id": 241,
+      "name": "Mahmud Al Hasan",
+      "language": "Urdu",
+      "slug": "urdu-shaykh-al-hind-mahmud-al-hasan",
+      "hasAudio": false,
+      "rank": 34
+    },
+    {
+      "id": 292,
+      "name": "Maulana Amin Ahsan Islahi",
+      "language": "Urdu",
+      "slug": "urdu-amin-ahsan-islahi",
+      "hasAudio": false,
+      "rank": 35
+    },
+    {
+      "id": 97,
+      "name": "Maulana Wahiduddin Khan",
+      "language": "Urdu",
+      "slug": "urdu-wahiduddin",
+      "hasAudio": false,
+      "rank": 36
+    },
+    {
+      "id": 295,
+      "name": "Muhammad Hussain Najafi",
+      "language": "Urdu",
+      "slug": "urdu-muhammad-hussain-najafi",
+      "hasAudio": false,
+      "rank": 37
+    },
+    {
+      "id": 256,
+      "name": "Pir Muhammad Karam Shah al-Azhari",
+      "language": "Urdu",
+      "slug": "urdu-pir-karam-shah",
+      "hasAudio": false,
+      "rank": 38
+    },
+    {
+      "id": 94,
+      "name": "Sayyid Ibrahim Qutb",
+      "language": "Urdu",
+      "slug": "urdu-qutb",
+      "hasAudio": false,
+      "rank": 39
+    },
+    {
+      "id": 296,
+      "name": "Shah Abdul Qadir",
+      "language": "Urdu",
+      "slug": "urdu-shah-abdul-qadir",
+      "hasAudio": false,
+      "rank": 40
+    },
+    {
+      "id": 297,
+      "name": "Shah Rafi ud Din",
+      "language": "Urdu",
+      "slug": "urdu-shah-rafi-ud-din",
+      "hasAudio": false,
+      "rank": 41
+    },
+    {
+      "id": 96,
+      "name": "Shaykh al-Hind Mahmud al-Hasan (with Tafsir E Usmani)",
+      "language": "Urdu",
+      "slug": "urdu-usmani",
+      "hasAudio": false,
+      "rank": 42
+    },
+    {
+      "id": 242,
+      "name": "Syed Zeeshan Haider Jawadi",
+      "language": "Urdu",
+      "slug": "urdu-zeeshan-jawadi",
+      "hasAudio": false,
+      "rank": 43
+    },
+    {
+      "id": 222,
+      "name": "Abdul Baki Gölpınarlı",
+      "language": "Turkish",
+      "slug": "turkish-abdulbakigolpin",
+      "hasAudio": false,
+      "rank": 44
+    },
+    {
+      "id": 237,
+      "name": "Abul A'la Maududi",
+      "language": "Turkish",
+      "slug": "turkish-tefhimulkuran",
+      "hasAudio": false,
+      "rank": 45
+    },
+    {
+      "id": 276,
+      "name": "Adem Ugur",
+      "language": "Turkish",
+      "slug": "turkish-ademugur",
+      "hasAudio": false,
+      "rank": 46
+    },
+    {
+      "id": 277,
+      "name": "Ali Bulac",
+      "language": "Turkish",
+      "slug": "turkish-alibulac",
+      "hasAudio": false,
+      "rank": 47
+    },
+    {
+      "id": 223,
+      "name": "Ali Fikri Yavuz",
+      "language": "Turkish",
+      "slug": "turkish-alifikriyavuz",
+      "hasAudio": false,
+      "rank": 48
+    },
+    {
+      "id": 224,
+      "name": "Celal Yıldırım",
+      "language": "Turkish",
+      "slug": "turkish-celalyldrm",
+      "hasAudio": false,
+      "rank": 49
+    },
+    {
+      "id": 258,
+      "name": "Dar Al-Salam Center",
+      "language": "Turkish",
+      "slug": "turkish-dar-al-salam",
+      "hasAudio": false,
+      "rank": 50
+    },
+    {
+      "id": 225,
+      "name": "Diyanet Vakfı",
+      "language": "Turkish",
+      "slug": "turkish-diyanetvakfi",
+      "hasAudio": false,
+      "rank": 51
+    },
+    {
+      "id": 226,
+      "name": "Edip Yüksel",
+      "language": "Turkish",
+      "slug": "turkish-edipyuksel",
+      "hasAudio": false,
+      "rank": 52
+    },
+    {
+      "id": 89,
+      "name": "Elmalili Hamdi Yazir",
+      "language": "Turkish",
+      "slug": "turkish-yazir",
+      "hasAudio": false,
+      "rank": 53
+    },
+    {
+      "id": 278,
+      "name": "Gultekin Onan",
+      "language": "Turkish",
+      "slug": "turkish-gultekinonan",
+      "hasAudio": false,
+      "rank": 54
+    },
+    {
+      "id": 228,
+      "name": "Hasan Basri Çantay",
+      "language": "Turkish",
+      "slug": "turkish-hasanbasricanta",
+      "hasAudio": false,
+      "rank": 55
+    },
+    {
+      "id": 229,
+      "name": "Ibn Kathir",
+      "language": "Turkish",
+      "slug": "turkish-ibnikesir",
+      "hasAudio": false,
+      "rank": 56
+    },
+    {
+      "id": 230,
+      "name": "İskender Ali Mihr",
+      "language": "Turkish",
+      "slug": "turkish-iskenderalimihr",
+      "hasAudio": false,
+      "rank": 57
+    },
+    {
+      "id": 281,
+      "name": "IslamHouse.com",
+      "language": "Turkish",
+      "slug": "turkish-wwwislamhouseco",
+      "hasAudio": false,
+      "rank": 58
+    },
+    {
+      "id": 279,
+      "name": "Latin Alphabet",
+      "language": "Turkish",
+      "slug": "turkish-latinalphabet",
+      "hasAudio": false,
+      "rank": 59
+    },
+    {
+      "id": 231,
+      "name": "Muhammed Esed",
+      "language": "Turkish",
+      "slug": "turkish-muhammedesed",
+      "hasAudio": false,
+      "rank": 60
+    },
+    {
+      "id": 280,
+      "name": "Muhammet Abay",
+      "language": "Turkish",
+      "slug": "turkish-muhammetabay",
+      "hasAudio": false,
+      "rank": 61
+    },
+    {
+      "id": 234,
+      "name": "Muslim Shahin",
+      "language": "Turkish",
+      "slug": "turkish-shahin",
+      "hasAudio": false,
+      "rank": 62
+    },
+    {
+      "id": 232,
+      "name": "Rowwad Translation Center",
+      "language": "Turkish",
+      "slug": "turkish-rowwad",
+      "hasAudio": false,
+      "rank": 63
+    },
+    {
+      "id": 233,
+      "name": "Şaban Piriş",
+      "language": "Turkish",
+      "slug": "turkish-sabanpiris",
+      "hasAudio": false,
+      "rank": 64
+    },
+    {
+      "id": 227,
+      "name": "Sayyid Qutb",
+      "language": "Turkish",
+      "slug": "turkish-fizilalilkuran",
+      "hasAudio": false,
+      "rank": 65
+    },
+    {
+      "id": 85,
+      "name": "Shaban Britch",
+      "language": "Turkish",
+      "slug": "turkish-britch",
+      "hasAudio": false,
+      "rank": 66
+    },
+    {
+      "id": 235,
+      "name": "Suat Yıldırım",
+      "language": "Turkish",
+      "slug": "turkish-suatyildirim",
+      "hasAudio": false,
+      "rank": 67
+    },
+    {
+      "id": 236,
+      "name": "Süleyman Ateş",
+      "language": "Turkish",
+      "slug": "turkish-suleymanates",
+      "hasAudio": false,
+      "rank": 68
+    },
+    {
+      "id": 238,
+      "name": "Yasar Nuri Ozturk",
+      "language": "Turkish",
+      "slug": "turkish-yasarnuriozturk",
+      "hasAudio": false,
+      "rank": 69
+    },
+    {
+      "id": 271,
+      "name": "Mohammad Mahdi Fooladvand",
+      "language": "Persian",
+      "slug": "persian-mohammadmahdifo",
+      "hasAudio": true,
+      "rank": 70
+    },
+    {
+      "id": 275,
+      "name": "Naser Makarem Shirazi",
+      "language": "Persian",
+      "slug": "persian-nasermakaremshi",
+      "hasAudio": true,
+      "rank": 71
+    },
+    {
+      "id": 265,
+      "name": "Abdolmohammad Ayati",
+      "language": "Persian",
+      "slug": "persian-abdolmohammaday",
+      "hasAudio": false,
+      "rank": 72
+    },
+    {
+      "id": 266,
+      "name": "Abolfazl Bahrampour",
+      "language": "Persian",
+      "slug": "persian-abolfazlbahramp",
+      "hasAudio": false,
+      "rank": 73
+    },
+    {
+      "id": 267,
+      "name": "Baha Oddin Khorramshahi",
+      "language": "Persian",
+      "slug": "persian-bahaoddinkhorra",
+      "hasAudio": false,
+      "rank": 74
+    },
+    {
+      "id": 268,
+      "name": "Hussain Ansarian",
+      "language": "Persian",
+      "slug": "persian-hussainansarian",
+      "hasAudio": false,
+      "rank": 75
+    },
+    {
+      "id": 62,
+      "name": "Hussein Taji Kal Dari",
+      "language": "Persian",
+      "slug": "persian-hamza",
+      "hasAudio": false,
+      "rank": 76
+    },
+    {
+      "id": 204,
+      "name": "IslamHouse.com",
+      "language": "Persian",
+      "slug": "persian-ih",
+      "hasAudio": false,
+      "rank": 77
+    },
+    {
+      "id": 269,
+      "name": "Mahdi Elahi Ghomshei",
+      "language": "Persian",
+      "slug": "persian-mahdielahighoms",
+      "hasAudio": false,
+      "rank": 78
+    },
+    {
+      "id": 270,
+      "name": "Mohammad Kazem Moezzi",
+      "language": "Persian",
+      "slug": "persian-mohammadkazemmo",
+      "hasAudio": false,
+      "rank": 79
+    },
+    {
+      "id": 272,
+      "name": "Mohammad Sadeqi Tehrani",
+      "language": "Persian",
+      "slug": "persian-mohammadsadeqit",
+      "hasAudio": false,
+      "rank": 80
+    },
+    {
+      "id": 273,
+      "name": "Mohsen Gharaati",
+      "language": "Persian",
+      "slug": "persian-mohsengharaati",
+      "hasAudio": false,
+      "rank": 81
+    },
+    {
+      "id": 274,
+      "name": "Mostafa Khorramdel",
+      "language": "Persian",
+      "slug": "persian-mostafakhorramd",
+      "hasAudio": false,
+      "rank": 82
+    },
+    {
+      "id": 205,
+      "name": "Sayyed Jalaloddin Mojtabavi",
+      "language": "Persian",
+      "slug": "persian-sayyed-jalaloddin-mojtabavi",
+      "hasAudio": false,
+      "rank": 83
+    },
+    {
+      "id": 251,
+      "name": "Abul A'la Maududi",
+      "language": "English",
+      "slug": "english-tafheem-ul-quran-simple",
+      "hasAudio": true,
+      "rank": 84
+    },
+    {
+      "id": 22,
+      "name": "Mohammed Marmaduke William Pickthall",
+      "language": "English",
+      "slug": "english-pickthall",
+      "hasAudio": true,
+      "rank": 85
+    },
+    {
+      "id": 19,
+      "name": "Muhammad Mahmoud Ghali",
+      "language": "English",
+      "slug": "english-ghali",
+      "hasAudio": true,
+      "rank": 86
+    },
+    {
+      "id": 20,
+      "name": "Muhammad Taqi-ud-Din al-Hilali & Muhammad Muhsin Khan",
+      "language": "English",
+      "slug": "english-hilali-khan",
+      "hasAudio": true,
+      "rank": 87
+    },
+    {
+      "id": 132,
+      "name": "A. J. Arberry",
+      "language": "English",
+      "slug": "english-a-j-arberry",
+      "hasAudio": false,
+      "rank": 88
+    },
+    {
+      "id": 152,
+      "name": "Abdul Haleem",
+      "language": "English",
+      "slug": "english-m-a-s-abdel-haleem",
+      "hasAudio": false,
+      "rank": 89
+    },
+    {
+      "id": 133,
+      "name": "Abdul Hye",
+      "language": "English",
+      "slug": "english-abdul-hye",
+      "hasAudio": false,
+      "rank": 90
+    },
+    {
+      "id": 134,
+      "name": "Abdul Majid Daryabadi",
+      "language": "English",
+      "slug": "english-abdul-majid-daryabadi",
+      "hasAudio": false,
+      "rank": 91
+    },
+    {
+      "id": 135,
+      "name": "Abdullah Yusuf Ali",
+      "language": "English",
+      "slug": "english-abdullah-yusuf-ali-original",
+      "hasAudio": false,
+      "rank": 92
+    },
+    {
+      "id": 136,
+      "name": "Ahmed Ali",
+      "language": "English",
+      "slug": "english-ahmed-ali",
+      "hasAudio": false,
+      "rank": 93
+    },
+    {
+      "id": 298,
+      "name": "Ahmed Raza Khan",
+      "language": "English",
+      "slug": "english-ahmed-raza-khan",
+      "hasAudio": false,
+      "rank": 94
+    },
+    {
+      "id": 137,
+      "name": "Aisha Bewley",
+      "language": "English",
+      "slug": "english-aisha-bewley",
+      "hasAudio": false,
+      "rank": 95
+    },
+    {
+      "id": 138,
+      "name": "Al Bilal Muhammad",
+      "language": "English",
+      "slug": "english-al-bilal-muhammad",
+      "hasAudio": false,
+      "rank": 96
+    },
+    {
+      "id": 142,
+      "name": "Al-Muntakhab Fita",
+      "language": "English",
+      "slug": "english-almuntakhabfita",
+      "hasAudio": false,
+      "rank": 97
+    },
+    {
+      "id": 139,
+      "name": "Ali Bakhtiarinejad",
+      "language": "English",
+      "slug": "english-ali-bakhtiarinejad",
+      "hasAudio": false,
+      "rank": 98
+    },
+    {
+      "id": 140,
+      "name": "Ali Quli Qarai",
+      "language": "English",
+      "slug": "english-ali-quli-qarai",
+      "hasAudio": false,
+      "rank": 99
+    },
+    {
+      "id": 141,
+      "name": "Ali Unal",
+      "language": "English",
+      "slug": "english-ali-unal",
+      "hasAudio": false,
+      "rank": 100
+    },
+    {
+      "id": 143,
+      "name": "Dr. Kamal Omar",
+      "language": "English",
+      "slug": "english-dr-kamal-omar",
+      "hasAudio": false,
+      "rank": 101
+    },
+    {
+      "id": 144,
+      "name": "Dr. Laleh Bakhtiar",
+      "language": "English",
+      "slug": "english-dr-laleh-bakhtiar",
+      "hasAudio": false,
+      "rank": 102
+    },
+    {
+      "id": 145,
+      "name": "Dr. Munir Munshey",
+      "language": "English",
+      "slug": "english-dr-munir-munshey",
+      "hasAudio": false,
+      "rank": 103
+    },
+    {
+      "id": 146,
+      "name": "Edward Henry Palmer",
+      "language": "English",
+      "slug": "english-edward-henry-palmer",
+      "hasAudio": false,
+      "rank": 104
+    },
+    {
+      "id": 259,
+      "name": "Fadel Soliman",
+      "language": "English",
+      "slug": "english-fadel-soliman",
+      "hasAudio": false,
+      "rank": 105
+    },
+    {
+      "id": 147,
+      "name": "Farook Malik",
+      "language": "English",
+      "slug": "english-farook-malik",
+      "hasAudio": false,
+      "rank": 106
+    },
+    {
+      "id": 148,
+      "name": "George Sale",
+      "language": "English",
+      "slug": "english-george-sale",
+      "hasAudio": false,
+      "rank": 107
+    },
+    {
+      "id": 149,
+      "name": "Hamid S. Aziz",
+      "language": "English",
+      "slug": "english-hamid-s-aziz",
+      "hasAudio": false,
+      "rank": 108
+    },
+    {
+      "id": 23,
+      "name": "Hasan Qaribullah",
+      "language": "English",
+      "slug": "english-qaribullah",
+      "hasAudio": false,
+      "rank": 109
+    },
+    {
+      "id": 150,
+      "name": "John Medows Rodwell",
+      "language": "English",
+      "slug": "english-john-medows-rodwell",
+      "hasAudio": false,
+      "rank": 110
+    },
+    {
+      "id": 151,
+      "name": "Literal",
+      "language": "English",
+      "slug": "english-literal",
+      "hasAudio": false,
+      "rank": 111
+    },
+    {
+      "id": 262,
+      "name": "Mir Aneesuddin",
+      "language": "English",
+      "slug": "english-miraneesuddin",
+      "hasAudio": false,
+      "rank": 112
+    },
+    {
+      "id": 153,
+      "name": "Mohammad Habib Shakir",
+      "language": "English",
+      "slug": "english-mohammad-habib-shakir",
+      "hasAudio": false,
+      "rank": 113
+    },
+    {
+      "id": 257,
+      "name": "Mufti Muhammad Shafi",
+      "language": "English",
+      "slug": "english-maarif-ul-quran",
+      "hasAudio": false,
+      "rank": 114
+    },
+    {
+      "id": 95,
+      "name": "Mufti Muhammad Taqi Usmani",
+      "language": "English",
+      "slug": "english-taqi-usmani",
+      "hasAudio": false,
+      "rank": 115
+    },
+    {
+      "id": 154,
+      "name": "Muhammad Asad",
+      "language": "English",
+      "slug": "english-muhammad-asad",
+      "hasAudio": false,
+      "rank": 116
+    },
+    {
+      "id": 155,
+      "name": "Muhammad Sarwar",
+      "language": "English",
+      "slug": "english-muhammad-sarwar",
+      "hasAudio": false,
+      "rank": 117
+    },
+    {
+      "id": 156,
+      "name": "Mustafa Khattab",
+      "language": "English",
+      "slug": "english-mustafa-khattab-alt",
+      "hasAudio": false,
+      "rank": 118
+    },
+    {
+      "id": 263,
+      "name": "Mustafa Khattab Allah Edition",
+      "language": "English",
+      "slug": "english-mustafakhattaba",
+      "hasAudio": false,
+      "rank": 119
+    },
+    {
+      "id": 299,
+      "name": "Mustafa Khattab God Edition",
+      "language": "English",
+      "slug": "english-mustafakhattabg",
+      "hasAudio": false,
+      "rank": 120
+    },
+    {
+      "id": 157,
+      "name": "N. J. Dawood",
+      "language": "English",
+      "slug": "english-n-j-dawood",
+      "hasAudio": false,
+      "rank": 121
+    },
+    {
+      "id": 264,
+      "name": "Rowwad Translation Center",
+      "language": "English",
+      "slug": "english-rowwadtranslati",
+      "hasAudio": false,
+      "rank": 122
+    },
+    {
+      "id": 158,
+      "name": "Safi Kaskas",
+      "language": "English",
+      "slug": "english-safi-kaskas",
+      "hasAudio": false,
+      "rank": 123
+    },
+    {
+      "id": 159,
+      "name": "Safi Ur Rahman al Mubarakpuri",
+      "language": "English",
+      "slug": "english-safi-ur-rahman-al-mubarakpuri",
+      "hasAudio": false,
+      "rank": 124
+    },
+    {
+      "id": 161,
+      "name": "Shabbir Ahmed",
+      "language": "English",
+      "slug": "english-shabbir-ahmed",
+      "hasAudio": false,
+      "rank": 125
+    },
+    {
+      "id": 162,
+      "name": "Syed Vickar Ahamed",
+      "language": "English",
+      "slug": "english-syed-vickar-ahamed",
+      "hasAudio": false,
+      "rank": 126
+    },
+    {
+      "id": 21,
+      "name": "T. B. Irving",
+      "language": "English",
+      "slug": "english-irving",
+      "hasAudio": false,
+      "rank": 127
+    },
+    {
+      "id": 163,
+      "name": "Talal Itani",
+      "language": "English",
+      "slug": "english-talal-itani",
+      "hasAudio": false,
+      "rank": 128
+    },
+    {
+      "id": 164,
+      "name": "The Monotheist Group (Team)",
+      "language": "English",
+      "slug": "english-the-monotheist-group",
+      "hasAudio": false,
+      "rank": 129
+    },
+    {
+      "id": 165,
+      "name": "The Study Quran Editorial Team",
+      "language": "English",
+      "slug": "english-the-study-quran",
+      "hasAudio": false,
+      "rank": 130
+    },
+    {
+      "id": 300,
+      "name": "Umm Muhammad",
+      "language": "English",
+      "slug": "english-ummmuhammad",
+      "hasAudio": false,
+      "rank": 131
+    },
+    {
+      "id": 166,
+      "name": "Wahiduddin Khan",
+      "language": "English",
+      "slug": "english-wahiduddin-khan",
+      "hasAudio": false,
+      "rank": 132
+    },
+    {
+      "id": 30,
+      "name": "Maulana Azizul Haque al-Umari",
+      "language": "Hindi",
+      "slug": "hindi-azizul-haque",
+      "hasAudio": true,
+      "rank": 133
+    },
+    {
+      "id": 307,
+      "name": "Mufti Taqi Usmani",
+      "language": "Hindi",
+      "slug": "hindi-taqi-usmani",
+      "hasAudio": false,
+      "rank": 134
+    },
+    {
+      "id": 179,
+      "name": "Muhammad Farooq Khan",
+      "language": "Hindi",
+      "slug": "hindi-muhammad-farooq-khan",
+      "hasAudio": false,
+      "rank": 135
+    },
+    {
+      "id": 180,
+      "name": "Suhel Farooq Khan",
+      "language": "Hindi",
+      "slug": "hindi-suhel-farooq-khan",
+      "hasAudio": false,
+      "rank": 136
+    },
+    {
+      "id": 33,
+      "name": "Abdullah Muhammad Basmih",
+      "language": "Malay",
+      "slug": "malay-basamia",
+      "hasAudio": true,
+      "rank": 137
+    },
+    {
+      "id": 178,
+      "name": "Muhammad Sani Umar Gumi",
+      "language": "Hausa",
+      "slug": "hausa-gummi",
+      "hasAudio": false,
+      "rank": 138
+    },
+    {
+      "id": 75,
+      "name": "Ali Muhsin Al-Barwani",
+      "language": "Swahili",
+      "slug": "swahili-barwani",
+      "hasAudio": false,
+      "rank": 139
+    },
+    {
+      "id": 76,
+      "name": "Rowwad Translation Center",
+      "language": "Swahili",
+      "slug": "swahili-rowwad",
+      "hasAudio": false,
+      "rank": 140
+    },
+    {
+      "id": 60,
+      "name": "Rowwad Translation Center",
+      "language": "Pashto",
+      "slug": "pashto-rowwad",
+      "hasAudio": true,
+      "rank": 141
+    },
+    {
+      "id": 203,
+      "name": "Abdul Wali Khan",
+      "language": "Pashto",
+      "slug": "pashto-abdul-wali-khan",
+      "hasAudio": false,
+      "rank": 142
+    },
+    {
+      "id": 61,
+      "name": "Sarfaraz",
+      "language": "Pashto",
+      "slug": "pashto-sarfaraz",
+      "hasAudio": false,
+      "rank": 143
+    },
+    {
+      "id": 80,
+      "name": "Abdul Hameed Baqavi",
+      "language": "Tamil",
+      "slug": "tamil-baqavi",
+      "hasAudio": false,
+      "rank": 144
+    },
+    {
+      "id": 81,
+      "name": "Jan Trust Foundation",
+      "language": "Tamil",
+      "slug": "tamil-jan-trust",
+      "hasAudio": false,
+      "rank": 145
+    },
+    {
+      "id": 220,
+      "name": "Omar Brief",
+      "language": "Tamil",
+      "slug": "tamil-omar-brief",
+      "hasAudio": false,
+      "rank": 146
+    },
+    {
+      "id": 82,
+      "name": "Sheikh Omar Sharif bin Abdul Salam",
+      "language": "Tamil",
+      "slug": "tamil-omar-sharif",
+      "hasAudio": false,
+      "rank": 147
+    },
+    {
+      "id": 70,
+      "name": "Taj Mehmood Amroti",
+      "language": "Sindhi",
+      "slug": "sindhi-amroti",
+      "hasAudio": true,
+      "rank": 148
+    },
+    {
+      "id": 48,
+      "name": "Burhan Muhammad-Amin",
+      "language": "Kurdish",
+      "slug": "kurdish-amin",
+      "hasAudio": false,
+      "rank": 149
+    },
+    {
+      "id": 49,
+      "name": "Kurmanji",
+      "language": "Kurdish",
+      "slug": "kurdish-kurmanji",
+      "hasAudio": false,
+      "rank": 150
+    },
+    {
+      "id": 192,
+      "name": "Muhammad Saleh Bamoki",
+      "language": "Kurdish",
+      "slug": "kurdish-muhammad-saleh-bamoki",
+      "hasAudio": false,
+      "rank": 151
+    },
+    {
+      "id": 213,
+      "name": "Abdullah Hasan Jacob",
+      "language": "Somali",
+      "slug": "somali-abdullah-hasan-jacob",
+      "hasAudio": false,
+      "rank": 152
+    },
+    {
+      "id": 32,
+      "name": "Shaykh Mahmood Muhammad Abduh",
+      "language": "Somali",
+      "slug": "somali-abduh",
+      "hasAudio": false,
+      "rank": 153
+    },
+    {
+      "id": 71,
+      "name": "Yacoub",
+      "language": "Somali",
+      "slug": "somali-yacoub",
+      "hasAudio": false,
+      "rank": 154
+    },
+    {
+      "id": 99,
+      "name": "Alauddin Mansour",
+      "language": "Uzbek",
+      "slug": "uzbek-mansour",
+      "hasAudio": false,
+      "rank": 155
+    },
+    {
+      "id": 243,
+      "name": "Muhammad Sodik Muhammad Yusuf",
+      "language": "Uzbek",
+      "slug": "uzbek-muhammad-sodik-muhammad-yusuf",
+      "hasAudio": false,
+      "rank": 156
+    },
+    {
+      "id": 100,
+      "name": "Rowwad Translation Center",
+      "language": "Uzbek",
+      "slug": "uzbek-rowwad",
+      "hasAudio": false,
+      "rank": 157
+    },
+    {
+      "id": 261,
+      "name": "Roshan Kakar",
+      "language": "Punjabi",
+      "slug": "punjabi-roshan-kakar",
+      "hasAudio": true,
+      "rank": 158
+    },
+    {
+      "id": 284,
+      "name": "Hadayat Ullah",
+      "language": "Punjabi",
+      "slug": "punjabi-hadayat-ullah",
+      "hasAudio": true,
+      "rank": 159
+    },
+    {
+      "id": 285,
+      "name": "Hakim Miraj Din",
+      "language": "Punjabi",
+      "slug": "punjabi-hakim-miraj-din",
+      "hasAudio": false,
+      "rank": 160
+    },
+    {
+      "id": 202,
+      "name": "Sharif Kunjahi",
+      "language": "Punjabi",
+      "slug": "punjabi-sharif-kunjahi",
+      "hasAudio": false,
+      "rank": 161
+    },
+    {
+      "id": 286,
+      "name": "Tauqeer Aman Khan",
+      "language": "Punjabi",
+      "slug": "punjabi-tauqeer-aman-khan",
+      "hasAudio": false,
+      "rank": 162
+    },
+    {
+      "id": 27,
+      "name": "Montada Islamic Foundation",
+      "language": "French",
+      "slug": "french-montada",
+      "hasAudio": true,
+      "rank": 163
+    },
+    {
+      "id": 169,
+      "name": "Muhammad Hamidullah",
+      "language": "French",
+      "slug": "french-muhammad-hamidullah",
+      "hasAudio": true,
+      "rank": 164
+    },
+    {
+      "id": 26,
+      "name": "Rashid Maash",
+      "language": "French",
+      "slug": "french-maash",
+      "hasAudio": true,
+      "rank": 165
+    },
+    {
+      "id": 170,
+      "name": "Shahnaz Saidi Benbetka",
+      "language": "French",
+      "slug": "french-shahnaz-saidi-benbetka",
+      "hasAudio": false,
+      "rank": 166
+    },
+    {
+      "id": 175,
+      "name": "Amir Zaidan",
+      "language": "German",
+      "slug": "german-amir-zaidan",
+      "hasAudio": true,
+      "rank": 167
+    },
+    {
+      "id": 173,
+      "name": "Abu Reda Muhammad ibn Ahmad",
+      "language": "German",
+      "slug": "german-abu-rida-muhammad-ibn-ahmad",
+      "hasAudio": false,
+      "rank": 168
+    },
+    {
+      "id": 174,
+      "name": "Adel Theodor Khoury",
+      "language": "German",
+      "slug": "german-adel-theodor-khoury",
+      "hasAudio": false,
+      "rank": 169
+    },
+    {
+      "id": 176,
+      "name": "Frank Bubenheim And Nadeem",
+      "language": "German",
+      "slug": "german-frank-bubenheim-and-nadeem",
+      "hasAudio": false,
+      "rank": 170
+    },
+    {
+      "id": 66,
+      "name": "Russian Translation (Elmir Kuliev)",
+      "language": "Russian",
+      "slug": "russian-kuliev",
+      "hasAudio": true,
+      "rank": 171
+    },
+    {
+      "id": 253,
+      "name": "Abu Adel",
+      "language": "Russian",
+      "slug": "russian-abu-adel",
+      "hasAudio": false,
+      "rank": 172
+    },
+    {
+      "id": 208,
+      "name": "Gordy Semyonovich Sablukov",
+      "language": "Russian",
+      "slug": "russian-gordy-semyonovich-sablukov",
+      "hasAudio": false,
+      "rank": 173
+    },
+    {
+      "id": 209,
+      "name": "Ignaty Yulianovich Krachkovsky",
+      "language": "Russian",
+      "slug": "russian-ignaty-yulianovich-krachkovsky",
+      "hasAudio": false,
+      "rank": 174
+    },
+    {
+      "id": 254,
+      "name": "Ministry of Awqaf (Egypt)",
+      "language": "Russian",
+      "slug": "russian-awqaf-egypt",
+      "hasAudio": false,
+      "rank": 175
+    },
+    {
+      "id": 67,
+      "name": "Osmanov",
+      "language": "Russian",
+      "slug": "russian-osmanov",
+      "hasAudio": false,
+      "rank": 176
+    },
+    {
+      "id": 210,
+      "name": "Valeriya Porokhova",
+      "language": "Russian",
+      "slug": "russian-valeriya-porokhova",
+      "hasAudio": false,
+      "rank": 177
+    },
+    {
+      "id": 12,
+      "name": "Basair",
+      "language": "Chinese",
+      "slug": "chinese-basair",
+      "hasAudio": true,
+      "rank": 178
+    },
+    {
+      "id": 13,
+      "name": "Chinese Translation (Simplified) - Ma Jian",
+      "language": "Chinese",
+      "slug": "chinese-ma-jain",
+      "hasAudio": true,
+      "rank": 179
+    },
+    {
+      "id": 14,
+      "name": "Muhammad Sulaiman",
+      "language": "Chinese",
+      "slug": "chinese-suliman",
+      "hasAudio": true,
+      "rank": 180
+    },
+    {
+      "id": 124,
+      "name": "Ma Zhong Gang",
+      "language": "Chinese",
+      "slug": "chinese-ma-zhong-gang",
+      "hasAudio": false,
+      "rank": 181
+    },
+    {
+      "id": 47,
+      "name": "Hamed Choi Young-kil",
+      "language": "Korean",
+      "slug": "korean-choi-young-kil",
+      "hasAudio": true,
+      "rank": 182
+    },
+    {
+      "id": 34,
+      "name": "Hamza Roberto Piccardo",
+      "language": "Italian",
+      "slug": "italian-piccardo",
+      "hasAudio": true,
+      "rank": 183
+    },
+    {
+      "id": 35,
+      "name": "Othman al-Sharif",
+      "language": "Italian",
+      "slug": "italian-sharif",
+      "hasAudio": true,
+      "rank": 184
+    },
+    {
+      "id": 64,
+      "name": "Helmi Nasr",
+      "language": "Portuguese",
+      "slug": "portuguese-nasr",
+      "hasAudio": true,
+      "rank": 185
+    },
+    {
+      "id": 301,
+      "name": "Samir El Hayek",
+      "language": "Portuguese",
+      "slug": "portuguese-samir-el-hayek",
+      "hasAudio": false,
+      "rank": 186
+    },
+    {
+      "id": 119,
+      "name": "Besim Korkut",
+      "language": "Bosnian",
+      "slug": "bosnian-besim-korkut",
+      "hasAudio": true,
+      "rank": 187
+    },
+    {
+      "id": 120,
+      "name": "Muhamed Mehanović",
+      "language": "Bosnian",
+      "slug": "bosnian-muhamed-mehanovi",
+      "hasAudio": false,
+      "rank": 188
+    },
+    {
+      "id": 101,
+      "name": "Mustafa Mlivo",
+      "language": "Bosnian",
+      "slug": "bosnian-mlivo",
+      "hasAudio": false,
+      "rank": 189
+    },
+    {
+      "id": 4,
+      "name": "Alikhan Musayev",
+      "language": "Azerbaijani",
+      "slug": "azerbaijani-musayev",
+      "hasAudio": true,
+      "rank": 190
+    },
+    {
+      "id": 112,
+      "name": "Vasim Məmmədəliyev & Ziya Bünyadov",
+      "language": "Azerbaijani",
+      "slug": "azerbaijani-vasim-mammadaliyev",
+      "hasAudio": false,
+      "rank": 191
+    },
+    {
+      "id": 306,
+      "name": "Mufti Faiz-ul-Waheed",
+      "language": "Gojri",
+      "slug": "gojri-faiz-ul-waheed",
+      "hasAudio": true,
+      "rank": 192
+    },
+    {
+      "id": 42,
+      "name": "Koshur",
+      "language": "Kashmiri",
+      "slug": "kashmiri-koshur",
+      "hasAudio": true,
+      "rank": 193
+    },
+    {
+      "id": 309,
+      "name": "Islamic Foundation India",
+      "language": "Marathi",
+      "slug": "marathi",
+      "hasAudio": true,
+      "rank": 194
+    },
+    {
+      "id": 31,
+      "name": "Mufti Muhammad Shafi",
+      "language": "Marathi",
+      "slug": "marathi-shafi-ansari",
+      "hasAudio": true,
+      "rank": 195
+    },
+    {
+      "id": 215,
+      "name": "Abdul Qader Mouheddine",
+      "language": "Spanish",
+      "slug": "spanish-abdul-qader-mouheddine",
+      "hasAudio": false,
+      "rank": 196
+    },
+    {
+      "id": 72,
+      "name": "Julio Cortes",
+      "language": "Spanish",
+      "slug": "spanish-cortes",
+      "hasAudio": false,
+      "rank": 197
+    },
+    {
+      "id": 216,
+      "name": "Muhammad Asad",
+      "language": "Spanish",
+      "slug": "spanish-muhammad-asad",
+      "hasAudio": false,
+      "rank": 198
+    },
+    {
+      "id": 88,
+      "name": "Noor International Center",
+      "language": "Spanish",
+      "slug": "spanish-noor-turkish",
+      "hasAudio": false,
+      "rank": 199
+    },
+    {
+      "id": 217,
+      "name": "Raul Gonzalez Bornez",
+      "language": "Spanish",
+      "slug": "spanish-raul-gonzalez-bornez",
+      "hasAudio": false,
+      "rank": 200
+    },
+    {
+      "id": 73,
+      "name": "Sheikh Isa Garcia",
+      "language": "Spanish",
+      "slug": "spanish-garcia",
+      "hasAudio": false,
+      "rank": 201
+    },
+    {
+      "id": 18,
+      "name": "Sofian S Siregar",
+      "language": "Dutch",
+      "slug": "dutch-siregar",
+      "hasAudio": true,
+      "rank": 202
+    },
+    {
+      "id": 104,
+      "name": "Fred Leemhuis",
+      "language": "Dutch",
+      "slug": "dutch-leemhuis",
+      "hasAudio": false,
+      "rank": 203
+    },
+    {
+      "id": 130,
+      "name": "Islamic Center",
+      "language": "Dutch",
+      "slug": "dutch-center",
+      "hasAudio": false,
+      "rank": 204
+    },
+    {
+      "id": 103,
+      "name": "Keyzer",
+      "language": "Dutch",
+      "slug": "dutch-keyzer",
+      "hasAudio": false,
+      "rank": 205
+    },
+    {
+      "id": 131,
+      "name": "Soedewo",
+      "language": "Dutch",
+      "slug": "dutch-soedewo",
+      "hasAudio": false,
+      "rank": 206
+    },
+    {
+      "id": 17,
+      "name": "Sofian Abdelsalaam",
+      "language": "Dutch",
+      "slug": "dutch-abdalsalaam",
+      "hasAudio": false,
+      "rank": 207
+    },
+    {
+      "id": 38,
+      "name": "Alauddin Mansour",
+      "language": "Kabyle",
+      "slug": "kabyle-mansour",
+      "hasAudio": true,
+      "rank": 208
+    },
+    {
+      "id": 28,
+      "name": "Baba Mamady Jani",
+      "language": "Manding",
+      "slug": "manding-jani",
+      "hasAudio": true,
+      "rank": 209
+    },
+    {
+      "id": 39,
+      "name": "Bashir",
+      "language": "Kannada",
+      "slug": "kannada-bashir",
+      "hasAudio": true,
+      "rank": 210
+    },
+    {
+      "id": 40,
+      "name": "Battur",
+      "language": "Kannada",
+      "slug": "kannada-battur",
+      "hasAudio": true,
+      "rank": 211
+    },
+    {
+      "id": 16,
+      "name": "Ivan Hrbek",
+      "language": "Czech",
+      "slug": "czech-hrbek",
+      "hasAudio": true,
+      "rank": 212
+    },
+    {
+      "id": 11,
+      "name": "King Fahd Complex for the Printing of the Holy Quran",
+      "language": "Chewa",
+      "slug": "chewa-king-fahd-complex",
+      "hasAudio": true,
+      "rank": 213
+    },
+    {
+      "id": 291,
+      "name": "Professor Dilshad Kalanchwi",
+      "language": "Saraiki",
+      "slug": "saraiki-dilshad-kalanchwi",
+      "hasAudio": true,
+      "rank": 214
+    },
+    {
+      "id": 24,
+      "name": "Rowwad Translation Center",
+      "language": "Sinhala",
+      "slug": "sinhala-rowwad",
+      "hasAudio": true,
+      "rank": 215
+    },
+    {
+      "id": 9,
+      "name": "Rowwad Translation Center",
+      "language": "Bisayan",
+      "slug": "bisayan-rowwad",
+      "hasAudio": true,
+      "rank": 216
+    },
+    {
+      "id": 15,
+      "name": "Rowwad Translation Center",
+      "language": "Croatian",
+      "slug": "croatian-rowwad",
+      "hasAudio": true,
+      "rank": 217
+    },
+    {
+      "id": 41,
+      "name": "S.I. Sheerazi / Abdurrahim",
+      "language": "Kannada",
+      "slug": "kannada-sheerazi",
+      "hasAudio": true,
+      "rank": 218
+    },
+    {
+      "id": 37,
+      "name": "Saeed Sato",
+      "language": "Japanese",
+      "slug": "japanese-sato",
+      "hasAudio": true,
+      "rank": 219
+    },
+    {
+      "id": 2,
+      "name": "Shaykh Rafiqul Islam Habibur Rahman",
+      "language": "Assamese",
+      "slug": "assamese-rafeequl-rahman",
+      "hasAudio": true,
+      "rank": 220
+    },
+    {
+      "id": 5,
+      "name": "Suleiman Kante",
+      "language": "N-ko",
+      "slug": "bambara-kanti",
+      "hasAudio": true,
+      "rank": 221
+    },
+    {
+      "id": 10,
+      "name": "Tzvetan Theophanov",
+      "language": "Bulgarian",
+      "slug": "bulgarian-theophanov",
+      "hasAudio": true,
+      "rank": 222
+    },
+    {
+      "id": 25,
+      "name": "Z.I. Ahsen Böre",
+      "language": "Finnish",
+      "slug": "finnish-bore",
+      "hasAudio": true,
+      "rank": 223
+    },
+    {
+      "id": 79,
+      "name": "AbdolMohammad Ayati",
+      "language": "Tajik",
+      "slug": "tajik-ayati",
+      "hasAudio": false,
+      "rank": 224
+    },
+    {
+      "id": 186,
+      "name": "Abdul Aziz Guro al Mansour",
+      "language": "Iranun",
+      "slug": "iranun-abdul-aziz-guro-al-mansour",
+      "hasAudio": false,
+      "rank": 225
+    },
+    {
+      "id": 212,
+      "name": "Abdullah J Madini",
+      "language": "Shona",
+      "slug": "shona-abdullah-j-madini",
+      "hasAudio": false,
+      "rank": 226
+    },
+    {
+      "id": 193,
+      "name": "Abdullah Varli",
+      "language": "Kurmanji",
+      "slug": "kurmanji-abdullah-varli",
+      "hasAudio": false,
+      "rank": 227
+    },
+    {
+      "id": 167,
+      "name": "Abdullatif Eduardo M Arceo",
+      "language": "Filipino",
+      "slug": "filipino-abdullatif-eduardo-m-arceo",
+      "hasAudio": false,
+      "rank": 228
+    },
+    {
+      "id": 189,
+      "name": "Abdussalam Puthige",
+      "language": "Kannada",
+      "slug": "kannada-abdussalam-puthige",
+      "hasAudio": false,
+      "rank": 229
+    },
+    {
+      "id": 195,
+      "name": "Abu Bakr Muhammad Zakaria",
+      "language": "Lingala",
+      "slug": "lingala-zakaria",
+      "hasAudio": false,
+      "rank": 230
+    },
+    {
+      "id": 172,
+      "name": "African Development Foundation",
+      "language": "Ganda",
+      "slug": "ganda-fareeq-musa",
+      "hasAudio": false,
+      "rank": 231
+    },
+    {
+      "id": 58,
+      "name": "Ahl Al-Hadith Central Society of Nepal",
+      "language": "Nepali",
+      "slug": "nepali-ahl-al-hadith",
+      "hasAudio": false,
+      "rank": 232
+    },
+    {
+      "id": 123,
+      "name": "al Haji Yusuf Muhammad",
+      "language": "Chewa",
+      "slug": "chewa-al-haji-yusuf-muhammad",
+      "hasAudio": false,
+      "rank": 233
+    },
+    {
+      "id": 29,
+      "name": "Al-Muntada Al-Islami",
+      "language": "Greek",
+      "slug": "greek-al-muntada",
+      "hasAudio": false,
+      "rank": 234
+    },
+    {
+      "id": 65,
+      "name": "Arif Halim",
+      "language": "Gurmukhi",
+      "slug": "punjabi-gurmukhi",
+      "hasAudio": false,
+      "rank": 235
+    },
+    {
+      "id": 260,
+      "name": "Azzizbek Asadullah",
+      "language": "Romanian",
+      "slug": "romanian-azzizbek-asadullah",
+      "hasAudio": false,
+      "rank": 236
+    },
+    {
+      "id": 44,
+      "name": "Cambodian Muslim Community Development",
+      "language": "Khmer",
+      "slug": "khmer-cmcd",
+      "hasAudio": false,
+      "rank": 237
+    },
+    {
+      "id": 197,
+      "name": "Cheriyamundam Abdul Hameed and Kunhi Mohammed Parappoor",
+      "language": "Malayalam",
+      "slug": "malayalam-kunhi",
+      "hasAudio": false,
+      "rank": 238
+    },
+    {
+      "id": 86,
+      "name": "Dar Al-Salam Center",
+      "language": "Hebrew",
+      "slug": "hebrew-dar-al-salam",
+      "hasAudio": false,
+      "rank": 239
+    },
+    {
+      "id": 218,
+      "name": "Dar Al-Salam Center",
+      "language": "Tagalog",
+      "slug": "tagalog-rwwad",
+      "hasAudio": false,
+      "rank": 240
+    },
+    {
+      "id": 181,
+      "name": "Dr. Ahmed Abdel Rahman Al Hity",
+      "language": "Hungarian",
+      "slug": "hungarian-dr-ahmed-abdel-rahman-al-hity",
+      "hasAudio": false,
+      "rank": 241
+    },
+    {
+      "id": 68,
+      "name": "Dr. Mikhailo Yaqubovic",
+      "language": "Ukrainian",
+      "slug": "ukrainian-yaqubovic",
+      "hasAudio": false,
+      "rank": 242
+    },
+    {
+      "id": 59,
+      "name": "Einar Berg",
+      "language": "Norwegian",
+      "slug": "norwegian-einar-berg",
+      "hasAudio": false,
+      "rank": 243
+    },
+    {
+      "id": 108,
+      "name": "Feti Mehdiu",
+      "language": "Albanian",
+      "slug": "albanian-feti-mehdiu",
+      "hasAudio": false,
+      "rank": 244
+    },
+    {
+      "id": 201,
+      "name": "Gali Ababor",
+      "language": "Oromo",
+      "slug": "oromo-ababor",
+      "hasAudio": false,
+      "rank": 245
+    },
+    {
+      "id": 302,
+      "name": "George Grigore",
+      "language": "Romanian",
+      "slug": "romanian-grigore",
+      "hasAudio": false,
+      "rank": 246
+    },
+    {
+      "id": 199,
+      "name": "Guro Alim Saromantang",
+      "language": "Maranao",
+      "slug": "maranao-guro-alim-saromantang",
+      "hasAudio": false,
+      "rank": 247
+    },
+    {
+      "id": 50,
+      "name": "Hakimov",
+      "language": "Kyrgyz",
+      "slug": "kyrgyz-hakimov",
+      "hasAudio": false,
+      "rank": 248
+    },
+    {
+      "id": 190,
+      "name": "Hamza",
+      "language": "Kannada",
+      "slug": "kannada-hamza",
+      "hasAudio": false,
+      "rank": 249
+    },
+    {
+      "id": 244,
+      "name": "Hasan Abdul-Karim",
+      "language": "Vietnamese",
+      "slug": "vietnamese-hasan-abdul-karim",
+      "hasAudio": false,
+      "rank": 250
+    },
+    {
+      "id": 109,
+      "name": "Hasan Efendi Nahi",
+      "language": "Albanian",
+      "slug": "albanian-hasan-efendi-nahi",
+      "hasAudio": false,
+      "rank": 251
+    },
+    {
+      "id": 121,
+      "name": "Hashim Tin Myint",
+      "language": "Burmese",
+      "slug": "burmese-hashim-tin-myint",
+      "hasAudio": false,
+      "rank": 252
+    },
+    {
+      "id": 246,
+      "name": "Imaam Ismaeel Ngqoyiyana",
+      "language": "Xhosa",
+      "slug": "xhosa-imaam-ismaaeel-ngqoyiyana",
+      "hasAudio": false,
+      "rank": 253
+    },
+    {
+      "id": 107,
+      "name": "Imam M A Baker",
+      "language": "Afrikaans",
+      "slug": "afrikaans-imam-m-a-baker",
+      "hasAudio": false,
+      "rank": 254
+    },
+    {
+      "id": 248,
+      "name": "Iqembu Lezifundiswa",
+      "language": "Zulu",
+      "slug": "zulu-iqembu-lezifundiswa",
+      "hasAudio": false,
+      "rank": 255
+    },
+    {
+      "id": 168,
+      "name": "Islamhouse Team",
+      "language": "Filipino",
+      "slug": "filipino-wwwislamhouseco",
+      "hasAudio": false,
+      "rank": 256
+    },
+    {
+      "id": 308,
+      "name": "Islamic Foundation India",
+      "language": "Telugu",
+      "slug": "telugu",
+      "hasAudio": false,
+      "rank": 257
+    },
+    {
+      "id": 310,
+      "name": "Islamic Foundation India",
+      "language": "Nepali",
+      "slug": "nepali",
+      "hasAudio": false,
+      "rank": 258
+    },
+    {
+      "id": 63,
+      "name": "Józef Bielawski",
+      "language": "Polish",
+      "slug": "polish-bielawski",
+      "hasAudio": false,
+      "rank": 259
+    },
+    {
+      "id": 200,
+      "name": "Karamo Baba Mamadi Jani",
+      "language": "N-ko",
+      "slug": "n-ko-karamo-baba-mamadi-jani",
+      "hasAudio": false,
+      "rank": 260
+    },
+    {
+      "id": 191,
+      "name": "Khalifa Altay",
+      "language": "Kazakh",
+      "slug": "kazakh-khalifa-altay",
+      "hasAudio": false,
+      "rank": 261
+    },
+    {
+      "id": 43,
+      "name": "Khalifah Altai",
+      "language": "Kazakh",
+      "slug": "kazakh-altay",
+      "hasAudio": false,
+      "rank": 262
+    },
+    {
+      "id": 219,
+      "name": "Khojamirov",
+      "language": "Tajik",
+      "slug": "tajik-khojamirov",
+      "hasAudio": false,
+      "rank": 263
+    },
+    {
+      "id": 84,
+      "name": "King Fahad Complex",
+      "language": "Thai",
+      "slug": "thai-king-fahad-complex",
+      "hasAudio": false,
+      "rank": 264
+    },
+    {
+      "id": 77,
+      "name": "Knut Bernström",
+      "language": "Swedish",
+      "slug": "swedish-bernstrom",
+      "hasAudio": false,
+      "rank": 265
+    },
+    {
+      "id": 52,
+      "name": "Luhya Muslim Community (Kenya)",
+      "language": "Luhya",
+      "slug": "luhya-community",
+      "hasAudio": false,
+      "rank": 266
+    },
+    {
+      "id": 287,
+      "name": "M.A.H. Eliyasee",
+      "language": "Roman-arabic",
+      "slug": "roman-arabic-eliasy",
+      "hasAudio": false,
+      "rank": 267
+    },
+    {
+      "id": 53,
+      "name": "Macedonian Scholars (committee)",
+      "language": "Macedonian",
+      "slug": "macedonian-scholars",
+      "hasAudio": false,
+      "rank": 268
+    },
+    {
+      "id": 3,
+      "name": "Magomed Magomedovich Magomedov",
+      "language": "Avar",
+      "slug": "avar-magomedov",
+      "hasAudio": false,
+      "rank": 269
+    },
+    {
+      "id": 106,
+      "name": "Mahmoud Abdulqader Hamza",
+      "language": "Afar",
+      "slug": "afar-hamza",
+      "hasAudio": false,
+      "rank": 270
+    },
+    {
+      "id": 198,
+      "name": "Martin R Zammit",
+      "language": "Maltese",
+      "slug": "maltese-martin-r-zammit",
+      "hasAudio": false,
+      "rank": 271
+    },
+    {
+      "id": 221,
+      "name": "Maulana Abder-Rahim ibn Muhammad",
+      "language": "Telugu",
+      "slug": "telugu-abdul-raheem",
+      "hasAudio": false,
+      "rank": 272
+    },
+    {
+      "id": 127,
+      "name": "Mawlawi Muhammad Anwar Badkhashani",
+      "language": "Dari",
+      "slug": "dari-mawlawi-muhammad-anwar-badkhashani",
+      "hasAudio": false,
+      "rank": 273
+    },
+    {
+      "id": 290,
+      "name": "Mufti Muhammad Abdul Qadir Saeedi",
+      "language": "Saraiki",
+      "slug": "saraiki-mufti-abdul-qadir-saeedi",
+      "hasAudio": false,
+      "rank": 274
+    },
+    {
+      "id": 69,
+      "name": "Muhamed Mehanovic",
+      "language": "Serbian",
+      "slug": "serbian-mehanovi",
+      "hasAudio": false,
+      "rank": 275
+    },
+    {
+      "id": 188,
+      "name": "Muhammad Adnan",
+      "language": "Javanese",
+      "slug": "javanese-muhammad-adnan",
+      "hasAudio": false,
+      "rank": 276
+    },
+    {
+      "id": 126,
+      "name": "Muhammad Baba Ghtani",
+      "language": "Dagbani",
+      "slug": "dagbani-muhammad-baba-ghtani",
+      "hasAudio": false,
+      "rank": 277
+    },
+    {
+      "id": 247,
+      "name": "Muhammad Bin Abdul Hamid Silika",
+      "language": "Yau",
+      "slug": "yau-muhammad-bin-abdul-hamid-silika",
+      "hasAudio": false,
+      "rank": 278
+    },
+    {
+      "id": 56,
+      "name": "Muhammad Karakunnu and Vanidas Elayavoor",
+      "language": "Malayalam",
+      "slug": "malayalam-karakunnu-elayavoor",
+      "hasAudio": false,
+      "rank": 279
+    },
+    {
+      "id": 239,
+      "name": "Muhammad Saleh",
+      "language": "Uyghur",
+      "slug": "uighur-shaykh-muhammad-saleh",
+      "hasAudio": false,
+      "rank": 280
+    },
+    {
+      "id": 1,
+      "name": "Muhammad Zain Zahir al-Din Khaleel",
+      "language": "Amharic",
+      "slug": "amharic-zain",
+      "hasAudio": false,
+      "rank": 281
+    },
+    {
+      "id": 282,
+      "name": "Muhammed Sadiq and Muhammed Sani Habib",
+      "language": "Amharic",
+      "slug": "amharic-sadiq-sani",
+      "hasAudio": false,
+      "rank": 282
+    },
+    {
+      "id": 125,
+      "name": "Mustafa Mlivo",
+      "language": "Croatian",
+      "slug": "croatian-mustafa-mlivo",
+      "hasAudio": false,
+      "rank": 283
+    },
+    {
+      "id": 102,
+      "name": "Nykl",
+      "language": "Czech",
+      "slug": "czech-nykl",
+      "hasAudio": false,
+      "rank": 284
+    },
+    {
+      "id": 129,
+      "name": "Office of the president of Maldives",
+      "language": "Divehi",
+      "slug": "divehi-officeofthepres",
+      "hasAudio": false,
+      "rank": 285
+    },
+    {
+      "id": 78,
+      "name": "Pioneers of Translation Center",
+      "language": "Tajik",
+      "slug": "tajik-pioneers",
+      "hasAudio": false,
+      "rank": 286
+    },
+    {
+      "id": 177,
+      "name": "Rabila al Umry",
+      "language": "Gujarati",
+      "slug": "gujarati-rabila-al-umry",
+      "hasAudio": false,
+      "rank": 287
+    },
+    {
+      "id": 118,
+      "name": "Ramdane At Mansour",
+      "language": "Berber",
+      "slug": "berber-ramdane-at-mansour",
+      "hasAudio": false,
+      "rank": 288
+    },
+    {
+      "id": 303,
+      "name": "Rowwad Translation Center",
+      "language": "Romanian",
+      "slug": "romanian-rowwad",
+      "hasAudio": false,
+      "rank": 289
+    },
+    {
+      "id": 45,
+      "name": "Rowwad Translation Center",
+      "language": "Khmer",
+      "slug": "khmer-rowwad",
+      "hasAudio": false,
+      "rank": 290
+    },
+    {
+      "id": 54,
+      "name": "Rowwad Translation Center",
+      "language": "Maguindanao",
+      "slug": "maguindanao-rowwad",
+      "hasAudio": false,
+      "rank": 291
+    },
+    {
+      "id": 55,
+      "name": "Rowwad Translation Center",
+      "language": "Malagasy",
+      "slug": "malagasy-rowwad",
+      "hasAudio": false,
+      "rank": 292
+    },
+    {
+      "id": 57,
+      "name": "Rowwad Translation Center",
+      "language": "Moore",
+      "slug": "moore-rowwad",
+      "hasAudio": false,
+      "rank": 293
+    },
+    {
+      "id": 211,
+      "name": "Rowwad Translation Center",
+      "language": "Serbian",
+      "slug": "serbian-rowwad",
+      "hasAudio": false,
+      "rank": 294
+    },
+    {
+      "id": 128,
+      "name": "Rwwad Centre for Translation",
+      "language": "Dayak",
+      "slug": "dayak-kanayatn-rowwad",
+      "hasAudio": false,
+      "rank": 295
+    },
+    {
+      "id": 171,
+      "name": "Rwwad Centre for Translation",
+      "language": "Fulah",
+      "slug": "fulah-rowadtranslatio",
+      "hasAudio": false,
+      "rank": 296
+    },
+    {
+      "id": 206,
+      "name": "Rwwad Centre for Translation",
+      "language": "Romanian",
+      "slug": "romanian-project",
+      "hasAudio": false,
+      "rank": 297
+    },
+    {
+      "id": 36,
+      "name": "Ryoichi Mita",
+      "language": "Japanese",
+      "slug": "japanese-mita",
+      "hasAudio": false,
+      "rank": 298
+    },
+    {
+      "id": 187,
+      "name": "Sa'eed Ohtsuki",
+      "language": "Japanese",
+      "slug": "japanese-saeedsato",
+      "hasAudio": false,
+      "rank": 299
+    },
+    {
+      "id": 194,
+      "name": "Shams al Din Hakim",
+      "language": "Kyrgyz",
+      "slug": "kyrgyz-shams-al-din-hakim",
+      "hasAudio": false,
+      "rank": 300
+    },
+    {
+      "id": 98,
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni",
+      "language": "Yoruba",
+      "slug": "yoruba-aykyuni",
+      "hasAudio": false,
+      "rank": 301
+    },
+    {
+      "id": 207,
+      "name": "Sheikh Amisi Radjabu",
+      "language": "Rundi",
+      "slug": "rundi-sheikh-amisi-radjabu",
+      "hasAudio": false,
+      "rank": 302
+    },
+    {
+      "id": 182,
+      "name": "Sheikh Gihete Yusufu",
+      "language": "Ikirundi",
+      "slug": "ikirundi-gehiti",
+      "hasAudio": false,
+      "rank": 303
+    },
+    {
+      "id": 304,
+      "name": "Sheikh Gihete Yusufu",
+      "language": "Rundi",
+      "slug": "rundi-gehiti",
+      "hasAudio": false,
+      "rank": 304
+    },
+    {
+      "id": 74,
+      "name": "Sheikh Haroun Ismaeel",
+      "language": "Twi",
+      "slug": "twi-ismaeel",
+      "hasAudio": false,
+      "rank": 305
+    },
+    {
+      "id": 196,
+      "name": "Sheikh Hassan Gil",
+      "language": "Macedonian",
+      "slug": "macedonian-sheikhhassangil",
+      "hasAudio": false,
+      "rank": 306
+    },
+    {
+      "id": 110,
+      "name": "Sherif Ahmeti",
+      "language": "Albanian",
+      "slug": "albanian-sherif-ahmeti",
+      "hasAudio": false,
+      "rank": 307
+    },
+    {
+      "id": 51,
+      "name": "Sigitas Geda",
+      "language": "Lithuanian",
+      "slug": "lithuanian-geda",
+      "hasAudio": false,
+      "rank": 308
+    },
+    {
+      "id": 214,
+      "name": "Sotho Sheikh Elias Keke",
+      "language": "Sesotho",
+      "slug": "southern-sotho-sheikh-elias-keke",
+      "hasAudio": false,
+      "rank": 309
+    },
+    {
+      "id": 83,
+      "name": "Tatar",
+      "language": "Tatar",
+      "slug": "tatar-yakub",
+      "hasAudio": false,
+      "rank": 310
+    },
+    {
+      "id": 105,
+      "name": "Tg K H Mahjiddin Jusuf",
+      "language": "Acehnese",
+      "slug": "acehnese-tg-k-h-mahjiddin-jusuf",
+      "hasAudio": false,
+      "rank": 311
+    },
+    {
+      "id": 46,
+      "name": "The Rwanda Muslims Association team",
+      "language": "Kinyarwanda",
+      "slug": "kinyarwanda-rwanda-muslims",
+      "hasAudio": false,
+      "rank": 312
+    },
+    {
+      "id": 245,
+      "name": "Translation Pioneers Center",
+      "language": "Vietnamese",
+      "slug": "vietnamese-rwwad",
+      "hasAudio": false,
+      "rank": 313
+    },
+    {
+      "id": 903,
+      "name": "Transliteration (Advance Tajweed)",
+      "language": "",
+      "hasAudio": false,
+      "rank": 314
+    },
+    {
+      "id": 901,
+      "name": "Transliteration (Normal)",
+      "language": "",
+      "hasAudio": false,
+      "rank": 315
+    },
+    {
+      "id": 904,
+      "name": "Transliteration (Syllables)",
+      "language": "",
+      "hasAudio": false,
+      "rank": 316
+    },
+    {
+      "id": 902,
+      "name": "Transliteration (Tajweed)",
+      "language": "",
+      "hasAudio": false,
+      "rank": 317
+    },
+    {
+      "id": 122,
+      "name": "Youssef Lyoussi",
+      "language": "Catalan",
+      "slug": "catalan-youssef-lyoussi",
+      "hasAudio": false,
+      "rank": 318
+    }
+  ]
+}
