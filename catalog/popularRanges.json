@@ -1,0 +1,3782 @@
+[
+  {
+    "id": "fatihah",
+    "surah": 1,
+    "from": 1,
+    "to": 7,
+    "title": "Al-Fatihah",
+    "note": "The Opening, recited in every unit of prayer",
+    "priority": 1
+  },
+  {
+    "id": "kursi",
+    "surah": 2,
+    "from": 255,
+    "to": 255,
+    "title": "Ayat al-Kursi",
+    "note": "The verse of the Throne, said after every prescribed prayer",
+    "priority": 1
+  },
+  {
+    "id": "baqarah-end",
+    "surah": 2,
+    "from": 285,
+    "to": 286,
+    "title": "Last two verses",
+    "note": "Recited at night; sufficient for whoever recites them",
+    "priority": 1
+  },
+  {
+    "id": "kahf-open",
+    "surah": 18,
+    "from": 1,
+    "to": 10,
+    "title": "The opening",
+    "note": "Whoever memorizes ten verses is protected from the Dajjal",
+    "priority": 1
+  },
+  {
+    "id": "an-noor-35-35",
+    "surah": 24,
+    "from": 35,
+    "to": 35,
+    "title": "The Light verse",
+    "note": "Allah is the Light of the heavens and the earth",
+    "priority": 1
+  },
+  {
+    "id": "yaseen",
+    "surah": 36,
+    "from": 1,
+    "to": 12,
+    "title": "The opening",
+    "note": "The heart of the Quran; everything is recorded",
+    "priority": 1
+  },
+  {
+    "id": "yaseen-78-83",
+    "surah": 36,
+    "from": 78,
+    "to": 83,
+    "title": "The closing argument",
+    "note": "Does man not see we created him from a drop? Exalted is He",
+    "priority": 1
+  },
+  {
+    "id": "az-zumar-53-53",
+    "surah": 39,
+    "from": 53,
+    "to": 53,
+    "title": "Do not despair of Allah’s mercy",
+    "note": "O My servants who transgressed, do not despair",
+    "priority": 1
+  },
+  {
+    "id": "rahman",
+    "surah": 55,
+    "from": 1,
+    "to": 13,
+    "title": "The opening",
+    "note": "The Most Merciful taught the Quran; which favours will you deny?",
+    "priority": 1
+  },
+  {
+    "id": "waqiah",
+    "surah": 56,
+    "from": 1,
+    "to": 12,
+    "title": "The opening",
+    "note": "The three groups: the foremost, the right, the left",
+    "priority": 1
+  },
+  {
+    "id": "al-hashr-22-24",
+    "surah": 59,
+    "from": 22,
+    "to": 24,
+    "title": "The names of Allah",
+    "note": "The Creator, the Inventor, the Fashioner; the most beautiful names",
+    "priority": 1
+  },
+  {
+    "id": "mulk",
+    "surah": 67,
+    "from": 1,
+    "to": 11,
+    "title": "The opening",
+    "note": "Blessed is He in whose hand is dominion; the birds; the Fire",
+    "priority": 1
+  },
+  {
+    "id": "al-asr-1-3",
+    "surah": 103,
+    "from": 1,
+    "to": 3,
+    "title": "Al-Asr",
+    "note": "Man is in loss except those who believe and enjoin truth",
+    "priority": 1
+  },
+  {
+    "id": "al-kawthar-1-3",
+    "surah": 108,
+    "from": 1,
+    "to": 3,
+    "title": "Al-Kawthar",
+    "note": "We gave you abundance; pray and sacrifice; the hater is cut off",
+    "priority": 1
+  },
+  {
+    "id": "ikhlas",
+    "surah": 112,
+    "from": 1,
+    "to": 4,
+    "title": "Al-Ikhlas",
+    "note": "Say: He is Allah, the One; equal to a third of the Quran",
+    "priority": 1
+  },
+  {
+    "id": "falaq",
+    "surah": 113,
+    "from": 1,
+    "to": 5,
+    "title": "Al-Falaq",
+    "note": "Seek refuge from the evil of the dark and the envious",
+    "priority": 1
+  },
+  {
+    "id": "nas",
+    "surah": 114,
+    "from": 1,
+    "to": 6,
+    "title": "An-Nas",
+    "note": "Seek refuge in the Lord, King and God of mankind",
+    "priority": 1
+  },
+  {
+    "id": "al-faatiha-5-7",
+    "surah": 1,
+    "from": 5,
+    "to": 7,
+    "title": "The supplication",
+    "note": "You alone we worship; guide us to the straight path",
+    "priority": 2
+  },
+  {
+    "id": "al-baqara-1-5",
+    "surah": 2,
+    "from": 1,
+    "to": 5,
+    "title": "The opening",
+    "note": "The Book without doubt and the description of the believers",
+    "priority": 2
+  },
+  {
+    "id": "aal-i-imraan-190-194",
+    "surah": 3,
+    "from": 190,
+    "to": 194,
+    "title": "Signs in creation",
+    "note": "Those who remember Allah standing, sitting and on their sides",
+    "priority": 2
+  },
+  {
+    "id": "an-nisaa-34-35",
+    "surah": 4,
+    "from": 34,
+    "to": 35,
+    "title": "Marriage and reconciliation",
+    "note": "Maintenance of men and arbitration between spouses",
+    "priority": 2
+  },
+  {
+    "id": "al-maaida-3-3",
+    "surah": 5,
+    "from": 3,
+    "to": 3,
+    "title": "Perfection of the religion",
+    "note": "Today I have perfected your religion for you",
+    "priority": 2
+  },
+  {
+    "id": "al-an-59-59",
+    "surah": 6,
+    "from": 59,
+    "to": 59,
+    "title": "The keys of the unseen",
+    "note": "No leaf falls without His knowledge",
+    "priority": 2
+  },
+  {
+    "id": "al-a-54-56",
+    "surah": 7,
+    "from": 54,
+    "to": 56,
+    "title": "Lord of creation",
+    "note": "Call upon Him with fear and hope",
+    "priority": 2
+  },
+  {
+    "id": "al-anfaal-62-63",
+    "surah": 8,
+    "from": 62,
+    "to": 63,
+    "title": "Affection among hearts",
+    "note": "He joined their hearts; it is Allah who united them",
+    "priority": 2
+  },
+  {
+    "id": "at-tawba-40-40",
+    "surah": 9,
+    "from": 40,
+    "to": 40,
+    "title": "The cave",
+    "note": "Do not grieve; indeed Allah is with us",
+    "priority": 2
+  },
+  {
+    "id": "yunus-57-58",
+    "surah": 10,
+    "from": 57,
+    "to": 58,
+    "title": "Admonition and mercy",
+    "note": "Instruction has come to you; rejoice in Allah’s mercy",
+    "priority": 2
+  },
+  {
+    "id": "hud-114-114",
+    "surah": 11,
+    "from": 114,
+    "to": 114,
+    "title": "Establish prayer",
+    "note": "Good deeds remove misdeeds",
+    "priority": 2
+  },
+  {
+    "id": "yusuf-4-4",
+    "surah": 12,
+    "from": 4,
+    "to": 4,
+    "title": "Yusuf’s dream",
+    "note": "I saw eleven stars and the sun and moon prostrating",
+    "priority": 2
+  },
+  {
+    "id": "ar-ra-11-11",
+    "surah": 13,
+    "from": 11,
+    "to": 11,
+    "title": "Allah does not change a people",
+    "note": "Until they change what is in themselves",
+    "priority": 2
+  },
+  {
+    "id": "ibrahim-7-7",
+    "surah": 14,
+    "from": 7,
+    "to": 7,
+    "title": "If you are grateful",
+    "note": "I will surely increase you; if you deny, My punishment is severe",
+    "priority": 2
+  },
+  {
+    "id": "al-hijr-9-9",
+    "surah": 15,
+    "from": 9,
+    "to": 9,
+    "title": "Preservation of the Quran",
+    "note": "We sent down the Reminder and We will preserve it",
+    "priority": 2
+  },
+  {
+    "id": "an-nahl-90-90",
+    "surah": 16,
+    "from": 90,
+    "to": 90,
+    "title": "Justice and excellence",
+    "note": "Allah orders justice, excellence and giving to relatives",
+    "priority": 2
+  },
+  {
+    "id": "al-israa-1-1",
+    "surah": 17,
+    "from": 1,
+    "to": 1,
+    "title": "The night journey",
+    "note": "Exalted is He who took His servant by night",
+    "priority": 2
+  },
+  {
+    "id": "al-kahf-60-82",
+    "surah": 18,
+    "from": 60,
+    "to": 82,
+    "title": "Musa and Khidr",
+    "note": "The meeting of the two seas and its lessons",
+    "priority": 2
+  },
+  {
+    "id": "maryam-30-33",
+    "surah": 19,
+    "from": 30,
+    "to": 33,
+    "title": "The speech in the cradle",
+    "note": "Indeed I am a servant of Allah; He gave me the Book",
+    "priority": 2
+  },
+  {
+    "id": "taa-haa-14-14",
+    "surah": 20,
+    "from": 14,
+    "to": 14,
+    "title": "I am Allah",
+    "note": "Worship Me and establish prayer for My remembrance",
+    "priority": 2
+  },
+  {
+    "id": "al-anbiyaa-30-30",
+    "surah": 21,
+    "from": 30,
+    "to": 30,
+    "title": "Heavens and earth joined",
+    "note": "We parted them; every living thing is from water",
+    "priority": 2
+  },
+  {
+    "id": "al-hajj-37-37",
+    "surah": 22,
+    "from": 37,
+    "to": 37,
+    "title": "Piety reaches Him",
+    "note": "Neither meat nor blood reaches Allah, but your piety",
+    "priority": 2
+  },
+  {
+    "id": "al-muminoon-1-11",
+    "surah": 23,
+    "from": 1,
+    "to": 11,
+    "title": "The successful believers",
+    "note": "Prayer, zakat, chastity and the inheritance of Paradise",
+    "priority": 2
+  },
+  {
+    "id": "an-noor-30-31",
+    "surah": 24,
+    "from": 30,
+    "to": 31,
+    "title": "Lowering the gaze",
+    "note": "Modesty and the command to guard chastity",
+    "priority": 2
+  },
+  {
+    "id": "al-furqaan-30-30",
+    "surah": 25,
+    "from": 30,
+    "to": 30,
+    "title": "My people abandoned the Quran",
+    "note": "The Messenger’s complaint to his Lord",
+    "priority": 2
+  },
+  {
+    "id": "ash-shu-78-89",
+    "surah": 26,
+    "from": 78,
+    "to": 89,
+    "title": "Ibrahim’s discourse",
+    "note": "My Lord who created me; wealth will not benefit",
+    "priority": 2
+  },
+  {
+    "id": "an-naml-62-62",
+    "surah": 27,
+    "from": 62,
+    "to": 62,
+    "title": "Who responds to the distressed?",
+    "note": "Is He who answers the desperate and removes evil",
+    "priority": 2
+  },
+  {
+    "id": "al-qasas-22-24",
+    "surah": 28,
+    "from": 22,
+    "to": 24,
+    "title": "To Madyan",
+    "note": "My Lord, I am in need of whatever good You send",
+    "priority": 2
+  },
+  {
+    "id": "al-ankaboot-45-45",
+    "surah": 29,
+    "from": 45,
+    "to": 45,
+    "title": "Prayer prevents immorality",
+    "note": "Remembrance of Allah is greater",
+    "priority": 2
+  },
+  {
+    "id": "ar-room-21-21",
+    "surah": 30,
+    "from": 21,
+    "to": 21,
+    "title": "Spouses as a sign",
+    "note": "He placed affection and mercy between you",
+    "priority": 2
+  },
+  {
+    "id": "luqman-13-14",
+    "surah": 31,
+    "from": 13,
+    "to": 14,
+    "title": "Luqman’s first advice",
+    "note": "O my son, do not associate with Allah; be dutiful to parents",
+    "priority": 2
+  },
+  {
+    "id": "as-sajda-15-17",
+    "surah": 32,
+    "from": 15,
+    "to": 17,
+    "title": "Those who prostrate at night",
+    "note": "Their sides forsake the bed; no eye has seen their reward",
+    "priority": 2
+  },
+  {
+    "id": "al-ahzaab-21-21",
+    "surah": 33,
+    "from": 21,
+    "to": 21,
+    "title": "The Messenger as a model",
+    "note": "An excellent example for those hoping in Allah",
+    "priority": 2
+  },
+  {
+    "id": "saba-39-39",
+    "surah": 34,
+    "from": 39,
+    "to": 39,
+    "title": "Provision is His to give",
+    "note": "My Lord extends provision for whom He wills",
+    "priority": 2
+  },
+  {
+    "id": "faatir-15-17",
+    "surah": 35,
+    "from": 15,
+    "to": 17,
+    "title": "O mankind, you are the poor",
+    "note": "Allah is the Free of need, the Praiseworthy",
+    "priority": 2
+  },
+  {
+    "id": "yaseen-13-32",
+    "surah": 36,
+    "from": 13,
+    "to": 32,
+    "title": "The people of the town",
+    "note": "The parable of the messengers and the man who ran",
+    "priority": 2
+  },
+  {
+    "id": "as-saaffaat-99-111",
+    "surah": 37,
+    "from": 99,
+    "to": 111,
+    "title": "The sacrifice",
+    "note": "Grant me a righteous son; We ransomed him with a great sacrifice",
+    "priority": 2
+  },
+  {
+    "id": "saad-24-26",
+    "surah": 38,
+    "from": 24,
+    "to": 26,
+    "title": "Judgement and repentance",
+    "note": "He fell down in prostration; judge between people in truth",
+    "priority": 2
+  },
+  {
+    "id": "az-zumar-22-23",
+    "surah": 39,
+    "from": 22,
+    "to": 23,
+    "title": "Hearts tremble at remembrance",
+    "note": "The best statement, a Book consistent in its parts",
+    "priority": 2
+  },
+  {
+    "id": "al-ghaafir-60-60",
+    "surah": 40,
+    "from": 60,
+    "to": 60,
+    "title": "Call upon Me",
+    "note": "I will respond to you; those who disdain worship will enter Hell",
+    "priority": 2
+  },
+  {
+    "id": "fussilat-30-32",
+    "surah": 41,
+    "from": 30,
+    "to": 32,
+    "title": "The angels descend",
+    "note": "Do not fear and do not grieve; provision and forgiveness",
+    "priority": 2
+  },
+  {
+    "id": "ash-shura-11-11",
+    "surah": 42,
+    "from": 11,
+    "to": 11,
+    "title": "Nothing is like Him",
+    "note": "The Creator of the heavens and earth, the Hearing, the Seeing",
+    "priority": 2
+  },
+  {
+    "id": "az-zukhruf-61-61",
+    "surah": 43,
+    "from": 61,
+    "to": 61,
+    "title": "Isa is a sign of the Hour",
+    "note": "Follow Me; this is a straight path",
+    "priority": 2
+  },
+  {
+    "id": "ad-dukhaan-51-59",
+    "surah": 44,
+    "from": 51,
+    "to": 59,
+    "title": "The people of Paradise",
+    "note": "Enter in peace, secure; We made it easy in your tongue",
+    "priority": 2
+  },
+  {
+    "id": "al-jaathiya-22-23",
+    "surah": 45,
+    "from": 22,
+    "to": 23,
+    "title": "He who takes his desire as a god",
+    "note": "Allah misled him knowingly",
+    "priority": 2
+  },
+  {
+    "id": "al-ahqaf-13-16",
+    "surah": 46,
+    "from": 13,
+    "to": 16,
+    "title": "Steadfastness and parents",
+    "note": "No fear concerning them; enable me to be grateful",
+    "priority": 2
+  },
+  {
+    "id": "muhammad-15-15",
+    "surah": 47,
+    "from": 15,
+    "to": 15,
+    "title": "The parable of Paradise",
+    "note": "Rivers of unaltered water, milk, wine and honey",
+    "priority": 2
+  },
+  {
+    "id": "al-fath-1-4",
+    "surah": 48,
+    "from": 1,
+    "to": 4,
+    "title": "A clear victory",
+    "note": "He sent tranquillity into the hearts of the believers",
+    "priority": 2
+  },
+  {
+    "id": "al-hujuraat-11-12",
+    "surah": 49,
+    "from": 11,
+    "to": 12,
+    "title": "Do not mock, slander or backbite",
+    "note": "Would one of you like to eat the flesh of his brother?",
+    "priority": 2
+  },
+  {
+    "id": "qaaf-16-18",
+    "surah": 50,
+    "from": 16,
+    "to": 18,
+    "title": "Closer than the jugular vein",
+    "note": "Two angels recording what is said",
+    "priority": 2
+  },
+  {
+    "id": "adh-dhaariyat-47-51",
+    "surah": 51,
+    "from": 47,
+    "to": 51,
+    "title": "Our signs; do not set up two gods",
+    "note": "We are the expanders; so flee to Allah",
+    "priority": 2
+  },
+  {
+    "id": "at-tur-17-24",
+    "surah": 52,
+    "from": 17,
+    "to": 24,
+    "title": "The people of Paradise",
+    "note": "Gardens and bliss; eat and drink; young servants",
+    "priority": 2
+  },
+  {
+    "id": "an-najm-39-42",
+    "surah": 53,
+    "from": 39,
+    "to": 42,
+    "title": "Man has only what he strives for",
+    "note": "His striving will be seen; to your Lord is the destination",
+    "priority": 2
+  },
+  {
+    "id": "al-qamar-1-5",
+    "surah": 54,
+    "from": 1,
+    "to": 5,
+    "title": "The moon has split",
+    "note": "The Hour has come near; every matter is settled",
+    "priority": 2
+  },
+  {
+    "id": "ar-rahmaan-62-78",
+    "surah": 55,
+    "from": 62,
+    "to": 78,
+    "title": "The closing",
+    "note": "Gardens of Eden; blessed is the name of your Lord",
+    "priority": 2
+  },
+  {
+    "id": "al-waaqia-75-82",
+    "surah": 56,
+    "from": 75,
+    "to": 82,
+    "title": "The honored Quran",
+    "note": "None touch it except the purified; the Lord of the worlds",
+    "priority": 2
+  },
+  {
+    "id": "al-hadid-20-20",
+    "surah": 57,
+    "from": 20,
+    "to": 20,
+    "title": "The parable of this life",
+    "note": "Play, amusement and boasting; the Hereafter is the reward",
+    "priority": 2
+  },
+  {
+    "id": "al-mujaadila-7-10",
+    "surah": 58,
+    "from": 7,
+    "to": 10,
+    "title": "He is with them wherever they are",
+    "note": "Secret counsel; nothing is hidden from Allah",
+    "priority": 2
+  },
+  {
+    "id": "al-hashr-18-20",
+    "surah": 59,
+    "from": 18,
+    "to": 20,
+    "title": "Consider what you send forward",
+    "note": "Do not be like those who forgot Allah",
+    "priority": 2
+  },
+  {
+    "id": "al-mumtahana-4-6",
+    "surah": 60,
+    "from": 4,
+    "to": 6,
+    "title": "The example of Ibrahim",
+    "note": "There is an excellent example for you in Ibrahim",
+    "priority": 2
+  },
+  {
+    "id": "as-saff-2-4",
+    "surah": 61,
+    "from": 2,
+    "to": 4,
+    "title": "Why do you say what you do not do?",
+    "note": "Allah loves those fighting in His ranks",
+    "priority": 2
+  },
+  {
+    "id": "al-jumu-9-11",
+    "surah": 62,
+    "from": 9,
+    "to": 11,
+    "title": "Friday prayer",
+    "note": "Leave trade when the call is made; the bounty of Allah",
+    "priority": 2
+  },
+  {
+    "id": "al-munaafiqoon-7-8",
+    "surah": 63,
+    "from": 7,
+    "to": 8,
+    "title": "To Allah belongs the might",
+    "note": "Honour belongs to Allah, His Messenger and the believers",
+    "priority": 2
+  },
+  {
+    "id": "at-taghaabun-11-15",
+    "surah": 64,
+    "from": 11,
+    "to": 15,
+    "title": "No disaster except by permission",
+    "note": "Wealth and children are a trial; Allah has a great reward",
+    "priority": 2
+  },
+  {
+    "id": "at-talaaq-2-3",
+    "surah": 65,
+    "from": 2,
+    "to": 3,
+    "title": "Whoever fears Allah",
+    "note": "He will make a way out and provide from where he does not expect",
+    "priority": 2
+  },
+  {
+    "id": "at-tahrim-6-6",
+    "surah": 66,
+    "from": 6,
+    "to": 6,
+    "title": "Protect yourselves and your families",
+    "note": "Angels harsh and strong; do what they are commanded",
+    "priority": 2
+  },
+  {
+    "id": "al-mulk-12-15",
+    "surah": 67,
+    "from": 12,
+    "to": 15,
+    "title": "Forgiveness for those who fear in secret",
+    "note": "It is He who made the earth accessible",
+    "priority": 2
+  },
+  {
+    "id": "al-qalam-17-33",
+    "surah": 68,
+    "from": 17,
+    "to": 33,
+    "title": "The owners of the garden",
+    "note": "They swore to harvest in the morning; their garden perished",
+    "priority": 2
+  },
+  {
+    "id": "al-haaqqa-13-18",
+    "surah": 69,
+    "from": 13,
+    "to": 18,
+    "title": "The trumpet blast",
+    "note": "The Day of Judgement; the record of deeds",
+    "priority": 2
+  },
+  {
+    "id": "al-ma-19-35",
+    "surah": 70,
+    "from": 19,
+    "to": 35,
+    "title": "Man is created impatient",
+    "note": "Except the observers of prayer; those are honoured",
+    "priority": 2
+  },
+  {
+    "id": "nooh-10-12",
+    "surah": 71,
+    "from": 10,
+    "to": 12,
+    "title": "Ask forgiveness of your Lord",
+    "note": "He will send rain and increase wealth and children",
+    "priority": 2
+  },
+  {
+    "id": "al-jinn-1-7",
+    "surah": 72,
+    "from": 1,
+    "to": 7,
+    "title": "The jinn who listened",
+    "note": "We heard a wondrous Quran; it guides to the right path",
+    "priority": 2
+  },
+  {
+    "id": "al-muzzammil-1-10",
+    "surah": 73,
+    "from": 1,
+    "to": 10,
+    "title": "Stand the night in prayer",
+    "note": "Recite the Quran with measured recitation",
+    "priority": 2
+  },
+  {
+    "id": "al-muddaththir-1-7",
+    "surah": 74,
+    "from": 1,
+    "to": 7,
+    "title": "The opening",
+    "note": "Arise and warn; purify your garments; be patient for your Lord",
+    "priority": 2
+  },
+  {
+    "id": "al-qiyaama-16-19",
+    "surah": 75,
+    "from": 16,
+    "to": 19,
+    "title": "The Quran’s collection",
+    "note": "When We recite it, follow its recitation",
+    "priority": 2
+  },
+  {
+    "id": "al-insaan-1-10",
+    "surah": 76,
+    "from": 1,
+    "to": 10,
+    "title": "The opening",
+    "note": "Has a time come upon man? They feed the poor for His sake",
+    "priority": 2
+  },
+  {
+    "id": "al-mursalaat-48-50",
+    "surah": 77,
+    "from": 48,
+    "to": 50,
+    "title": "If they do not believe in this",
+    "note": "In what statement will they believe after it?",
+    "priority": 2
+  },
+  {
+    "id": "an-naba-1-20",
+    "surah": 78,
+    "from": 1,
+    "to": 20,
+    "title": "The great news",
+    "note": "The earth a bed, the mountains pegs, pairs and sleep",
+    "priority": 2
+  },
+  {
+    "id": "an-naazi-27-33",
+    "surah": 79,
+    "from": 27,
+    "to": 33,
+    "title": "Are you harder to create than the heaven?",
+    "note": "He made the earth a spread and brought out its water",
+    "priority": 2
+  },
+  {
+    "id": "abasa-1-16",
+    "surah": 80,
+    "from": 1,
+    "to": 16,
+    "title": "He frowned",
+    "note": "The blind man came; you turned away",
+    "priority": 2
+  },
+  {
+    "id": "at-takwir-1-14",
+    "surah": 81,
+    "from": 1,
+    "to": 14,
+    "title": "The opening",
+    "note": "When the sun is wrapped up and the sky stripped",
+    "priority": 2
+  },
+  {
+    "id": "al-infitaar-1-12",
+    "surah": 82,
+    "from": 1,
+    "to": 12,
+    "title": "The opening",
+    "note": "The sky cleft; every soul knows what it did; noble writers",
+    "priority": 2
+  },
+  {
+    "id": "al-mutaffifin-1-6",
+    "surah": 83,
+    "from": 1,
+    "to": 6,
+    "title": "Woe to those who give short measure",
+    "note": "Standing before the Lord of the worlds",
+    "priority": 2
+  },
+  {
+    "id": "al-inshiqaaq-1-12",
+    "surah": 84,
+    "from": 1,
+    "to": 12,
+    "title": "The opening",
+    "note": "When the sky is split; he who is given his record in his right hand",
+    "priority": 2
+  },
+  {
+    "id": "al-burooj-1-16",
+    "surah": 85,
+    "from": 1,
+    "to": 16,
+    "title": "By the constellations",
+    "note": "The people of the trench and the blazing fire",
+    "priority": 2
+  },
+  {
+    "id": "at-taariq-1-10",
+    "surah": 86,
+    "from": 1,
+    "to": 10,
+    "title": "By the night star",
+    "note": "Every soul has a guardian; let man see from what he was created",
+    "priority": 2
+  },
+  {
+    "id": "al-a-1-8",
+    "surah": 87,
+    "from": 1,
+    "to": 8,
+    "title": "Glorify the name of your Lord",
+    "note": "He created and proportioned; the pasture then dark stubble",
+    "priority": 2
+  },
+  {
+    "id": "al-ghaashiya-1-16",
+    "surah": 88,
+    "from": 1,
+    "to": 16,
+    "title": "Have there come to you the news?",
+    "note": "Faces humbled in a blazing fire; faces pleased in a high garden",
+    "priority": 2
+  },
+  {
+    "id": "al-fajr-15-20",
+    "surah": 89,
+    "from": 15,
+    "to": 20,
+    "title": "When tested with wealth or poverty",
+    "note": "No! You do not honour the orphan",
+    "priority": 2
+  },
+  {
+    "id": "al-balad-1-10",
+    "surah": 90,
+    "from": 1,
+    "to": 10,
+    "title": "I swear by this city",
+    "note": "We showed him the two ways; eyes, tongue and lips",
+    "priority": 2
+  },
+  {
+    "id": "ash-shams-1-10",
+    "surah": 91,
+    "from": 1,
+    "to": 10,
+    "title": "By the sun and the soul",
+    "note": "He succeeded who purified it and failed who corrupted it",
+    "priority": 2
+  },
+  {
+    "id": "al-lail-1-7",
+    "surah": 92,
+    "from": 1,
+    "to": 7,
+    "title": "By the night and the day",
+    "note": "The one who gives and fears; We will ease him to ease",
+    "priority": 2
+  },
+  {
+    "id": "ad-dhuhaa-1-5",
+    "surah": 93,
+    "from": 1,
+    "to": 5,
+    "title": "By the morning brightness",
+    "note": "Your Lord has not abandoned you; the Hereafter is better",
+    "priority": 2
+  },
+  {
+    "id": "ash-sharh-1-8",
+    "surah": 94,
+    "from": 1,
+    "to": 8,
+    "title": "Did We not expand your chest?",
+    "note": "With hardship comes ease; when you finish, stand up",
+    "priority": 2
+  },
+  {
+    "id": "at-tin-1-8",
+    "surah": 95,
+    "from": 1,
+    "to": 8,
+    "title": "By the fig and the olive",
+    "note": "We created man in the best form; is Allah not the best of judges?",
+    "priority": 2
+  },
+  {
+    "id": "al-alaq-1-5",
+    "surah": 96,
+    "from": 1,
+    "to": 5,
+    "title": "Read in the name of your Lord",
+    "note": "The first revelation; created man from a clinging clot",
+    "priority": 2
+  },
+  {
+    "id": "al-qadr-1-5",
+    "surah": 97,
+    "from": 1,
+    "to": 5,
+    "title": "The Night of Decree",
+    "note": "Better than a thousand months; peace until dawn",
+    "priority": 2
+  },
+  {
+    "id": "al-bayyina-6-8",
+    "surah": 98,
+    "from": 6,
+    "to": 8,
+    "title": "Those who believe are the best of creatures",
+    "note": "Their reward with their Lord: Gardens of Eden",
+    "priority": 2
+  },
+  {
+    "id": "az-zalzala-1-8",
+    "surah": 99,
+    "from": 1,
+    "to": 8,
+    "title": "When the earth is shaken",
+    "note": "Whoever does an atom’s weight of good will see it",
+    "priority": 2
+  },
+  {
+    "id": "al-aadiyaat-6-11",
+    "surah": 100,
+    "from": 6,
+    "to": 11,
+    "title": "Man is ungrateful to his Lord",
+    "note": "He loves wealth; the Day he is informed",
+    "priority": 2
+  },
+  {
+    "id": "al-qaari-6-11",
+    "surah": 101,
+    "from": 6,
+    "to": 11,
+    "title": "The striking calamity",
+    "note": "He whose scales are heavy has a pleasing life; the abyss",
+    "priority": 2
+  },
+  {
+    "id": "at-takaathur-1-8",
+    "surah": 102,
+    "from": 1,
+    "to": 8,
+    "title": "Competition for increase diverted you",
+    "note": "Until you visit the graves; you will see the Fire",
+    "priority": 2
+  },
+  {
+    "id": "al-asr-2-3",
+    "surah": 103,
+    "from": 2,
+    "to": 3,
+    "title": "The exception",
+    "note": "Faith, righteous deeds, truth and patience",
+    "priority": 2
+  },
+  {
+    "id": "al-humaza-4-9",
+    "surah": 104,
+    "from": 4,
+    "to": 9,
+    "title": "The Crusher",
+    "note": "The fire kindled by Allah, reaching the hearts",
+    "priority": 2
+  },
+  {
+    "id": "al-fil-1-5",
+    "surah": 105,
+    "from": 1,
+    "to": 5,
+    "title": "The companions of the elephant",
+    "note": "He sent against them birds and made them like eaten straw",
+    "priority": 2
+  },
+  {
+    "id": "quraish-1-4",
+    "surah": 106,
+    "from": 1,
+    "to": 4,
+    "title": "The familiarity of Quraysh",
+    "note": "Worship the Lord of this House who fed them",
+    "priority": 2
+  },
+  {
+    "id": "al-maa-1-7",
+    "surah": 107,
+    "from": 1,
+    "to": 7,
+    "title": "Have you seen the one who denies the Recompense?",
+    "note": "The orphan, the poor, the heedless in prayer",
+    "priority": 2
+  },
+  {
+    "id": "al-kawthar-1-2",
+    "surah": 108,
+    "from": 1,
+    "to": 2,
+    "title": "Abundance and prayer",
+    "note": "The command to pray and sacrifice",
+    "priority": 2
+  },
+  {
+    "id": "al-kaafiroon-1-6",
+    "surah": 109,
+    "from": 1,
+    "to": 6,
+    "title": "O disbelievers",
+    "note": "To you your religion and to me mine",
+    "priority": 2
+  },
+  {
+    "id": "an-nasr-1-3",
+    "surah": 110,
+    "from": 1,
+    "to": 3,
+    "title": "When the victory of Allah comes",
+    "note": "Entering the religion in multitudes; glorify and seek forgiveness",
+    "priority": 2
+  },
+  {
+    "id": "al-masad-1-5",
+    "surah": 111,
+    "from": 1,
+    "to": 5,
+    "title": "May the hands of Abu Lahab be ruined",
+    "note": "His wealth will not avail; his wife with firewood",
+    "priority": 2
+  },
+  {
+    "id": "al-ikhlaas-1-2",
+    "surah": 112,
+    "from": 1,
+    "to": 2,
+    "title": "The One, the Eternal Refuge",
+    "note": "The core of the surah",
+    "priority": 2
+  },
+  {
+    "id": "al-falaq-3-5",
+    "surah": 113,
+    "from": 3,
+    "to": 5,
+    "title": "From the dark of night",
+    "note": "Witches blowing on knots; the envier",
+    "priority": 2
+  },
+  {
+    "id": "an-naas-4-6",
+    "surah": 114,
+    "from": 4,
+    "to": 6,
+    "title": "The whisperer who withdraws",
+    "note": "Who whispers in the breasts of mankind",
+    "priority": 2
+  },
+  {
+    "id": "al-faatiha-1-4",
+    "surah": 1,
+    "from": 1,
+    "to": 4,
+    "title": "Opening praise",
+    "note": "Praise of Allah, the Most Merciful, Master of the Day of Judgement",
+    "priority": 3
+  },
+  {
+    "id": "al-baqara-186-186",
+    "surah": 2,
+    "from": 186,
+    "to": 186,
+    "title": "The nearness of Allah",
+    "note": "When My servants ask about Me, I am near",
+    "priority": 3
+  },
+  {
+    "id": "aal-i-imraan-26-27",
+    "surah": 3,
+    "from": 26,
+    "to": 27,
+    "title": "Sovereignty supplication",
+    "note": "Say: O Allah, Owner of all sovereignty",
+    "priority": 3
+  },
+  {
+    "id": "an-nisaa-135-135",
+    "surah": 4,
+    "from": 135,
+    "to": 135,
+    "title": "Stand for justice",
+    "note": "Be upholders of justice, witnesses for Allah",
+    "priority": 3
+  },
+  {
+    "id": "al-maaida-32-32",
+    "surah": 5,
+    "from": 32,
+    "to": 32,
+    "title": "The sanctity of life",
+    "note": "Whoever kills a soul, as if he killed all mankind",
+    "priority": 3
+  },
+  {
+    "id": "al-an-101-103",
+    "surah": 6,
+    "from": 101,
+    "to": 103,
+    "title": "The Originator",
+    "note": "Nothing is like Him; He is the All-Hearing, All-Seeing",
+    "priority": 3
+  },
+  {
+    "id": "al-a-172-172",
+    "surah": 7,
+    "from": 172,
+    "to": 172,
+    "title": "The covenant of souls",
+    "note": "Am I not your Lord? They said: yes",
+    "priority": 3
+  },
+  {
+    "id": "al-anfaal-29-29",
+    "surah": 8,
+    "from": 29,
+    "to": 29,
+    "title": "The criterion",
+    "note": "Fear Allah and He will give you a criterion",
+    "priority": 3
+  },
+  {
+    "id": "at-tawba-128-129",
+    "surah": 9,
+    "from": 128,
+    "to": 129,
+    "title": "The closing verses",
+    "note": "A Messenger from among you; the Lord of the great Throne",
+    "priority": 3
+  },
+  {
+    "id": "yunus-62-63",
+    "surah": 10,
+    "from": 62,
+    "to": 63,
+    "title": "The friends of Allah",
+    "note": "No fear concerning them, nor will they grieve",
+    "priority": 3
+  },
+  {
+    "id": "hud-6-6",
+    "surah": 11,
+    "from": 6,
+    "to": 6,
+    "title": "Provision for every creature",
+    "note": "No creature on earth but its provision is from Allah",
+    "priority": 3
+  },
+  {
+    "id": "yusuf-86-87",
+    "surah": 12,
+    "from": 86,
+    "to": 87,
+    "title": "Patience and hope",
+    "note": "I only complain to Allah; do not despair of His mercy",
+    "priority": 3
+  },
+  {
+    "id": "ar-ra-28-28",
+    "surah": 13,
+    "from": 28,
+    "to": 28,
+    "title": "Hearts find rest",
+    "note": "In the remembrance of Allah do hearts find rest",
+    "priority": 3
+  },
+  {
+    "id": "ibrahim-24-26",
+    "surah": 14,
+    "from": 24,
+    "to": 26,
+    "title": "The example of the good word",
+    "note": "A good word is like a good tree",
+    "priority": 3
+  },
+  {
+    "id": "al-hijr-26-29",
+    "surah": 15,
+    "from": 26,
+    "to": 29,
+    "title": "Creation of Adam",
+    "note": "I breathed into him of My spirit; prostrate to him",
+    "priority": 3
+  },
+  {
+    "id": "an-nahl-97-97",
+    "surah": 16,
+    "from": 97,
+    "to": 97,
+    "title": "The good life",
+    "note": "Whoever does righteousness, We will give a good life",
+    "priority": 3
+  },
+  {
+    "id": "al-israa-23-24",
+    "surah": 17,
+    "from": 23,
+    "to": 24,
+    "title": "Parents",
+    "note": "Your Lord has decreed that you worship none but Him",
+    "priority": 3
+  },
+  {
+    "id": "al-kahf-83-101",
+    "surah": 18,
+    "from": 83,
+    "to": 101,
+    "title": "Dhul-Qarnayn",
+    "note": "The far west and east, and Ya’juj and Ma’juj",
+    "priority": 3
+  },
+  {
+    "id": "maryam-1-11",
+    "surah": 19,
+    "from": 1,
+    "to": 11,
+    "title": "The opening",
+    "note": "The mercy of your Lord to Zakariya",
+    "priority": 3
+  },
+  {
+    "id": "taa-haa-25-28",
+    "surah": 20,
+    "from": 25,
+    "to": 28,
+    "title": "Musa’s supplication",
+    "note": "My Lord, expand for me my chest and ease my task",
+    "priority": 3
+  },
+  {
+    "id": "al-anbiyaa-87-88",
+    "surah": 21,
+    "from": 87,
+    "to": 88,
+    "title": "Yunus’ supplication",
+    "note": "There is no deity except You; I was of the wrongdoers",
+    "priority": 3
+  },
+  {
+    "id": "al-hajj-46-46",
+    "surah": 22,
+    "from": 46,
+    "to": 46,
+    "title": "Hearts are blinded",
+    "note": "It is not the eyes that are blind but the hearts",
+    "priority": 3
+  },
+  {
+    "id": "al-muminoon-115-118",
+    "surah": 23,
+    "from": 115,
+    "to": 118,
+    "title": "Did you think We created you in play?",
+    "note": "Exalted is Allah, the true King",
+    "priority": 3
+  },
+  {
+    "id": "an-noor-11-20",
+    "surah": 24,
+    "from": 11,
+    "to": 20,
+    "title": "The slander of Aisha",
+    "note": "Those who brought the lie",
+    "priority": 3
+  },
+  {
+    "id": "al-furqaan-63-76",
+    "surah": 25,
+    "from": 63,
+    "to": 76,
+    "title": "The servants of the Most Merciful",
+    "note": "Their supplication: comfort of our eyes, a settlement and residence",
+    "priority": 3
+  },
+  {
+    "id": "ash-shu-192-197",
+    "surah": 26,
+    "from": 192,
+    "to": 197,
+    "title": "The revelation",
+    "note": "It is in the former scriptures",
+    "priority": 3
+  },
+  {
+    "id": "an-naml-18-19",
+    "surah": 27,
+    "from": 18,
+    "to": 19,
+    "title": "The valley of the ants",
+    "note": "Enter your dwellings, lest Sulayman crush you",
+    "priority": 3
+  },
+  {
+    "id": "al-qasas-56-56",
+    "surah": 28,
+    "from": 56,
+    "to": 56,
+    "title": "Allah guides whom He wills",
+    "note": "You do not guide whom you like",
+    "priority": 3
+  },
+  {
+    "id": "al-ankaboot-69-69",
+    "surah": 29,
+    "from": 69,
+    "to": 69,
+    "title": "Those who strive",
+    "note": "We will surely guide them to Our paths",
+    "priority": 3
+  },
+  {
+    "id": "ar-room-30-30",
+    "surah": 30,
+    "from": 30,
+    "to": 30,
+    "title": "The natural disposition",
+    "note": "Set your face toward the religion, the fitrah of Allah",
+    "priority": 3
+  },
+  {
+    "id": "luqman-34-34",
+    "surah": 31,
+    "from": 34,
+    "to": 34,
+    "title": "The keys of the unseen",
+    "note": "Only Allah knows the Hour, the rain and the wombs",
+    "priority": 3
+  },
+  {
+    "id": "as-sajda-1-9",
+    "surah": 32,
+    "from": 1,
+    "to": 9,
+    "title": "The opening and creation",
+    "note": "He fashioned man and breathed into him of His spirit",
+    "priority": 3
+  },
+  {
+    "id": "al-ahzaab-56-56",
+    "surah": 33,
+    "from": 56,
+    "to": 56,
+    "title": "Blessings on the Prophet",
+    "note": "Allah and His angels send blessings upon him",
+    "priority": 3
+  },
+  {
+    "id": "saba-1-2",
+    "surah": 34,
+    "from": 1,
+    "to": 2,
+    "title": "All praise belongs to Allah",
+    "note": "He knows what enters the earth and what comes out",
+    "priority": 3
+  },
+  {
+    "id": "faatir-27-28",
+    "surah": 35,
+    "from": 27,
+    "to": 28,
+    "title": "Scholars fear Allah most",
+    "note": "Only those who fear Allah among His servants are knowing",
+    "priority": 3
+  },
+  {
+    "id": "yaseen-55-58",
+    "surah": 36,
+    "from": 55,
+    "to": 58,
+    "title": "The joy of Paradise",
+    "note": "They and their spouses in shade; peace from a Merciful Lord",
+    "priority": 3
+  },
+  {
+    "id": "as-saaffaat-180-182",
+    "surah": 37,
+    "from": 180,
+    "to": 182,
+    "title": "The closing glorification",
+    "note": "Peace upon the messengers; praise to Allah",
+    "priority": 3
+  },
+  {
+    "id": "saad-41-44",
+    "surah": 38,
+    "from": 41,
+    "to": 44,
+    "title": "Ayyub",
+    "note": "Strike the ground with your foot; a cool washing place",
+    "priority": 3
+  },
+  {
+    "id": "az-zumar-9-9",
+    "surah": 39,
+    "from": 9,
+    "to": 9,
+    "title": "Are the knowing equal to the ignorant?",
+    "note": "Only the people of understanding remember",
+    "priority": 3
+  },
+  {
+    "id": "al-ghaafir-7-9",
+    "surah": 40,
+    "from": 7,
+    "to": 9,
+    "title": "The angels carrying the Throne",
+    "note": "They ask forgiveness for the believers",
+    "priority": 3
+  },
+  {
+    "id": "fussilat-34-35",
+    "surah": 41,
+    "from": 34,
+    "to": 35,
+    "title": "Repel evil with good",
+    "note": "Not equal are the good deed and the bad",
+    "priority": 3
+  },
+  {
+    "id": "ash-shura-36-43",
+    "surah": 42,
+    "from": 36,
+    "to": 43,
+    "title": "Whatever you have is temporary",
+    "note": "What is with Allah is better and lasting; patient forgiveness",
+    "priority": 3
+  },
+  {
+    "id": "az-zukhruf-68-73",
+    "surah": 43,
+    "from": 68,
+    "to": 73,
+    "title": "The people of Paradise",
+    "note": "Enter Paradise, you and your spouses, rejoicing",
+    "priority": 3
+  },
+  {
+    "id": "ad-dukhaan-1-16",
+    "surah": 44,
+    "from": 1,
+    "to": 16,
+    "title": "The blessed night",
+    "note": "We sent it down in a blessed night; every matter decreed",
+    "priority": 3
+  },
+  {
+    "id": "al-jaathiya-20-21",
+    "surah": 45,
+    "from": 20,
+    "to": 21,
+    "title": "Guidance and mercy",
+    "note": "Do those who commit evil think they are equal?",
+    "priority": 3
+  },
+  {
+    "id": "al-ahqaf-29-32",
+    "surah": 46,
+    "from": 29,
+    "to": 32,
+    "title": "The jinn who listened",
+    "note": "O our people, respond to the caller of Allah",
+    "priority": 3
+  },
+  {
+    "id": "muhammad-19-19",
+    "surah": 47,
+    "from": 19,
+    "to": 19,
+    "title": "Know that there is no deity except Allah",
+    "note": "Ask forgiveness for your sin",
+    "priority": 3
+  },
+  {
+    "id": "al-fath-29-29",
+    "surah": 48,
+    "from": 29,
+    "to": 29,
+    "title": "The closing verse",
+    "note": "Muhammad is the Messenger of Allah; a likeness in the Torah and Gospel",
+    "priority": 3
+  },
+  {
+    "id": "al-hujuraat-13-13",
+    "surah": 49,
+    "from": 13,
+    "to": 13,
+    "title": "The most noble is the most righteous",
+    "note": "We made you peoples and tribes that you may know one another",
+    "priority": 3
+  },
+  {
+    "id": "qaaf-38-39",
+    "surah": 50,
+    "from": 38,
+    "to": 39,
+    "title": "Patience and praise",
+    "note": "Exalt with praise before sunrise and sunset",
+    "priority": 3
+  },
+  {
+    "id": "adh-dhaariyat-56-58",
+    "surah": 51,
+    "from": 56,
+    "to": 58,
+    "title": "I created jinn and mankind to worship Me",
+    "note": "Allah is the Provider, the Lord of strength",
+    "priority": 3
+  },
+  {
+    "id": "at-tur-29-34",
+    "surah": 52,
+    "from": 29,
+    "to": 34,
+    "title": "Are you in doubt about the Quran?",
+    "note": "Produce a statement like it if you are truthful",
+    "priority": 3
+  },
+  {
+    "id": "an-najm-1-18",
+    "surah": 53,
+    "from": 1,
+    "to": 18,
+    "title": "The opening",
+    "note": "By the star when it descends; the vision of the Prophet",
+    "priority": 3
+  },
+  {
+    "id": "al-qamar-17-17",
+    "surah": 54,
+    "from": 17,
+    "to": 17,
+    "title": "Easy for remembrance",
+    "note": "Is there any who will remember?",
+    "priority": 3
+  },
+  {
+    "id": "ar-rahmaan-26-30",
+    "surah": 55,
+    "from": 26,
+    "to": 30,
+    "title": "Allah is the Everlasting",
+    "note": "Everyone on earth perishes; what is with Him remains",
+    "priority": 3
+  },
+  {
+    "id": "al-waaqia-83-96",
+    "surah": 56,
+    "from": 83,
+    "to": 96,
+    "title": "The moment of death",
+    "note": "Why not when the soul reaches the throat? Glorify your Lord",
+    "priority": 3
+  },
+  {
+    "id": "al-hadid-22-24",
+    "surah": 57,
+    "from": 22,
+    "to": 24,
+    "title": "No disaster except by Allah’s permission",
+    "note": "Do not grieve; Allah does not like the arrogant",
+    "priority": 3
+  },
+  {
+    "id": "al-mujaadila-11-11",
+    "surah": 58,
+    "from": 11,
+    "to": 11,
+    "title": "Allah raises those with knowledge",
+    "note": "Make room and Allah will make room for you",
+    "priority": 3
+  },
+  {
+    "id": "al-hashr-6-7",
+    "surah": 59,
+    "from": 6,
+    "to": 7,
+    "title": "What Allah gave to His Messenger",
+    "note": "For Allah, the Messenger, relatives, orphans and the poor",
+    "priority": 3
+  },
+  {
+    "id": "al-mumtahana-7-9",
+    "surah": 60,
+    "from": 7,
+    "to": 9,
+    "title": "Allah may bring about affection",
+    "note": "He does not forbid kindness to those who did not fight you",
+    "priority": 3
+  },
+  {
+    "id": "as-saff-10-13",
+    "surah": 61,
+    "from": 10,
+    "to": 13,
+    "title": "A trade that saves you",
+    "note": "Believe in Allah and His Messenger; another favour",
+    "priority": 3
+  },
+  {
+    "id": "al-jumu-1-4",
+    "surah": 62,
+    "from": 1,
+    "to": 4,
+    "title": "That is the bounty of Allah",
+    "note": "He sent among the unlettered a Messenger",
+    "priority": 3
+  },
+  {
+    "id": "al-munaafiqoon-9-11",
+    "surah": 63,
+    "from": 9,
+    "to": 11,
+    "title": "Do not let wealth distract you",
+    "note": "Spend before death comes; Allah is knowing and forbearing",
+    "priority": 3
+  },
+  {
+    "id": "at-taghaabun-16-18",
+    "surah": 64,
+    "from": 16,
+    "to": 18,
+    "title": "Fear Allah as much as you can",
+    "note": "If you loan Allah a goodly loan, He will multiply it",
+    "priority": 3
+  },
+  {
+    "id": "at-talaaq-12-12",
+    "surah": 65,
+    "from": 12,
+    "to": 12,
+    "title": "Allah created seven heavens",
+    "note": "His command descends among them",
+    "priority": 3
+  },
+  {
+    "id": "at-tahrim-8-8",
+    "surah": 66,
+    "from": 8,
+    "to": 8,
+    "title": "Turn to Allah in repentance",
+    "note": "Our Lord, perfect our light and forgive us",
+    "priority": 3
+  },
+  {
+    "id": "al-mulk-25-30",
+    "surah": 67,
+    "from": 25,
+    "to": 30,
+    "title": "The closing",
+    "note": "Say: Allah knows; if your water were to sink, who brings it?",
+    "priority": 3
+  },
+  {
+    "id": "al-qalam-51-52",
+    "surah": 68,
+    "from": 51,
+    "to": 52,
+    "title": "It is only a reminder",
+    "note": "Those who disbelieve would almost make you slip with their eyes",
+    "priority": 3
+  },
+  {
+    "id": "al-haaqqa-25-37",
+    "surah": 69,
+    "from": 25,
+    "to": 37,
+    "title": "The record in the left hand",
+    "note": "I wish I had not been given my record",
+    "priority": 3
+  },
+  {
+    "id": "al-ma-1-4",
+    "surah": 70,
+    "from": 1,
+    "to": 4,
+    "title": "A supplicant asked",
+    "note": "The angels ascend to Him in a Day of fifty thousand years",
+    "priority": 3
+  },
+  {
+    "id": "nooh-26-28",
+    "surah": 71,
+    "from": 26,
+    "to": 28,
+    "title": "The supplication of Nuh",
+    "note": "My Lord, forgive me and my parents and the believers",
+    "priority": 3
+  },
+  {
+    "id": "al-jinn-20-23",
+    "surah": 72,
+    "from": 20,
+    "to": 23,
+    "title": "Say: I call only upon my Lord",
+    "note": "I cannot harm or benefit you",
+    "priority": 3
+  },
+  {
+    "id": "al-muzzammil-20-20",
+    "surah": 73,
+    "from": 20,
+    "to": 20,
+    "title": "The closing",
+    "note": "He knows you cannot do it all night; recite what is easy",
+    "priority": 3
+  },
+  {
+    "id": "al-muddaththir-27-48",
+    "surah": 74,
+    "from": 27,
+    "to": 48,
+    "title": "What is Saqar?",
+    "note": "We were not of those who prayed; no intercession avails",
+    "priority": 3
+  },
+  {
+    "id": "al-qiyaama-31-40",
+    "surah": 75,
+    "from": 31,
+    "to": 40,
+    "title": "Did man think he would be left in vain?",
+    "note": "Not a drop of sperm; is He not able to give life?",
+    "priority": 3
+  },
+  {
+    "id": "al-insaan-23-31",
+    "surah": 76,
+    "from": 23,
+    "to": 31,
+    "title": "We revealed the Quran progressively",
+    "note": "Whoever wills, let him take a path to his Lord",
+    "priority": 3
+  },
+  {
+    "id": "al-mursalaat-1-15",
+    "surah": 77,
+    "from": 1,
+    "to": 15,
+    "title": "The opening",
+    "note": "By the winds sent forth; woe that Day to the deniers",
+    "priority": 3
+  },
+  {
+    "id": "an-naba-31-40",
+    "surah": 78,
+    "from": 31,
+    "to": 40,
+    "title": "The righteous and the Day of Separation",
+    "note": "A Day when man sees what his hands sent",
+    "priority": 3
+  },
+  {
+    "id": "an-naazi-34-46",
+    "surah": 79,
+    "from": 34,
+    "to": 46,
+    "title": "The great catastrophe",
+    "note": "The Day man remembers what he strove for",
+    "priority": 3
+  },
+  {
+    "id": "abasa-33-42",
+    "surah": 80,
+    "from": 33,
+    "to": 42,
+    "title": "The Blaring Cry",
+    "note": "The Day a man flees from his brother, mother and father",
+    "priority": 3
+  },
+  {
+    "id": "at-takwir-15-25",
+    "surah": 81,
+    "from": 15,
+    "to": 25,
+    "title": "The oath of the stars",
+    "note": "The Quran brought by a noble messenger",
+    "priority": 3
+  },
+  {
+    "id": "al-infitaar-13-19",
+    "surah": 82,
+    "from": 13,
+    "to": 19,
+    "title": "The righteous and the wicked",
+    "note": "The Day no soul will possess anything for another",
+    "priority": 3
+  },
+  {
+    "id": "al-mutaffifin-29-36",
+    "surah": 83,
+    "from": 29,
+    "to": 36,
+    "title": "The mocking of the believers",
+    "note": "The believers will laugh at the disbelievers",
+    "priority": 3
+  },
+  {
+    "id": "al-inshiqaaq-6-15",
+    "surah": 84,
+    "from": 6,
+    "to": 15,
+    "title": "Man is laboring toward his Lord",
+    "note": "He will meet Him; he thinks he will never return",
+    "priority": 3
+  },
+  {
+    "id": "al-burooj-17-22",
+    "surah": 85,
+    "from": 17,
+    "to": 22,
+    "title": "The Quran in a guarded Tablet",
+    "note": "Has there come to you the story of the armies?",
+    "priority": 3
+  },
+  {
+    "id": "at-taariq-11-17",
+    "surah": 86,
+    "from": 11,
+    "to": 17,
+    "title": "By the rain-holding sky",
+    "note": "It is a decisive word; leave the deniers to their schemes",
+    "priority": 3
+  },
+  {
+    "id": "al-a-9-15",
+    "surah": 87,
+    "from": 9,
+    "to": 15,
+    "title": "Remind if it benefits",
+    "note": "He has prospered who purifies and remembers",
+    "priority": 3
+  },
+  {
+    "id": "al-ghaashiya-21-26",
+    "surah": 88,
+    "from": 21,
+    "to": 26,
+    "title": "So remind",
+    "note": "You are only a reminder; to Us is their return",
+    "priority": 3
+  },
+  {
+    "id": "al-fajr-21-30",
+    "surah": 89,
+    "from": 21,
+    "to": 30,
+    "title": "The Day the sky is shattered",
+    "note": "O peaceful soul, return to your Lord and enter My Paradise",
+    "priority": 3
+  },
+  {
+    "id": "al-balad-11-16",
+    "surah": 90,
+    "from": 11,
+    "to": 16,
+    "title": "The steep path",
+    "note": "Freeing a slave, feeding in a day of famine",
+    "priority": 3
+  },
+  {
+    "id": "ash-shams-11-15",
+    "surah": 91,
+    "from": 11,
+    "to": 15,
+    "title": "Thamud denied",
+    "note": "The she-camel; they hamstrung her and were levelled",
+    "priority": 3
+  },
+  {
+    "id": "al-lail-8-11",
+    "surah": 92,
+    "from": 8,
+    "to": 11,
+    "title": "The stingy and the self-sufficient",
+    "note": "His wealth will not avail him when he falls",
+    "priority": 3
+  },
+  {
+    "id": "ad-dhuhaa-6-11",
+    "surah": 93,
+    "from": 6,
+    "to": 11,
+    "title": "He found you and guided you",
+    "note": "The orphan, the seeker, the beggar; proclaim the favour",
+    "priority": 3
+  },
+  {
+    "id": "ash-sharh-5-6",
+    "surah": 94,
+    "from": 5,
+    "to": 6,
+    "title": "With hardship is ease",
+    "note": "Repeated twice for reassurance",
+    "priority": 3
+  },
+  {
+    "id": "at-tin-4-6",
+    "surah": 95,
+    "from": 4,
+    "to": 6,
+    "title": "The best form, then the lowest",
+    "note": "Except those who believe and do righteous deeds",
+    "priority": 3
+  },
+  {
+    "id": "al-alaq-6-14",
+    "surah": 96,
+    "from": 6,
+    "to": 14,
+    "title": "Man transgresses as he sees himself rich",
+    "note": "Have you seen the one who forbids a servant from praying?",
+    "priority": 3
+  },
+  {
+    "id": "al-qadr-3-5",
+    "surah": 97,
+    "from": 3,
+    "to": 5,
+    "title": "Peace until dawn",
+    "note": "The angels descend by permission of their Lord",
+    "priority": 3
+  },
+  {
+    "id": "al-bayyina-1-5",
+    "surah": 98,
+    "from": 1,
+    "to": 5,
+    "title": "The clear proof",
+    "note": "They were commanded only to worship Allah sincerely",
+    "priority": 3
+  },
+  {
+    "id": "az-zalzala-6-8",
+    "surah": 99,
+    "from": 6,
+    "to": 8,
+    "title": "That Day people emerge in groups",
+    "note": "Your Lord will have inspired it",
+    "priority": 3
+  },
+  {
+    "id": "al-aadiyaat-1-5",
+    "surah": 100,
+    "from": 1,
+    "to": 5,
+    "title": "By the panting steeds",
+    "note": "The raid at dawn and the dust rising",
+    "priority": 3
+  },
+  {
+    "id": "al-qaari-1-5",
+    "surah": 101,
+    "from": 1,
+    "to": 5,
+    "title": "The Day of scattered moths",
+    "note": "People like moths and mountains like wool",
+    "priority": 3
+  },
+  {
+    "id": "at-takaathur-5-8",
+    "surah": 102,
+    "from": 5,
+    "to": 8,
+    "title": "If you knew with certain knowledge",
+    "note": "Then you would see the Hellfire with certainty",
+    "priority": 3
+  },
+  {
+    "id": "al-humaza-1-3",
+    "surah": 104,
+    "from": 1,
+    "to": 3,
+    "title": "Woe to every mocker",
+    "note": "Who gathers wealth and counts it",
+    "priority": 3
+  },
+  {
+    "id": "al-fil-2-5",
+    "surah": 105,
+    "from": 2,
+    "to": 5,
+    "title": "Their plan and His response",
+    "note": "Their plan brought them to ruin",
+    "priority": 3
+  },
+  {
+    "id": "quraish-3-4",
+    "surah": 106,
+    "from": 3,
+    "to": 4,
+    "title": "The Lord of this House",
+    "note": "He gave them security and food",
+    "priority": 3
+  },
+  {
+    "id": "al-maa-4-7",
+    "surah": 107,
+    "from": 4,
+    "to": 7,
+    "title": "Woe to those who pray heedlessly",
+    "note": "Those who show off and withhold small kindness",
+    "priority": 3
+  },
+  {
+    "id": "al-kaafiroon-3-6",
+    "surah": 109,
+    "from": 3,
+    "to": 6,
+    "title": "I do not worship what you worship",
+    "note": "The separation of worship",
+    "priority": 3
+  },
+  {
+    "id": "an-nasr-2-3",
+    "surah": 110,
+    "from": 2,
+    "to": 3,
+    "title": "The religion entering in multitudes",
+    "note": "The command to glorify and ask forgiveness",
+    "priority": 3
+  },
+  {
+    "id": "al-masad-2-5",
+    "surah": 111,
+    "from": 2,
+    "to": 5,
+    "title": "His wealth will not avail him",
+    "note": "The carrier of firewood with a rope of palm fibre",
+    "priority": 3
+  },
+  {
+    "id": "al-baqara-152-157",
+    "surah": 2,
+    "from": 152,
+    "to": 157,
+    "title": "Remembrance and patience",
+    "note": "Remember Me and be patient over loss; peace on the patient",
+    "priority": 4
+  },
+  {
+    "id": "al-baqara-163-164",
+    "surah": 2,
+    "from": 163,
+    "to": 164,
+    "title": "Signs in creation",
+    "note": "The heavens, the alternation of night and day, the rain",
+    "priority": 4
+  },
+  {
+    "id": "aal-i-imraan-31-31",
+    "surah": 3,
+    "from": 31,
+    "to": 31,
+    "title": "Love and following",
+    "note": "If you love Allah, follow me and Allah will love you",
+    "priority": 4
+  },
+  {
+    "id": "aal-i-imraan-133-136",
+    "surah": 3,
+    "from": 133,
+    "to": 136,
+    "title": "Hasten to forgiveness",
+    "note": "A Garden prepared for the righteous",
+    "priority": 4
+  },
+  {
+    "id": "aal-i-imraan-185-185",
+    "surah": 3,
+    "from": 185,
+    "to": 185,
+    "title": "Every soul tastes death",
+    "note": "Each soul shall taste death and you will be returned to Us",
+    "priority": 4
+  },
+  {
+    "id": "aal-i-imraan-200-200",
+    "surah": 3,
+    "from": 200,
+    "to": 200,
+    "title": "The closing call",
+    "note": "Be patient, persevere and fear Allah",
+    "priority": 4
+  },
+  {
+    "id": "an-nisaa-1-1",
+    "surah": 4,
+    "from": 1,
+    "to": 1,
+    "title": "Fear your Lord",
+    "note": "O mankind, fear your Lord who created you from one soul",
+    "priority": 4
+  },
+  {
+    "id": "an-nisaa-11-12",
+    "surah": 4,
+    "from": 11,
+    "to": 12,
+    "title": "Inheritance shares",
+    "note": "The prescribed shares of the heirs",
+    "priority": 4
+  },
+  {
+    "id": "an-nisaa-176-176",
+    "surah": 4,
+    "from": 176,
+    "to": 176,
+    "title": "The closing verse",
+    "note": "The ruling on the inheritance of kalalah",
+    "priority": 4
+  },
+  {
+    "id": "al-maaida-6-6",
+    "surah": 5,
+    "from": 6,
+    "to": 6,
+    "title": "Ablution before prayer",
+    "note": "Wudu, ghusl and tayammum",
+    "priority": 4
+  },
+  {
+    "id": "al-maaida-35-35",
+    "surah": 5,
+    "from": 35,
+    "to": 35,
+    "title": "Seek the means",
+    "note": "Fear Allah and seek the means of approach to Him",
+    "priority": 4
+  },
+  {
+    "id": "al-maaida-90-91",
+    "surah": 5,
+    "from": 90,
+    "to": 91,
+    "title": "Warning on intoxicants",
+    "note": "Satan intends enmity and hatred through them",
+    "priority": 4
+  },
+  {
+    "id": "al-maaida-119-120",
+    "surah": 5,
+    "from": 119,
+    "to": 120,
+    "title": "The day of the truthful",
+    "note": "This is the day the truthful benefit from their truth",
+    "priority": 4
+  },
+  {
+    "id": "al-an-17-18",
+    "surah": 6,
+    "from": 17,
+    "to": 18,
+    "title": "Harm and benefit",
+    "note": "If Allah touches you with harm, none removes it but Him",
+    "priority": 4
+  },
+  {
+    "id": "al-an-95-96",
+    "surah": 6,
+    "from": 95,
+    "to": 96,
+    "title": "Dawn and night",
+    "note": "He splits the grain and the date stone; the dawn",
+    "priority": 4
+  },
+  {
+    "id": "al-an-151-153",
+    "surah": 6,
+    "from": 151,
+    "to": 153,
+    "title": "The ten commands",
+    "note": "What your Lord has forbidden, and the straight path",
+    "priority": 4
+  },
+  {
+    "id": "al-an-162-163",
+    "surah": 6,
+    "from": 162,
+    "to": 163,
+    "title": "Total devotion",
+    "note": "My prayer, my rites, my living and my dying are for Allah",
+    "priority": 4
+  },
+  {
+    "id": "al-a-23-23",
+    "surah": 7,
+    "from": 23,
+    "to": 23,
+    "title": "Adam’s repentance",
+    "note": "Our Lord, we have wronged ourselves",
+    "priority": 4
+  },
+  {
+    "id": "al-a-143-143",
+    "surah": 7,
+    "from": 143,
+    "to": 143,
+    "title": "Moses asks to see",
+    "note": "My Lord, show me, that I may look at You",
+    "priority": 4
+  },
+  {
+    "id": "al-a-205-206",
+    "surah": 7,
+    "from": 205,
+    "to": 206,
+    "title": "Remembrance and prostration",
+    "note": "Remember your Lord humbly; those near Him prostrate",
+    "priority": 4
+  },
+  {
+    "id": "al-anfaal-1-4",
+    "surah": 8,
+    "from": 1,
+    "to": 4,
+    "title": "The opening",
+    "note": "Spoils belong to Allah; the description of believers",
+    "priority": 4
+  },
+  {
+    "id": "al-anfaal-45-47",
+    "surah": 8,
+    "from": 45,
+    "to": 47,
+    "title": "Firmness at the meeting",
+    "note": "When you meet the enemy, be firm and remember Allah",
+    "priority": 4
+  },
+  {
+    "id": "al-anfaal-72-75",
+    "surah": 8,
+    "from": 72,
+    "to": 75,
+    "title": "Emigrants and helpers",
+    "note": "The bonds of faith and migration",
+    "priority": 4
+  },
+  {
+    "id": "at-tawba-60-60",
+    "surah": 9,
+    "from": 60,
+    "to": 60,
+    "title": "Categories of charity",
+    "note": "The eight recipients of zakat",
+    "priority": 4
+  },
+  {
+    "id": "at-tawba-105-105",
+    "surah": 9,
+    "from": 105,
+    "to": 105,
+    "title": "Work and be seen",
+    "note": "Allah will see your deeds, and His Messenger",
+    "priority": 4
+  },
+  {
+    "id": "at-tawba-111-111",
+    "surah": 9,
+    "from": 111,
+    "to": 111,
+    "title": "Allah purchased the believers’ lives",
+    "note": "A promise of Paradise for those who strive",
+    "priority": 4
+  },
+  {
+    "id": "yunus-5-6",
+    "surah": 10,
+    "from": 5,
+    "to": 6,
+    "title": "Signs in creation",
+    "note": "The sun, the moon and the alternation of day and night",
+    "priority": 4
+  },
+  {
+    "id": "yunus-25-25",
+    "surah": 10,
+    "from": 25,
+    "to": 25,
+    "title": "The Home of Peace",
+    "note": "Allah invites to the Home of Peace",
+    "priority": 4
+  },
+  {
+    "id": "yunus-107-109",
+    "surah": 10,
+    "from": 107,
+    "to": 109,
+    "title": "The closing",
+    "note": "If Allah brings harm, none removes it but Him",
+    "priority": 4
+  },
+  {
+    "id": "hud-88-88",
+    "surah": 11,
+    "from": 88,
+    "to": 88,
+    "title": "My success is through Allah",
+    "note": "Upon Him I rely and to Him I turn",
+    "priority": 4
+  },
+  {
+    "id": "hud-123-123",
+    "surah": 11,
+    "from": 123,
+    "to": 123,
+    "title": "The closing verse",
+    "note": "To Him all matters are returned",
+    "priority": 4
+  },
+  {
+    "id": "yusuf-3-3",
+    "surah": 12,
+    "from": 3,
+    "to": 3,
+    "title": "The best of stories",
+    "note": "What We reveal to you of this Quran",
+    "priority": 4
+  },
+  {
+    "id": "yusuf-90-92",
+    "surah": 12,
+    "from": 90,
+    "to": 92,
+    "title": "Reunion and pardon",
+    "note": "No blame will there be upon you today",
+    "priority": 4
+  },
+  {
+    "id": "yusuf-99-101",
+    "surah": 12,
+    "from": 99,
+    "to": 101,
+    "title": "The closing supplication",
+    "note": "Cause me to die as a Muslim",
+    "priority": 4
+  },
+  {
+    "id": "yusuf-111-111",
+    "surah": 12,
+    "from": 111,
+    "to": 111,
+    "title": "A lesson for the wise",
+    "note": "In their stories there is a lesson",
+    "priority": 4
+  },
+  {
+    "id": "ar-ra-3-4",
+    "surah": 13,
+    "from": 3,
+    "to": 4,
+    "title": "Signs of creation",
+    "note": "Earth spread out, rivers, fruits in pairs",
+    "priority": 4
+  },
+  {
+    "id": "ar-ra-43-43",
+    "surah": 13,
+    "from": 43,
+    "to": 43,
+    "title": "The closing verse",
+    "note": "Sufficient is Allah as a witness",
+    "priority": 4
+  },
+  {
+    "id": "ibrahim-1-1",
+    "surah": 14,
+    "from": 1,
+    "to": 1,
+    "title": "The opening",
+    "note": "A Book revealed to bring mankind out of darkness into light",
+    "priority": 4
+  },
+  {
+    "id": "ibrahim-34-34",
+    "surah": 14,
+    "from": 34,
+    "to": 34,
+    "title": "Ingratitude",
+    "note": "If you count Allah’s favour you cannot number it",
+    "priority": 4
+  },
+  {
+    "id": "ibrahim-40-41",
+    "surah": 14,
+    "from": 40,
+    "to": 41,
+    "title": "Ibrahim’s supplication",
+    "note": "My Lord, make me an establisher of prayer",
+    "priority": 4
+  },
+  {
+    "id": "al-hijr-45-49",
+    "surah": 15,
+    "from": 45,
+    "to": 49,
+    "title": "The righteous and the mercy",
+    "note": "Enter them in peace, secure",
+    "priority": 4
+  },
+  {
+    "id": "al-hijr-98-99",
+    "surah": 15,
+    "from": 98,
+    "to": 99,
+    "title": "The closing counsel",
+    "note": "Glorify your Lord until certainty comes to you",
+    "priority": 4
+  },
+  {
+    "id": "an-nahl-18-19",
+    "surah": 16,
+    "from": 18,
+    "to": 19,
+    "title": "If you count the favours",
+    "note": "You cannot number them; Allah knows what you conceal",
+    "priority": 4
+  },
+  {
+    "id": "an-nahl-68-69",
+    "surah": 16,
+    "from": 68,
+    "to": 69,
+    "title": "The bee",
+    "note": "Healing for people is in honey",
+    "priority": 4
+  },
+  {
+    "id": "an-nahl-125-125",
+    "surah": 16,
+    "from": 125,
+    "to": 125,
+    "title": "Invite with wisdom",
+    "note": "Argue with them in the best manner",
+    "priority": 4
+  },
+  {
+    "id": "an-nahl-128-128",
+    "surah": 16,
+    "from": 128,
+    "to": 128,
+    "title": "The closing call",
+    "note": "Allah is with those who fear Him and do good",
+    "priority": 4
+  },
+  {
+    "id": "al-israa-9-10",
+    "surah": 17,
+    "from": 9,
+    "to": 10,
+    "title": "The Quran guides to the upright",
+    "note": "Good tidings for the believers",
+    "priority": 4
+  },
+  {
+    "id": "al-israa-79-81",
+    "surah": 17,
+    "from": 79,
+    "to": 81,
+    "title": "The night prayer",
+    "note": "Seek a praised station; the truth has come",
+    "priority": 4
+  },
+  {
+    "id": "al-israa-82-82",
+    "surah": 17,
+    "from": 82,
+    "to": 82,
+    "title": "Healing and mercy",
+    "note": "We send down the Quran as healing and mercy",
+    "priority": 4
+  },
+  {
+    "id": "al-israa-110-111",
+    "surah": 17,
+    "from": 110,
+    "to": 111,
+    "title": "Call upon Allah or the Most Merciful",
+    "note": "Praise be to Allah who has not taken a son",
+    "priority": 4
+  },
+  {
+    "id": "al-kahf-45-46",
+    "surah": 18,
+    "from": 45,
+    "to": 46,
+    "title": "The parable of this life",
+    "note": "Wealth and children are the adornment of worldly life",
+    "priority": 4
+  },
+  {
+    "id": "al-kahf-102-110",
+    "surah": 18,
+    "from": 102,
+    "to": 110,
+    "title": "The closing",
+    "note": "Say: I am only a man, revealed to me that your God is one",
+    "priority": 4
+  },
+  {
+    "id": "maryam-22-26",
+    "surah": 19,
+    "from": 22,
+    "to": 26,
+    "title": "The birth of Isa",
+    "note": "Do not be sad; He made beneath her a stream",
+    "priority": 4
+  },
+  {
+    "id": "maryam-96-96",
+    "surah": 19,
+    "from": 96,
+    "to": 96,
+    "title": "Affection for the believers",
+    "note": "The Most Merciful will appoint for them affection",
+    "priority": 4
+  },
+  {
+    "id": "taa-haa-1-8",
+    "surah": 20,
+    "from": 1,
+    "to": 8,
+    "title": "The opening",
+    "note": "We did not send down the Quran to cause you distress",
+    "priority": 4
+  },
+  {
+    "id": "taa-haa-114-114",
+    "surah": 20,
+    "from": 114,
+    "to": 114,
+    "title": "Exalt Allah",
+    "note": "Do not hasten the Quran before its revelation is complete",
+    "priority": 4
+  },
+  {
+    "id": "taa-haa-130-130",
+    "surah": 20,
+    "from": 130,
+    "to": 130,
+    "title": "Patience and praise",
+    "note": "Exalt your Lord before sunrise and sunset",
+    "priority": 4
+  },
+  {
+    "id": "al-anbiyaa-35-35",
+    "surah": 21,
+    "from": 35,
+    "to": 35,
+    "title": "Every soul tastes death",
+    "note": "We test you with evil and good",
+    "priority": 4
+  },
+  {
+    "id": "al-anbiyaa-83-84",
+    "surah": 21,
+    "from": 83,
+    "to": 84,
+    "title": "Ayyub’s supplication",
+    "note": "Harm has afflicted me and You are the most merciful",
+    "priority": 4
+  },
+  {
+    "id": "al-anbiyaa-107-107",
+    "surah": 21,
+    "from": 107,
+    "to": 107,
+    "title": "A mercy to the worlds",
+    "note": "We sent you only as a mercy to the worlds",
+    "priority": 4
+  },
+  {
+    "id": "al-hajj-5-5",
+    "surah": 22,
+    "from": 5,
+    "to": 5,
+    "title": "Doubt about the resurrection",
+    "note": "O mankind, if you are in doubt about the resurrection",
+    "priority": 4
+  },
+  {
+    "id": "al-hajj-73-74",
+    "surah": 22,
+    "from": 73,
+    "to": 74,
+    "title": "A parable is given",
+    "note": "Those you call upon cannot create a fly",
+    "priority": 4
+  },
+  {
+    "id": "al-hajj-78-78",
+    "surah": 22,
+    "from": 78,
+    "to": 78,
+    "title": "Strive with a true striving",
+    "note": "Allah is your protector, the excellent patron",
+    "priority": 4
+  },
+  {
+    "id": "al-muminoon-12-16",
+    "surah": 23,
+    "from": 12,
+    "to": 16,
+    "title": "Creation of man",
+    "note": "The best of creators; then to Him you return",
+    "priority": 4
+  },
+  {
+    "id": "al-muminoon-62-62",
+    "surah": 23,
+    "from": 62,
+    "to": 62,
+    "title": "We burden no soul beyond capacity",
+    "note": "With Us is a Book speaking the truth",
+    "priority": 4
+  },
+  {
+    "id": "an-noor-51-51",
+    "surah": 24,
+    "from": 51,
+    "to": 51,
+    "title": "We hear and we obey",
+    "note": "The response of the believers",
+    "priority": 4
+  },
+  {
+    "id": "an-noor-62-64",
+    "surah": 24,
+    "from": 62,
+    "to": 64,
+    "title": "The closing",
+    "note": "To Him belongs what is in the heavens and earth",
+    "priority": 4
+  },
+  {
+    "id": "al-furqaan-1-2",
+    "surah": 25,
+    "from": 1,
+    "to": 2,
+    "title": "Blessed is He who sent the Criterion",
+    "note": "He who created death and life to test you",
+    "priority": 4
+  },
+  {
+    "id": "ash-shu-1-9",
+    "surah": 26,
+    "from": 1,
+    "to": 9,
+    "title": "The opening",
+    "note": "Ta Sin Mim; your Lord is the Almighty, the Merciful",
+    "priority": 4
+  },
+  {
+    "id": "ash-shu-224-227",
+    "surah": 26,
+    "from": 224,
+    "to": 227,
+    "title": "The poets",
+    "note": "Except those who believe and remember Allah much",
+    "priority": 4
+  },
+  {
+    "id": "an-naml-40-40",
+    "surah": 27,
+    "from": 40,
+    "to": 40,
+    "title": "This is from my Lord’s favour",
+    "note": "He tested me whether I am grateful",
+    "priority": 4
+  },
+  {
+    "id": "an-naml-93-93",
+    "surah": 27,
+    "from": 93,
+    "to": 93,
+    "title": "Praise be to Allah",
+    "note": "He will show you His signs and you will know them",
+    "priority": 4
+  },
+  {
+    "id": "al-qasas-7-13",
+    "surah": 28,
+    "from": 7,
+    "to": 13,
+    "title": "The birth of Musa",
+    "note": "We revealed to Musa’s mother: nurse him",
+    "priority": 4
+  },
+  {
+    "id": "al-qasas-77-77",
+    "surah": 28,
+    "from": 77,
+    "to": 77,
+    "title": "Seek the Hereafter",
+    "note": "Do not forget your share of the world",
+    "priority": 4
+  },
+  {
+    "id": "al-qasas-85-88",
+    "surah": 28,
+    "from": 85,
+    "to": 88,
+    "title": "The closing",
+    "note": "He who imposed the Quran upon you will return you",
+    "priority": 4
+  },
+  {
+    "id": "al-ankaboot-2-2",
+    "surah": 29,
+    "from": 2,
+    "to": 2,
+    "title": "Do people think they will be left untested?",
+    "note": "Say: we believe; the trial of their claim",
+    "priority": 4
+  },
+  {
+    "id": "al-ankaboot-41-43",
+    "surah": 29,
+    "from": 41,
+    "to": 43,
+    "title": "The spider’s house",
+    "note": "The weakest of houses; parables set for mankind",
+    "priority": 4
+  },
+  {
+    "id": "al-ankaboot-56-56",
+    "surah": 29,
+    "from": 56,
+    "to": 56,
+    "title": "O My servants who believed",
+    "note": "My earth is spacious, so worship Me alone",
+    "priority": 4
+  },
+  {
+    "id": "ar-room-17-19",
+    "surah": 30,
+    "from": 17,
+    "to": 19,
+    "title": "Glorify evening and morning",
+    "note": "To Him belongs praise in the heavens and earth",
+    "priority": 4
+  },
+  {
+    "id": "ar-room-41-41",
+    "surah": 30,
+    "from": 41,
+    "to": 41,
+    "title": "Corruption has appeared",
+    "note": "Because of what people’s hands have earned",
+    "priority": 4
+  },
+  {
+    "id": "luqman-12-19",
+    "surah": 31,
+    "from": 12,
+    "to": 19,
+    "title": "Luqman’s wisdom",
+    "note": "Walking humbly, speaking gently, being moderate",
+    "priority": 4
+  },
+  {
+    "id": "luqman-27-27",
+    "surah": 31,
+    "from": 27,
+    "to": 27,
+    "title": "Words of Allah do not end",
+    "note": "If all trees were pens and the sea ink",
+    "priority": 4
+  },
+  {
+    "id": "as-sajda-18-20",
+    "surah": 32,
+    "from": 18,
+    "to": 20,
+    "title": "Believer and defiant",
+    "note": "Is the believer like the defiant? Their destinies",
+    "priority": 4
+  },
+  {
+    "id": "al-ahzaab-35-35",
+    "surah": 33,
+    "from": 35,
+    "to": 35,
+    "title": "Paired qualities",
+    "note": "Muslim men and women, believing men and women",
+    "priority": 4
+  },
+  {
+    "id": "al-ahzaab-41-43",
+    "surah": 33,
+    "from": 41,
+    "to": 43,
+    "title": "Remember Allah much",
+    "note": "It is He who sends blessings upon you",
+    "priority": 4
+  },
+  {
+    "id": "al-ahzaab-69-73",
+    "surah": 33,
+    "from": 69,
+    "to": 73,
+    "title": "The closing",
+    "note": "Believe in Allah and His Messenger; the trust",
+    "priority": 4
+  },
+  {
+    "id": "saba-10-11",
+    "surah": 34,
+    "from": 10,
+    "to": 11,
+    "title": "Dawud",
+    "note": "We softened iron for him; make coats of mail",
+    "priority": 4
+  },
+  {
+    "id": "saba-14-14",
+    "surah": 34,
+    "from": 14,
+    "to": 14,
+    "title": "Sulayman’s death",
+    "note": "They knew of it only by the termite eating his staff",
+    "priority": 4
+  },
+  {
+    "id": "saba-46-49",
+    "surah": 34,
+    "from": 46,
+    "to": 49,
+    "title": "One advice",
+    "note": "Stand before Allah, two or singly; the truth has come",
+    "priority": 4
+  },
+  {
+    "id": "faatir-1-3",
+    "surah": 35,
+    "from": 1,
+    "to": 3,
+    "title": "The Originator",
+    "note": "The angels with wings; call upon Him alone",
+    "priority": 4
+  },
+  {
+    "id": "faatir-29-35",
+    "surah": 35,
+    "from": 29,
+    "to": 35,
+    "title": "Those who recite the Book",
+    "note": "Commerce that will never fail; the Gardens of Eden",
+    "priority": 4
+  },
+  {
+    "id": "faatir-45-45",
+    "surah": 35,
+    "from": 45,
+    "to": 45,
+    "title": "The closing",
+    "note": "If Allah took mankind to task, He would leave no creature",
+    "priority": 4
+  },
+  {
+    "id": "as-saaffaat-1-4",
+    "surah": 37,
+    "from": 1,
+    "to": 4,
+    "title": "The ranks",
+    "note": "By the rows of angels; your God is one",
+    "priority": 4
+  },
+  {
+    "id": "as-saaffaat-139-148",
+    "surah": 37,
+    "from": 139,
+    "to": 148,
+    "title": "Yunus",
+    "note": "He was one of the messengers; We cast him on the barren shore",
+    "priority": 4
+  },
+  {
+    "id": "saad-17-20",
+    "surah": 38,
+    "from": 17,
+    "to": 20,
+    "title": "Dawud",
+    "note": "Be patient over what they say; We strengthened his kingdom",
+    "priority": 4
+  },
+  {
+    "id": "saad-86-88",
+    "surah": 38,
+    "from": 86,
+    "to": 88,
+    "title": "The closing",
+    "note": "No payment do I ask; the reminder is for all the worlds",
+    "priority": 4
+  },
+  {
+    "id": "az-zumar-71-75",
+    "surah": 39,
+    "from": 71,
+    "to": 75,
+    "title": "The closing",
+    "note": "The Fire and the Garden; blessed is the reward of the workers",
+    "priority": 4
+  },
+  {
+    "id": "al-ghaafir-44-44",
+    "surah": 40,
+    "from": 44,
+    "to": 44,
+    "title": "I entrust my affair to Allah",
+    "note": "Allah is sufficient for me; the best trustee",
+    "priority": 4
+  },
+  {
+    "id": "al-ghaafir-85-85",
+    "surah": 40,
+    "from": 85,
+    "to": 85,
+    "title": "The closing",
+    "note": "They were enclosed by what they mocked",
+    "priority": 4
+  },
+  {
+    "id": "fussilat-46-46",
+    "surah": 41,
+    "from": 46,
+    "to": 46,
+    "title": "Whoever does righteousness",
+    "note": "It is for his own soul; your Lord is not unjust",
+    "priority": 4
+  },
+  {
+    "id": "fussilat-53-54",
+    "surah": 41,
+    "from": 53,
+    "to": 54,
+    "title": "Signs in the horizons",
+    "note": "Until it becomes clear to them that it is the truth",
+    "priority": 4
+  },
+  {
+    "id": "ash-shura-19-20",
+    "surah": 42,
+    "from": 19,
+    "to": 20,
+    "title": "The harvest of the Hereafter",
+    "note": "Whoever desires that, We increase its harvest",
+    "priority": 4
+  },
+  {
+    "id": "ash-shura-52-53",
+    "surah": 42,
+    "from": 52,
+    "to": 53,
+    "title": "The revelation",
+    "note": "A light by which We guide whom We will",
+    "priority": 4
+  },
+  {
+    "id": "az-zukhruf-88-89",
+    "surah": 43,
+    "from": 88,
+    "to": 89,
+    "title": "The Prophet’s complaint",
+    "note": "Pardon them and say: peace",
+    "priority": 4
+  },
+  {
+    "id": "ad-dukhaan-17-33",
+    "surah": 44,
+    "from": 17,
+    "to": 33,
+    "title": "Musa and Pharaoh",
+    "note": "Leave the sea as it is; the drowning",
+    "priority": 4
+  },
+  {
+    "id": "ad-dukhaan-43-50",
+    "surah": 44,
+    "from": 43,
+    "to": 50,
+    "title": "The tree of Zaqqum",
+    "note": "Seize him and drag him into the blazing Fire",
+    "priority": 4
+  },
+  {
+    "id": "al-jaathiya-27-28",
+    "surah": 45,
+    "from": 27,
+    "to": 28,
+    "title": "Every nation kneeling",
+    "note": "Every community called to its record",
+    "priority": 4
+  },
+  {
+    "id": "al-jaathiya-34-37",
+    "surah": 45,
+    "from": 34,
+    "to": 37,
+    "title": "The closing",
+    "note": "To Allah belongs the dominion; no one will help you today",
+    "priority": 4
+  },
+  {
+    "id": "al-ahqaf-33-35",
+    "surah": 46,
+    "from": 33,
+    "to": 35,
+    "title": "Is He not able to give life?",
+    "note": "Have they not seen that Allah who created is able?",
+    "priority": 4
+  },
+  {
+    "id": "muhammad-1-3",
+    "surah": 47,
+    "from": 1,
+    "to": 3,
+    "title": "The opening",
+    "note": "Those who disbelieve and turn away; the believers",
+    "priority": 4
+  },
+  {
+    "id": "muhammad-24-24",
+    "surah": 47,
+    "from": 24,
+    "to": 24,
+    "title": "Do they not reflect on the Quran?",
+    "note": "Or are there locks upon their hearts?",
+    "priority": 4
+  },
+  {
+    "id": "muhammad-38-38",
+    "surah": 47,
+    "from": 38,
+    "to": 38,
+    "title": "The closing",
+    "note": "You are called to spend; Allah is the Free of need",
+    "priority": 4
+  },
+  {
+    "id": "al-fath-10-10",
+    "surah": 48,
+    "from": 10,
+    "to": 10,
+    "title": "The pledge of allegiance",
+    "note": "The hand of Allah is over their hands",
+    "priority": 4
+  },
+  {
+    "id": "al-fath-18-19",
+    "surah": 48,
+    "from": 18,
+    "to": 19,
+    "title": "The pledge under the tree",
+    "note": "He knew what was in their hearts; tranquillity and near victory",
+    "priority": 4
+  },
+  {
+    "id": "al-fath-27-28",
+    "surah": 48,
+    "from": 27,
+    "to": 28,
+    "title": "The vision fulfilled",
+    "note": "They will enter the Sacred Mosque, shaven and shortened",
+    "priority": 4
+  },
+  {
+    "id": "al-hujuraat-9-10",
+    "surah": 49,
+    "from": 9,
+    "to": 10,
+    "title": "Brothers in faith",
+    "note": "If two groups fight, reconcile them; believers are brothers",
+    "priority": 4
+  },
+  {
+    "id": "al-hujuraat-14-18",
+    "surah": 49,
+    "from": 14,
+    "to": 18,
+    "title": "Bedouins say we have believed",
+    "note": "Say: you have not believed; say we have submitted",
+    "priority": 4
+  },
+  {
+    "id": "qaaf-6-11",
+    "surah": 50,
+    "from": 6,
+    "to": 11,
+    "title": "Signs of creation",
+    "note": "The heavens, the mountains and the palm trees",
+    "priority": 4
+  },
+  {
+    "id": "qaaf-44-45",
+    "surah": 50,
+    "from": 44,
+    "to": 45,
+    "title": "The Day of the cry",
+    "note": "We know best what they say; you are not a tyrant",
+    "priority": 4
+  },
+  {
+    "id": "adh-dhaariyat-1-6",
+    "surah": 51,
+    "from": 1,
+    "to": 6,
+    "title": "The opening",
+    "note": "By the winds that scatter; what you are promised is true",
+    "priority": 4
+  },
+  {
+    "id": "adh-dhaariyat-17-23",
+    "surah": 51,
+    "from": 17,
+    "to": 23,
+    "title": "Those who slept little and sought forgiveness",
+    "note": "Provision is in the heaven; it is the truth",
+    "priority": 4
+  },
+  {
+    "id": "at-tur-1-14",
+    "surah": 52,
+    "from": 1,
+    "to": 14,
+    "title": "The opening",
+    "note": "By the Mount and the inscribed Book; the Fire they denied",
+    "priority": 4
+  },
+  {
+    "id": "at-tur-47-49",
+    "surah": 52,
+    "from": 47,
+    "to": 49,
+    "title": "Patience for the decree of your Lord",
+    "note": "Glorify with praise at night and the setting of stars",
+    "priority": 4
+  },
+  {
+    "id": "an-najm-19-23",
+    "surah": 53,
+    "from": 19,
+    "to": 23,
+    "title": "Lat, Uzza and Manat",
+    "note": "They are but names; they follow only assumption",
+    "priority": 4
+  },
+  {
+    "id": "an-najm-31-32",
+    "surah": 53,
+    "from": 31,
+    "to": 32,
+    "title": "Vast forgiveness",
+    "note": "Those who avoid great sins; do not claim purity",
+    "priority": 4
+  },
+  {
+    "id": "an-najm-57-62",
+    "surah": 53,
+    "from": 57,
+    "to": 62,
+    "title": "The nearing Hour",
+    "note": "Prostrate to Allah and worship",
+    "priority": 4
+  },
+  {
+    "id": "al-qamar-49-55",
+    "surah": 54,
+    "from": 49,
+    "to": 55,
+    "title": "Precise measure",
+    "note": "Gardens and rivers; a seat of honour near a Sovereign",
+    "priority": 4
+  },
+  {
+    "id": "ar-rahmaan-33-36",
+    "surah": 55,
+    "from": 33,
+    "to": 36,
+    "title": "O company of jinn and mankind",
+    "note": "If you can pass beyond the zones, do so",
+    "priority": 4
+  },
+  {
+    "id": "ar-rahmaan-46-55",
+    "surah": 55,
+    "from": 46,
+    "to": 55,
+    "title": "For those who fear their Lord",
+    "note": "Two gardens with fruits and spouses of modest gaze",
+    "priority": 4
+  },
+  {
+    "id": "al-waaqia-57-74",
+    "surah": 56,
+    "from": 57,
+    "to": 74,
+    "title": "Reflect on your creation",
+    "note": "The seed, the crop, the water, the fire; glorify the Great",
+    "priority": 4
+  },
+  {
+    "id": "al-hadid-4-6",
+    "surah": 57,
+    "from": 4,
+    "to": 6,
+    "title": "He knows what enters the earth",
+    "note": "He created in six days, then rose above the Throne",
+    "priority": 4
+  },
+  {
+    "id": "al-hadid-25-27",
+    "surah": 57,
+    "from": 25,
+    "to": 27,
+    "title": "We sent messengers with clear signs",
+    "note": "Nuh, Ibrahim and Isa son of Maryam",
+    "priority": 4
+  },
+  {
+    "id": "al-hadid-28-29",
+    "surah": 57,
+    "from": 28,
+    "to": 29,
+    "title": "The closing",
+    "note": "Fear Allah and believe; He will give you double mercy",
+    "priority": 4
+  },
+  {
+    "id": "al-mujaadila-1-4",
+    "surah": 58,
+    "from": 1,
+    "to": 4,
+    "title": "The woman who disputed",
+    "note": "Zihar and its expiation",
+    "priority": 4
+  },
+  {
+    "id": "al-mujaadila-22-22",
+    "surah": 58,
+    "from": 22,
+    "to": 22,
+    "title": "The party of Allah",
+    "note": "The party of Allah are the successful",
+    "priority": 4
+  },
+  {
+    "id": "al-hashr-1-4",
+    "surah": 59,
+    "from": 1,
+    "to": 4,
+    "title": "The exile of Banu Nadir",
+    "note": "Whatever is in the heavens glorifies Him",
+    "priority": 4
+  },
+  {
+    "id": "al-hashr-8-10",
+    "surah": 59,
+    "from": 8,
+    "to": 10,
+    "title": "The poor emigrants and those after them",
+    "note": "Forgive us and our brothers who preceded us in faith",
+    "priority": 4
+  },
+  {
+    "id": "al-mumtahana-1-1",
+    "surah": 60,
+    "from": 1,
+    "to": 1,
+    "title": "Do not take My enemies as allies",
+    "note": "They have come to you driven out of your homes",
+    "priority": 4
+  },
+  {
+    "id": "al-mumtahana-10-12",
+    "surah": 60,
+    "from": 10,
+    "to": 12,
+    "title": "Women emigrating and the pledge",
+    "note": "Give them their compensation; the pledge of the believing women",
+    "priority": 4
+  },
+  {
+    "id": "as-saff-6-6",
+    "surah": 61,
+    "from": 6,
+    "to": 6,
+    "title": "Isa foretold Ahmad",
+    "note": "A Messenger coming after me whose name is Ahmad",
+    "priority": 4
+  },
+  {
+    "id": "as-saff-14-14",
+    "surah": 61,
+    "from": 14,
+    "to": 14,
+    "title": "Be helpers of Allah",
+    "note": "The disciples: we are helpers of Allah",
+    "priority": 4
+  },
+  {
+    "id": "al-jumu-5-8",
+    "surah": 62,
+    "from": 5,
+    "to": 8,
+    "title": "The example of the donkey",
+    "note": "Who carry the Torah and do not act on it",
+    "priority": 4
+  },
+  {
+    "id": "al-munaafiqoon-1-4",
+    "surah": 63,
+    "from": 1,
+    "to": 4,
+    "title": "The opening",
+    "note": "When the hypocrites say: we bear witness; their oaths are a cover",
+    "priority": 4
+  },
+  {
+    "id": "at-taghaabun-1-4",
+    "surah": 64,
+    "from": 1,
+    "to": 4,
+    "title": "The Sovereign over all things",
+    "note": "He created you; some disbelieve and some believe",
+    "priority": 4
+  },
+  {
+    "id": "at-talaaq-4-5",
+    "surah": 65,
+    "from": 4,
+    "to": 5,
+    "title": "Waiting periods and piety",
+    "note": "Whoever fears Allah, He will ease his affair",
+    "priority": 4
+  },
+  {
+    "id": "at-talaaq-7-7",
+    "surah": 65,
+    "from": 7,
+    "to": 7,
+    "title": "Let the wealthy spend from their wealth",
+    "note": "Allah burdens no soul beyond what He gave it",
+    "priority": 4
+  },
+  {
+    "id": "at-tahrim-1-5",
+    "surah": 66,
+    "from": 1,
+    "to": 5,
+    "title": "Addresses to the wives",
+    "note": "The Prophet’s household and repentance",
+    "priority": 4
+  },
+  {
+    "id": "at-tahrim-11-12",
+    "surah": 66,
+    "from": 11,
+    "to": 12,
+    "title": "Believing women as examples",
+    "note": "Asiya and Maryam, daughter of Imran",
+    "priority": 4
+  },
+  {
+    "id": "al-mulk-16-24",
+    "surah": 67,
+    "from": 16,
+    "to": 24,
+    "title": "The signs of the sky; who is Ar-Rahman?",
+    "note": "The birds above them; none but Him can aid you",
+    "priority": 4
+  },
+  {
+    "id": "al-qalam-1-7",
+    "surah": 68,
+    "from": 1,
+    "to": 7,
+    "title": "Nun and the pen",
+    "note": "You are not, by the favour of your Lord, a madman",
+    "priority": 4
+  },
+  {
+    "id": "al-qalam-42-43",
+    "surah": 68,
+    "from": 42,
+    "to": 43,
+    "title": "The Day of the Shin",
+    "note": "They will be called to prostrate and will not be able",
+    "priority": 4
+  },
+  {
+    "id": "al-haaqqa-19-24",
+    "surah": 69,
+    "from": 19,
+    "to": 24,
+    "title": "The record in the right hand",
+    "note": "Eat and drink in satisfaction for what you sent forth",
+    "priority": 4
+  },
+  {
+    "id": "al-haaqqa-38-43",
+    "surah": 69,
+    "from": 38,
+    "to": 43,
+    "title": "The oath",
+    "note": "It is the word of a noble Messenger, not poetry",
+    "priority": 4
+  },
+  {
+    "id": "al-haaqqa-51-52",
+    "surah": 69,
+    "from": 51,
+    "to": 52,
+    "title": "The truth of certainty",
+    "note": "So glorify the name of your Lord, the Most High",
+    "priority": 4
+  },
+  {
+    "id": "al-ma-36-44",
+    "surah": 70,
+    "from": 36,
+    "to": 44,
+    "title": "What is with those who disbelieve?",
+    "note": "Leave them to converse in vain; the Day they come out",
+    "priority": 4
+  },
+  {
+    "id": "nooh-1-4",
+    "surah": 71,
+    "from": 1,
+    "to": 4,
+    "title": "The call of Nuh",
+    "note": "Worship Allah, fear Him and obey me",
+    "priority": 4
+  },
+  {
+    "id": "nooh-13-20",
+    "surah": 71,
+    "from": 13,
+    "to": 20,
+    "title": "Why do you not attribute dignity to Allah?",
+    "note": "He created you in stages; earth a carpet, sky a canopy",
+    "priority": 4
+  },
+  {
+    "id": "al-jinn-26-28",
+    "surah": 72,
+    "from": 26,
+    "to": 28,
+    "title": "The Knower of the unseen",
+    "note": "He reveals the unseen to none except whom He approves",
+    "priority": 4
+  },
+  {
+    "id": "al-muzzammil-11-19",
+    "surah": 73,
+    "from": 11,
+    "to": 19,
+    "title": "Leave Me with the deniers",
+    "note": "This is a reminder for whoever wills",
+    "priority": 4
+  },
+  {
+    "id": "al-muddaththir-11-26",
+    "surah": 74,
+    "from": 11,
+    "to": 26,
+    "title": "Leave Me with him I created alone",
+    "note": "I will drive him into Saqar",
+    "priority": 4
+  },
+  {
+    "id": "al-muddaththir-49-56",
+    "surah": 74,
+    "from": 49,
+    "to": 56,
+    "title": "What is wrong with them?",
+    "note": "None will remember except that Allah wills",
+    "priority": 4
+  },
+  {
+    "id": "al-qiyaama-1-15",
+    "surah": 75,
+    "from": 1,
+    "to": 15,
+    "title": "The opening",
+    "note": "I swear by the Day of Resurrection; man is informed",
+    "priority": 4
+  },
+  {
+    "id": "al-qiyaama-20-30",
+    "surah": 75,
+    "from": 20,
+    "to": 30,
+    "title": "You love the hasty world",
+    "note": "Faces will be radiant and faces grim; to your Lord the drive",
+    "priority": 4
+  },
+  {
+    "id": "al-insaan-11-22",
+    "surah": 76,
+    "from": 11,
+    "to": 22,
+    "title": "The reward of the righteous",
+    "note": "Allah protects them; silk, gold and rivers",
+    "priority": 4
+  },
+  {
+    "id": "al-mursalaat-16-28",
+    "surah": 77,
+    "from": 16,
+    "to": 28,
+    "title": "Did We not destroy the former peoples?",
+    "note": "The heaven made a canopy; woe to the deniers",
+    "priority": 4
+  },
+  {
+    "id": "al-mursalaat-40-44",
+    "surah": 77,
+    "from": 40,
+    "to": 44,
+    "title": "Indeed the righteous are among springs",
+    "note": "Woe to the deniers; is this not the Day of Decision?",
+    "priority": 4
+  },
+  {
+    "id": "an-naba-21-30",
+    "surah": 78,
+    "from": 21,
+    "to": 30,
+    "title": "The Fire awaits the transgressors",
+    "note": "Taste; We will not increase you except in punishment",
+    "priority": 4
+  },
+  {
+    "id": "an-naazi-1-14",
+    "surah": 79,
+    "from": 1,
+    "to": 14,
+    "title": "The opening",
+    "note": "By those that snatch out souls; the Day of Terror",
+    "priority": 4
+  },
+  {
+    "id": "an-naazi-15-26",
+    "surah": 79,
+    "from": 15,
+    "to": 26,
+    "title": "Musa and Pharaoh",
+    "note": "Go to Pharaoh; he has transgressed",
+    "priority": 4
+  },
+  {
+    "id": "abasa-17-32",
+    "surah": 80,
+    "from": 17,
+    "to": 32,
+    "title": "How ungrateful is man",
+    "note": "We poured water and split the earth; grapes, olives and dates",
+    "priority": 4
+  },
+  {
+    "id": "at-takwir-26-29",
+    "surah": 81,
+    "from": 26,
+    "to": 29,
+    "title": "Where are you going?",
+    "note": "It is only a reminder for the worlds",
+    "priority": 4
+  },
+  {
+    "id": "al-mutaffifin-7-17",
+    "surah": 83,
+    "from": 7,
+    "to": 17,
+    "title": "The record of the wicked",
+    "note": "No! Their hearts are covered by what they earned",
+    "priority": 4
+  },
+  {
+    "id": "al-mutaffifin-18-28",
+    "surah": 83,
+    "from": 18,
+    "to": 28,
+    "title": "The record of the righteous",
+    "note": "The wine of Tasnim",
+    "priority": 4
+  },
+  {
+    "id": "al-inshiqaaq-16-25",
+    "surah": 84,
+    "from": 16,
+    "to": 25,
+    "title": "The oath of twilight",
+    "note": "Those who believe and do righteous deeds",
+    "priority": 4
+  },
+  {
+    "id": "al-a-16-19",
+    "surah": 87,
+    "from": 16,
+    "to": 19,
+    "title": "You prefer the worldly life",
+    "note": "The Hereafter is better; the scriptures of Ibrahim and Musa",
+    "priority": 4
+  },
+  {
+    "id": "al-ghaashiya-17-20",
+    "surah": 88,
+    "from": 17,
+    "to": 20,
+    "title": "The camel, the sky, the mountains, the earth",
+    "note": "Will they not look at how they were created?",
+    "priority": 4
+  },
+  {
+    "id": "al-fajr-1-14",
+    "surah": 89,
+    "from": 1,
+    "to": 14,
+    "title": "By the dawn and the ten nights",
+    "note": "Your Lord is ever watchful",
+    "priority": 4
+  },
+  {
+    "id": "al-balad-17-20",
+    "surah": 90,
+    "from": 17,
+    "to": 20,
+    "title": "Those who enjoin patience",
+    "note": "The companions of the right and those who disbelieved",
+    "priority": 4
+  },
+  {
+    "id": "al-lail-12-21",
+    "surah": 92,
+    "from": 12,
+    "to": 21,
+    "title": "Guidance is Ours",
+    "note": "And he will soon be satisfied",
+    "priority": 4
+  },
+  {
+    "id": "al-alaq-15-19",
+    "surah": 96,
+    "from": 15,
+    "to": 19,
+    "title": "The forelock of the liar",
+    "note": "No! Obey him not, but prostrate and draw near",
+    "priority": 4
+  }
+]

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist-sans: "Inter", system-ui, sans-serif;
+}
+
+/*
+ * Both Uthmani V4 (QPC V4 p1/p597) and Uthmani-Hafs (qcf-uthmanic-digital)
+ * are COLRv1 color fonts whose default CPAL palette (0) paints black (#000000).
+ * Define explicit @font-palette-values matching Mualim's dark-luxury theme so
+ * Quranic glyphs paint crisp cream/gold with jewel-toned ayah medallions.
+ */
+@font-palette-values --v4-cream {
+  font-family: "p1", "p597";
+  base-palette: 4;
+  override-colors:
+    0 #efe7d8,
+    1 #e5dcc9,
+    2 #e5dcc9,
+    3 #efe7d8,
+    4 #efe7d8,
+    5 #efe7d8,
+    6 #efe7d8,
+    7 #efe7d8,
+    8 #efe7d8,
+    9 #efe7d8,
+    10 #dca54c,
+    11 #f2d29a,
+    12 #12362d,
+    13 #efe7d8,
+    14 #efe7d8,
+    15 #e5dcc9;
+}
+
+@font-palette-values --v4-gold {
+  font-family: "p1", "p597";
+  base-palette: 4;
+  override-colors:
+    0 #dca54c,
+    1 #f2d29a,
+    2 #f2d29a,
+    3 #dca54c,
+    4 #dca54c,
+    5 #dca54c,
+    6 #dca54c,
+    7 #dca54c,
+    8 #dca54c,
+    9 #dca54c,
+    10 #f2d29a,
+    11 #fff2d6,
+    12 #2a1d08,
+    13 #dca54c,
+    14 #dca54c,
+    15 #f2d29a;
+}
+
+@font-palette-values --quran-cream {
+  font-family: "Uthmani-Hafs", "Uthmani-Hafs-Bold";
+  base-palette: 1;
+  override-colors:
+    0 #efe7d8,
+    1 #e5dcc9,
+    2 #e5dcc9,
+    3 #efe7d8,
+    4 #efe7d8,
+    5 #efe7d8,
+    6 #efe7d8,
+    7 #efe7d8,
+    8 #efe7d8,
+    9 #efe7d8,
+    10 #dca54c,
+    11 #f2d29a,
+    12 #12362d,
+    13 #efe7d8,
+    14 #efe7d8,
+    15 #e5dcc9,
+    16 #efe7d8;
+}
+
+@font-palette-values --quran-gold {
+  font-family: "Uthmani-Hafs", "Uthmani-Hafs-Bold";
+  base-palette: 1;
+  override-colors:
+    0 #dca54c,
+    1 #f2d29a,
+    2 #f2d29a,
+    3 #dca54c,
+    4 #dca54c,
+    5 #dca54c,
+    6 #dca54c,
+    7 #dca54c,
+    8 #dca54c,
+    9 #dca54c,
+    10 #f2d29a,
+    11 #fff2d6,
+    12 #2a1d08,
+    13 #dca54c,
+    14 #dca54c,
+    15 #f2d29a,
+    16 #dca54c;
+}
+
+.quran-script {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-variant-ligatures: normal;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "calt" 1;
+  text-rendering: optimizeLegibility;
+  font-palette: --quran-cream;
+}
+
+.quran-script-active {
+  font-palette: --quran-gold;
+}
+
+.v4-words {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-variant-ligatures: normal;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "calt" 1;
+  text-rendering: optimizeLegibility;
+  font-palette: --v4-cream;
+}
+
+.v4-words-active {
+  font-palette: --v4-gold;
+}
+
+/*
+ * Quran text must keep its own face. Extensions and user styles that force a
+ * global font (Dark Reader and friends) otherwise win over the inline stack
+ * and the mushaf marks come out as boxes.
+ */
+.mualim-quran,
+.mualim-quran * {
+  font-family: "Uthmani-Hafs", "Lateef", "Noto Naskh Arabic", "Traditional Arabic", serif !important;
+  font-variant-ligatures: normal !important;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* Superellipse corners where the engine supports them, rounded rect elsewhere. */
+.squircle-pill {
+  corner-shape: squircle;
+}
