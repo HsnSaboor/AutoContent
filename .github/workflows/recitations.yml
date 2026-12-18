@@ -52,6 +52,11 @@ jobs:
           bun scripts/next-jobs.ts --mode="$MODE" --audio="$AUDIO" "${extra[@]}" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {key, kind, composition}' jobs.json
           echo "jobs=$(jq -c .jobs jobs.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manifest
+          path: jobs.json
+          retention-days: 1
 
   render:
     needs: plan
