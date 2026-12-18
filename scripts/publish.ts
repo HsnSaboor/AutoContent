@@ -127,7 +127,8 @@ for (const job of manifest.jobs) {
       title: job.title,
       mediaItems: [{ url: uploadMedia(profile, mp4) }],
       platforms: [{ platform, accountId }],
-      ...(scheduledFor ? { scheduledFor } : {}),
+      // Without a future time the API saves a draft; publishNow sends it.
+      ...(scheduledFor ? { scheduledFor } : { publishNow: true }),
     };
     const tmp = mkdtempSync(join(tmpdir(), "post-")) + "/post.json";
     writeFileSync(tmp, JSON.stringify(payload));
@@ -143,8 +144,8 @@ for (const job of manifest.jobs) {
 
     const body = JSON.parse(
       run([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
-    ) as { data?: { post?: { _id?: string; id?: string } } };
-    const postId = body.data?.post?._id ?? body.data?.post?.id;
+    ) as { data?: { id?: string; post?: { _id?: string; id?: string } } };
+    const postId = body.data?.id ?? body.data?.post?._id ?? body.data?.post?.id;
     if (!postId) {
       console.error(`no post id for ${platform} ${job.key}: ${JSON.stringify(body)}`);
       results.push({ job: job.key, platform, status: "no-id" });
