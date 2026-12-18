@@ -21,6 +21,10 @@ on:
         type: choice
         options: [auto, text, audio]
         default: auto
+      persist:
+        description: Advance the queue cursor after a successful render
+        type: boolean
+        default: false
 
 concurrency:
   group: recitations-${{ github.ref }}
@@ -34,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.plan.outputs.jobs }}
+      next: ${{ steps.plan.outputs.next }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -52,11 +57,34 @@ jobs:
           bun scripts/next-jobs.ts --mode="$MODE" --audio="$AUDIO" "${extra[@]}" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {key, kind, composition}' jobs.json
           echo "jobs=$(jq -c .jobs jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "next=$(jq -c .next jobs.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: manifest
           path: jobs.json
           retention-days: 1
+
+  persist:
+    needs: [plan, render]
+    if: ${{ inputs.persist && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Advance cursor
+        env:
+          NEXT: ${{ needs.plan.outputs.next }}
+          JOBS: ${{ needs.plan.outputs.jobs }}
+        run: |
+          mkdir -p state
+          printf '%s\n' "$NEXT" > state/recitations.json
+          jq -r '.[].key' <<< "$JOBS" >> state/rendered.jsonl
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/recitations.json state/rendered.jsonl
+          git commit -m "state: advance recitations queue" || exit 0
+          git push
 
   render:
     needs: plan

@@ -178,7 +178,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
       >
         <Header
           reciterName={props.reciterName}
-          reciterAvatarUrl={props.reciterAvatarUrl}
+          reciterAvatarUrl={props.reciterAvatarUrl ? staticFile(props.reciterAvatarUrl) : undefined}
           translationName={props.translationName}
           languageId={lang.id}
           countryCode={props.countryCode}

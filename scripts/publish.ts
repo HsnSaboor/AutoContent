@@ -43,6 +43,7 @@ type ManifestJob = {
   key: string;
   kind: "short" | "long";
   title: string;
+  schedule?: string;
   captions: Record<string, string>;
 };
 
@@ -107,7 +108,7 @@ for (const job of manifest.jobs) {
         "--media", url,
         "--text", caption,
         "--title", job.title,
-        ...(schedule ? ["--schedule", schedule] : []),
+        ...(job.schedule ?? schedule ? ["--schedule", job.schedule ?? schedule] : []),
       ]);
       console.log(`posted ${platform} ${job.key}`);
     }

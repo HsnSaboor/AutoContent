@@ -7,7 +7,7 @@ export const DEFAULT_CLIP: ClipProps = {
   surahTitle: "Surah Al Faatiha",
   reference: "Al Faatiha 1:1-7",
   reciterName: "Yasser Al-Dosari",
-  reciterAvatarUrl: "",
+  reciterAvatarUrl: "reciters/yasser-al-dosari.webp",
   translationName: "Sahih International",
   languageId: "en",
   countryCode: "US",

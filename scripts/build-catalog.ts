@@ -119,7 +119,14 @@ for (const line of recitationBlock.split("\n")) {
   const category = field(line, "category");
   const slug = field(line, "cdnSlug");
   if (!id || !slug) continue;
-  reciters.push({ id, name: field(line, "reciter"), style: field(line, "style"), category, cdnSlug: slug });
+  reciters.push({
+    id,
+    name: field(line, "reciter"),
+    style: field(line, "style"),
+    category,
+    cdnSlug: slug,
+    image: field(line, "image"),
+  });
 }
 const rankOf = (slug: string) => {
   const top = topSlugs.indexOf(slug);

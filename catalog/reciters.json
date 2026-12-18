@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-18T21:56:36.206Z",
+    "generatedAt": "2026-12-18T22:17:47.432Z",
     "source": "Mualim-Quran app data",
     "rules": "see scripts/build-catalog.ts"
   },
@@ -12,6 +12,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mishari-rashid-al-afasy-murattal",
+      "image": "/images/reciters/mishari-rashid-al-afasy.webp",
       "rank": 1
     },
     {
@@ -20,6 +21,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmad-alnufais-murattal",
+      "image": "/images/reciters/ahmad-al-nufais.webp",
       "rank": 2
     },
     {
@@ -28,6 +30,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdul-rahman-al-sudais-murattal",
+      "image": "/images/reciters/abdul-rahman-al-sudais.webp",
       "rank": 3
     },
     {
@@ -36,6 +39,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "maher-al-muaiqly-murattal",
+      "image": "/images/reciters/maher-al-muaiqly.webp",
       "rank": 4
     },
     {
@@ -44,6 +48,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "saud-al-shuraim-murattal",
+      "image": "/images/reciters/saud-al-shuraim.webp",
       "rank": 5
     },
     {
@@ -52,6 +57,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "saad-al-ghamdi-murattal",
+      "image": "/images/reciters/saad-al-ghamdi.webp",
       "rank": 6
     },
     {
@@ -60,6 +66,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "yasser-al-dosari-murattal",
+      "image": "/images/reciters/yasser-al-dosari.webp",
       "rank": 7
     },
     {
@@ -68,6 +75,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-siddiq-al-minshawi-murattal",
+      "image": "/images/reciters/muhammad-siddiq-al-minshawi.webp",
       "rank": 8
     },
     {
@@ -76,6 +84,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdul-basit-abdul-samad-murattal",
+      "image": "/images/reciters/abdul-basit-abdul-samad.webp",
       "rank": 9
     },
     {
@@ -84,6 +93,7 @@
       "style": "Mujawwad",
       "category": "Mujawwad",
       "cdnSlug": "abdul-basit-abdul-samad-mujawwad",
+      "image": "/images/reciters/abdul-basit-abdul-samad.webp",
       "rank": 10
     },
     {
@@ -92,6 +102,7 @@
       "style": "Murattal",
       "category": "Muallim",
       "cdnSlug": "mahmoud-khalil-al-husary-murattal",
+      "image": "/images/reciters/mahmoud-khalil-al-husary.webp",
       "rank": 11
     },
     {
@@ -100,6 +111,7 @@
       "style": "Murattal V2",
       "category": "Murattal",
       "cdnSlug": "mahmoud-khalil-al-husary-murattal",
+      "image": "/images/reciters/mahmoud-khalil-al-husary.webp",
       "rank": 12
     },
     {
@@ -108,6 +120,7 @@
       "style": "Mujawwad",
       "category": "Mujawwad",
       "cdnSlug": "mahmoud-khalil-al-husary-mujawwad",
+      "image": "/images/reciters/mahmoud-khalil-al-husary.webp",
       "rank": 13
     },
     {
@@ -116,6 +129,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "bandar-baleela-murattal",
+      "image": "/images/reciters/bandar-baleela.webp",
       "rank": 14
     },
     {
@@ -124,6 +138,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abu-bakr-al-shatri-murattal",
+      "image": "/images/reciters/abu-bakr-al-shatri.webp",
       "rank": 15
     },
     {
@@ -132,6 +147,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "raad-mohammad-al-kurdi-murattal",
+      "image": "/images/reciters/raad-mohammad-al-kurdi.webp",
       "rank": 16
     },
     {
@@ -140,6 +156,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "fares-abbad-murattal",
+      "image": "/images/reciters/fares-abbad-murattal.webp",
       "rank": 17
     },
     {
@@ -148,6 +165,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohamed-ayoub-murattal",
+      "image": "/images/reciters/mohamed-ayoub-murattal.webp",
       "rank": 18
     },
     {
@@ -156,6 +174,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-ibn-ali-al-ajmy-murattal",
+      "image": "/images/reciters/ahmed-ibn-ali-al-ajmy.webp",
       "rank": 19
     },
     {
@@ -164,6 +183,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "idris-abkar-murattal",
+      "image": "/images/reciters/idris-abkar.webp",
       "rank": 20
     },
     {
@@ -172,6 +192,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "khalid-al-jalil-murattal",
+      "image": "/images/reciters/khalid-al-jalil.webp",
       "rank": 21
     },
     {
@@ -180,6 +201,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "hani-ar-rifai-murattal",
+      "image": "/images/reciters/hani-ar-rifai.webp",
       "rank": 22
     },
     {
@@ -188,6 +210,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "nasser-al-qatami-murattal",
+      "image": "/images/reciters/nasser-al-qatami-murattal.webp",
       "rank": 23
     },
     {
@@ -196,6 +219,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ali-abdur-rahman-al-huthaify-murattal",
+      "image": "/images/reciters/ali-abdur-rahman-al-huthaify-murattal.webp",
       "rank": 24
     },
     {
@@ -204,6 +228,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohamed-al-tablawi-murattal",
+      "image": "/images/reciters/mohamed-al-tablawi.webp",
       "rank": 25
     },
     {
@@ -212,6 +237,7 @@
       "style": "Muallim",
       "category": "Muallim",
       "cdnSlug": "ayman-suwaid-muallim",
+      "image": "/images/reciters/ayman-suwaid.webp",
       "rank": 26
     },
     {
@@ -220,6 +246,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-hamad-abu-sharida-murattal",
+      "image": "/images/reciters/abdullah-hamad-abu-sharida.webp",
       "rank": 27
     },
     {
@@ -228,6 +255,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "badr-al-turki-murattal",
+      "image": "/images/reciters/badr-al-turki.webp",
       "rank": 28
     },
     {
@@ -236,6 +264,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-al-luhaidan-murattal",
+      "image": "/images/reciters/muhammad-al-luhaidan.webp",
       "rank": 29
     },
     {
@@ -244,6 +273,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "nabil-ar-rifai-murattal",
+      "image": "/images/reciters/nabil-ar-rifai.webp",
       "rank": 30
     },
     {
@@ -252,6 +282,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "alijon-qari-murattal",
+      "image": "/images/reciters/alijon-qari.webp",
       "rank": 31
     },
     {
@@ -260,6 +291,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "fatih-seferagic-murattal",
+      "image": "/images/reciters/fatih-seferagic.webp",
       "rank": 32
     },
     {
@@ -268,6 +300,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "alzain-mohammad-ahmad-murattal",
+      "image": "/images/reciters/alzain-mohammad-ahmad.webp",
       "rank": 33
     },
     {
@@ -276,6 +309,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "hade-toure-murattal",
+      "image": "/images/reciters/hady-toure.webp",
       "rank": 34
     },
     {
@@ -284,6 +318,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "tawfeeq-bin-saeed-as-sawaaigh-murattal",
+      "image": "/images/reciters/tawfeeq-bin-saeed-as-sawaaigh.webp",
       "rank": 35
     },
     {
@@ -292,6 +327,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mansour-al-salmi-murattal",
+      "image": "/images/reciters/mansour-al-salimi-murattal.webp",
       "rank": 36
     },
     {
@@ -300,6 +336,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-jibreel-murattal",
+      "image": "/images/reciters/muhammad-jibreel-murattal.webp",
       "rank": 37
     },
     {
@@ -308,6 +345,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "salah-al-budair-murattal",
+      "image": "/images/reciters/salah-al-budair-murattal.webp",
       "rank": 38
     },
     {
@@ -316,6 +354,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "salah-bukhatir-murattal",
+      "image": "/images/reciters/salah-bukhatir-murattal.webp",
       "rank": 39
     },
     {
@@ -324,6 +363,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "noreen-muhammad-siddiq-murattal",
+      "image": "/images/reciters/noreen-muhammad-siddiq-murattal.webp",
       "rank": 40
     },
     {
@@ -332,6 +372,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "okasha-kameny-murattal",
+      "image": "/images/reciters/okasha-kameny-murattal.webp",
       "rank": 41
     },
     {
@@ -340,6 +381,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-ali-jabir-murattal",
+      "image": "/images/reciters/abdullah-ali-jabir-murattal.webp",
       "rank": 42
     },
     {
@@ -348,6 +390,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-al-ghazali-murattal",
+      "image": "/images/reciters/muhammad-al-ghazali-murattal.webp",
       "rank": 43
     },
     {
@@ -356,6 +399,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohamed-ellhidan-murattal",
+      "image": "/images/reciters/mohamed-ellhidan-murattal.webp",
       "rank": 44
     },
     {
@@ -364,6 +408,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "adel-kalbani-murattal",
+      "image": "/images/reciters/adel-kalbani-murattal.webp",
       "rank": 45
     },
     {
@@ -372,6 +417,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "khalid-al-qahtani-murattal",
+      "image": "/images/reciters/khalid-al-qahtani-murattal.webp",
       "rank": 46
     },
     {
@@ -380,6 +426,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulmuhsin-al-qasim-murattal",
+      "image": "/images/reciters/abdulmuhsin-al-qasim-murattal.webp",
       "rank": 47
     },
     {
@@ -388,6 +435,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "immas-of-al-masjed-al-haram-murattal",
+      "image": "/images/reciters/immas-of-al-masjed-al-haram-murattal.webp",
       "rank": 48
     },
     {
@@ -396,6 +444,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-awad-al-juhani-murattal",
+      "image": "/images/reciters/abdullah-awad-al-juhani-murattal.webp",
       "rank": 49
     },
     {
@@ -404,6 +453,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-basfar-murattal",
+      "image": "/images/reciters/abdullah-basfar-murattal.webp",
       "rank": 50
     },
     {
@@ -412,6 +462,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "faisal-alhajri-murattal",
+      "image": "/images/reciters/faisal-alhajri-murattal.webp",
       "rank": 51
     },
     {
@@ -420,6 +471,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "haitham-al-dukhin-murattal",
+      "image": "/images/reciters/haitham-al-dukhin-murattal.webp",
       "rank": 52
     },
     {
@@ -428,6 +480,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "haitham-al-jadaani-murattal",
+      "image": "/images/reciters/haitham-al-jadaani-murattal.webp",
       "rank": 53
     },
     {
@@ -436,6 +489,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "osama-al-safi-murattal",
+      "image": "/images/reciters/osama-al-safi-murattal.webp",
       "rank": 54
     },
     {
@@ -444,6 +498,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "youssef-al-aidarous-murattal",
+      "image": "/images/reciters/youssef-al-aidarous-murattal.webp",
       "rank": 55
     },
     {
@@ -452,6 +507,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "sahl-yasin-murattal",
+      "image": "/images/reciters/sahl-yasin-murattal.webp",
       "rank": 56
     },
     {
@@ -460,6 +516,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-hassan-murattal",
+      "image": "/images/reciters/muhammad-hassan-murattal.webp",
       "rank": 57
     },
     {
@@ -468,6 +525,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mostafa-ismaeel-murattal",
+      "image": "/images/reciters/mostafa-ismaeel-murattal.webp",
       "rank": 58
     },
     {
@@ -476,6 +534,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "asim-al-luhaidan-murattal",
+      "image": "/images/reciters/asim-al-luhaidan-murattal.webp",
       "rank": 59
     },
     {
@@ -484,6 +543,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdallah-abdal-murattal",
+      "image": "/images/reciters/abdallah-abdal-murattal.webp",
       "rank": 60
     },
     {
@@ -492,6 +552,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdul-rashid-sufi-murattal",
+      "image": "/images/reciters/abdul-rashid-sufi-murattal.webp",
       "rank": 61
     },
     {
@@ -500,6 +561,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdul-munim-abdul-mubdi-murattal",
+      "image": "/images/reciters/abdul-munim-abdul-mubdi-murattal.webp",
       "rank": 62
     },
     {
@@ -508,6 +570,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulazeez-al-ahmad-murattal",
+      "image": "/images/reciters/abdulazeez-al-ahmad-murattal.webp",
       "rank": 63
     },
     {
@@ -516,6 +579,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulaziz-bin-saleh-al-zahrani-murattal",
+      "image": "/images/reciters/abdulaziz-bin-saleh-al-zahrani-murattal.webp",
       "rank": 64
     },
     {
@@ -524,6 +588,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulbadi-ghailan-murattal",
+      "image": "/images/reciters/abdulbadi-ghailan-murattal.webp",
       "rank": 65
     },
     {
@@ -532,6 +597,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulbari-ath-thubaity-murattal",
+      "image": "/images/reciters/abdulbari-ath-thubaity-murattal.webp",
       "rank": 66
     },
     {
@@ -540,6 +606,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulbaset-abdulsamad-warsh",
+      "image": "/images/reciters/abdul-basit-abdul-samad.webp",
       "rank": 67
     },
     {
@@ -548,6 +615,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulkareem-al-hazmi-murattal",
+      "image": "/images/reciters/abdulkareem-al-hazmi-murattal.webp",
       "rank": 68
     },
     {
@@ -556,6 +624,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-al-buaijan-murattal",
+      "image": "/images/reciters/abdullah-al-buaijan-murattal.webp",
       "rank": 69
     },
     {
@@ -564,6 +633,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-al-musa-murattal",
+      "image": "/images/reciters/abdullah-al-musa-murattal.webp",
       "rank": 70
     },
     {
@@ -572,6 +642,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-al-qarafi-murattal",
+      "image": "/images/reciters/abdullah-al-qarafi-murattal.webp",
       "rank": 71
     },
     {
@@ -580,6 +651,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-khayat-murattal",
+      "image": "/images/reciters/abdullah-khayat-murattal.webp",
       "rank": 72
     },
     {
@@ -588,6 +660,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdullah-matroud-murattal",
+      "image": "/images/reciters/abdullah-matroud-murattal.webp",
       "rank": 73
     },
     {
@@ -596,6 +669,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulrahman-al-shahat-murattal",
+      "image": "/images/reciters/abdulrahman-al-shahat-murattal.webp",
       "rank": 74
     },
     {
@@ -604,6 +678,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulrahman-al-zawawi-murattal",
+      "image": "/images/reciters/abdulrahman-al-zawawi-murattal.webp",
       "rank": 75
     },
     {
@@ -612,6 +687,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdulwadud-haneef-murattal",
+      "image": "/images/reciters/abdulwadud-haneef-murattal.webp",
       "rank": 76
     },
     {
@@ -620,6 +696,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "abdur-rashid-sufi-murattal",
+      "image": "/images/reciters/abdul-rashid-sufi-murattal.webp",
       "rank": 77
     },
     {
@@ -628,6 +705,7 @@
       "style": "Mujawwad",
       "category": "Mujawwad",
       "cdnSlug": "abdur-razaq-bin-abtan-al-dulaimi-mujawwad",
+      "image": "/images/reciters/abdur-razaq-bin-abtan-al-dulaimi-murattal.webp",
       "rank": 78
     },
     {
@@ -636,6 +714,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmad-nauina-murattal",
+      "image": "/images/reciters/ahmad-nauina-murattal.webp",
       "rank": 79
     },
     {
@@ -644,6 +723,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-abdel-razeq-nasr-murattal",
+      "image": "/images/reciters/ahmed-abdel-razeq-nasr-murattal.webp",
       "rank": 80
     },
     {
@@ -652,6 +732,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-abdelhamid-tahoun-murattal",
+      "image": "/images/reciters/ahmed-abdelhamid-tahoun-murattal.webp",
       "rank": 81
     },
     {
@@ -660,6 +741,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-al-haddad-murattal",
+      "image": "/images/reciters/ahmed-al-haddad-murattal.webp",
       "rank": 82
     },
     {
@@ -668,6 +750,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-al-maasrawi-murattal",
+      "image": "/images/reciters/ahmed-al-maasrawi-murattal.webp",
       "rank": 83
     },
     {
@@ -676,6 +759,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-al-shafii-murattal",
+      "image": "/images/reciters/ahmed-al-shafii-murattal.webp",
       "rank": 84
     },
     {
@@ -684,6 +768,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-al-ruzaiqi-murattal",
+      "image": "/images/reciters/ahmed-al-ruzaiqi-murattal.webp",
       "rank": 85
     },
     {
@@ -692,6 +777,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-bin-talib-hamid-murattal",
+      "image": "/images/reciters/ahmed-bin-talib-hamid-murattal.webp",
       "rank": 86
     },
     {
@@ -700,6 +786,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-diban-murattal",
+      "image": "/images/reciters/ahmed-diban-murattal.webp",
       "rank": 87
     },
     {
@@ -708,6 +795,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-el-batal-murattal",
+      "image": "/images/reciters/ahmed-el-batal-murattal.webp",
       "rank": 88
     },
     {
@@ -716,6 +804,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-kaseb-murattal",
+      "image": "/images/reciters/ahmed-kaseb-murattal.webp",
       "rank": 89
     },
     {
@@ -724,6 +813,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ahmed-tamim-al-maraghi-murattal",
+      "image": "/images/reciters/ahmed-tamim-al-maraghi-murattal.webp",
       "rank": 90
     },
     {
@@ -732,6 +822,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "akram-al-alaqmi-murattal",
+      "image": "/images/reciters/akram-al-alaqmi-murattal.webp",
       "rank": 91
     },
     {
@@ -740,6 +831,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "al-shahat-muhammad-anwar-murattal",
+      "image": "/images/reciters/al-shahat-muhammad-anwar-murattal.webp",
       "rank": 92
     },
     {
@@ -748,6 +840,7 @@
       "style": "Muallim",
       "category": "Muallim",
       "cdnSlug": "al-hussayni-al-azazy-children-murattal",
+      "image": "/images/reciters/al-hussayni-al-azazy-murattal.webp",
       "rank": 93
     },
     {
@@ -756,6 +849,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "alaa-aql-murattal",
+      "image": "/images/reciters/alaa-aql-murattal.webp",
       "rank": 94
     },
     {
@@ -764,6 +858,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ali-hajjaj-alsouasi-murattal",
+      "image": "/images/reciters/ali-hajjaj-alsouasi-murattal.webp",
       "rank": 95
     },
     {
@@ -772,6 +867,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "amer-al-kazemi-murattal",
+      "image": "/images/reciters/amer-al-kazemi-murattal.webp",
       "rank": 96
     },
     {
@@ -780,6 +876,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "antar-said-muslim-murattal",
+      "image": "/images/reciters/antar-said-muslim-murattal.webp",
       "rank": 97
     },
     {
@@ -788,6 +885,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "asim-abdul-aleem-murattal",
+      "image": "/images/reciters/asim-abdul-aleem-murattal.webp",
       "rank": 98
     },
     {
@@ -796,6 +894,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "aziz-alili-murattal",
+      "image": "/images/reciters/aziz-alili-murattal.webp",
       "rank": 99
     },
     {
@@ -804,6 +903,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "elias-hagari-murattal",
+      "image": "/images/reciters/elias-hagari-murattal.webp",
       "rank": 100
     },
     {
@@ -812,6 +912,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "farman-shawani-murattal",
+      "image": "/images/reciters/farman-shawani-murattal.webp",
       "rank": 101
     },
     {
@@ -820,6 +921,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "hamad-sinan-murattal",
+      "image": "/images/reciters/hamad-sinan-murattal.webp",
       "rank": 102
     },
     {
@@ -828,6 +930,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "hamed-shaker-najad-murattal",
+      "image": "/images/reciters/hamed-shaker-najad-murattal.webp",
       "rank": 103
     },
     {
@@ -836,6 +939,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "hassan-al-wajdi-murattal",
+      "image": "/images/reciters/hassan-al-wajdi-murattal.webp",
       "rank": 104
     },
     {
@@ -844,6 +948,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "ibrahim-al-akhdar-murattal",
+      "image": "/images/reciters/ibrahim-al-akhdar-murattal.webp",
       "rank": 105
     },
     {
@@ -852,6 +957,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "imad-zuhair-hafez-murattal",
+      "image": "/images/reciters/imad-zuhair-hafez-murattal.webp",
       "rank": 106
     },
     {
@@ -860,6 +966,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "islam-othman-murattal",
+      "image": "/images/reciters/islam-othman-murattal.webp",
       "rank": 107
     },
     {
@@ -868,6 +975,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "khalifa-al-tunaiji-murattal",
+      "image": "/images/reciters/khalifa-al-tunaiji.webp",
       "rank": 108
     },
     {
@@ -876,6 +984,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mahmood-ali-al-bana-murattal",
+      "image": "/images/reciters/mahmood-ali-al-bana-murattal.webp",
       "rank": 109
     },
     {
@@ -884,6 +993,7 @@
       "style": "Muallim",
       "category": "Muallim",
       "cdnSlug": "mahmoud-khalil-al-husary-mualim",
+      "image": "/images/reciters/mahmoud-khalil-al-husary.webp",
       "rank": 110
     },
     {
@@ -892,6 +1002,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohamed-salem-ould-zine-murattal",
+      "image": "/images/reciters/mohamed-salem-ould-zine-murattal.webp",
       "rank": 111
     },
     {
@@ -900,6 +1011,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohammad-ismaeel-al-muqaddim-murattal",
+      "image": "/images/reciters/mohammad-ismaeel-al-muqaddim-murattal.webp",
       "rank": 112
     },
     {
@@ -908,6 +1020,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mohammed-alfaqih-murattal",
+      "image": "/images/reciters/mohammed-alfaqih-murattal.webp",
       "rank": 113
     },
     {
@@ -916,6 +1029,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-abdul-kareem-murattal",
+      "image": "/images/reciters/muhammad-abdul-kareem-murattal.webp",
       "rank": 114
     },
     {
@@ -924,6 +1038,7 @@
       "style": "Kids",
       "category": "Kids Repeat",
       "cdnSlug": "muhammad-siddiq-al-minshawi-kids",
+      "image": "/images/reciters/muhammad-siddiq-al-minshawi.webp",
       "rank": 115
     },
     {
@@ -932,6 +1047,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "muhammad-sulaiman-patel-murattal",
+      "image": "/images/reciters/muhammad-sulaiman-patel-murattal.webp",
       "rank": 116
     },
     {
@@ -940,6 +1056,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mukhtar-al-hajj-murattal",
+      "image": "/images/reciters/mukhtar-al-hajj-murattal.webp",
       "rank": 117
     },
     {
@@ -948,6 +1065,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "mustafa-al-azawi-murattal",
+      "image": "/images/reciters/mustafa-al-azawi-murattal.webp",
       "rank": 118
     },
     {
@@ -956,6 +1074,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "osama-muhammad-abu-zaid-murattal",
+      "image": "/images/reciters/osama-muhammad-abu-zaid-murattal.webp",
       "rank": 119
     },
     {
@@ -964,6 +1083,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "peshawa-qadir-al-kurdi-murattal",
+      "image": "/images/reciters/peshawa-qadir-al-kurdi-murattal.webp",
       "rank": 120
     },
     {
@@ -972,6 +1092,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "qari-bilal-muaz-murattal",
+      "image": "/images/reciters/qari-bilal-muaz-murattal.webp",
       "rank": 121
     },
     {
@@ -980,6 +1101,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "qari-khushi-muhammad-al-azhari-murattal",
+      "image": "/images/reciters/qari-khushi-muhammad-al-azhari-murattal.webp",
       "rank": 122
     },
     {
@@ -988,6 +1110,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "rayyan-al-muhaisani-murattal",
+      "image": "/images/reciters/rayyan-al-muhaisani-murattal.webp",
       "rank": 123
     },
     {
@@ -996,6 +1119,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "sadaqat-ali-murattal",
+      "image": "/images/reciters/sadaqat-ali-murattal.webp",
       "rank": 124
     },
     {
@@ -1004,6 +1128,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "salman-obaid-al-mutairi-murattal",
+      "image": "/images/reciters/salman-obaid-al-mutairi-murattal.webp",
       "rank": 125
     },
     {
@@ -1012,6 +1137,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "shaya-al-tamimi-murattal",
+      "image": "/images/reciters/shaya-al-tamimi-murattal.webp",
       "rank": 126
     },
     {
@@ -1020,6 +1146,7 @@
       "style": "Murattal",
       "category": "Murattal",
       "cdnSlug": "wadee-hammadi-al-yamani-murattal",
+      "image": "/images/reciters/wadee-hammadi-al-yamani-murattal.webp",
       "rank": 127
     }
   ]

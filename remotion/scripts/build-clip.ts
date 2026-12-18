@@ -10,6 +10,7 @@
  * Media is cached under public/cache (gitignored).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { LANGUAGES_DATA } from "../src/recitation/data/languages";
 import { join } from "node:path";
 import {
   CACHE,
@@ -140,31 +141,18 @@ for (let ayah = from; ayah <= to; ayah++) {
 }
 
 // ---- Language metadata ----------------------------------------------------
-const LANG_ID: Record<string, string> = {
-  English: "en", Urdu: "ur", Hindi: "hi", Indonesian: "id", Arabic: "ar", Bengali: "bn",
-  Turkish: "tr", Persian: "fa", Pashto: "ps", Punjabi: "pa", Sindhi: "sd", French: "fr",
-  German: "de", Russian: "ru", Chinese: "zh", Korean: "ko", Italian: "it", Portuguese: "pt",
-  Bosnian: "bs", Azerbaijani: "az", Marathi: "mr", Malay: "ms", Hausa: "ha", Swahili: "sw",
-  Tamil: "ta", Kurdish: "ku", Somali: "so", Uzbek: "uz", Spanish: "es", Dutch: "nl",
-};
-const COUNTRY: Record<string, string> = {
-  English: "US", Urdu: "PK", Hindi: "IN", Indonesian: "ID", Arabic: "SA", Bengali: "BD",
-  Turkish: "TR", Persian: "IR", Pashto: "AF", Punjabi: "PK", Sindhi: "PK", French: "FR",
-  German: "DE", Russian: "RU", Chinese: "CN", Korean: "KR", Italian: "IT", Portuguese: "BR",
-  Bosnian: "BA", Azerbaijani: "AZ", Marathi: "IN", Malay: "MY", Hausa: "NG", Swahili: "KE",
-  Tamil: "IN", Kurdish: "IQ", Somali: "SO", Uzbek: "UZ", Spanish: "ES", Dutch: "NL",
-};
 const language = String(translation.language);
+const languageRow = LANGUAGES_DATA.find((row) => row.label === language);
 
 const props = {
   variant,
   surahTitle: `Surah ${meta.transliteration}`,
   reference: `${meta.transliteration} ${surah}:${from}${to !== from ? `-${to}` : ""}`,
   reciterName: String(reciter.name),
-  reciterAvatarUrl: "",
+  reciterAvatarUrl: reciter.image ? `reciters/${String(reciter.image).split("/").pop()}` : "",
   translationName: String(translation.name),
-  languageId: LANG_ID[language] ?? "en",
-  countryCode: COUNTRY[language] ?? "",
+  languageId: languageRow?.id ?? "en",
+  countryCode: languageRow?.country ?? "",
   verses,
 };
 

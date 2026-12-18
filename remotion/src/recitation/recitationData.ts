@@ -1,3 +1,5 @@
+import { LANGUAGES_DATA } from "./data/languages";
+
 /**
  * Recitation family data: languages, fonts and the tracks we ship.
  * Sources: the app's translation/reciter registries and cdn.mualim.app.
@@ -14,26 +16,7 @@ export type Language = {
  * Ordered by speakers in the Muslim world. Fonts are the faces the app
  * actually ships; languages without one fall back to Inter and are flagged.
  */
-export const LANGUAGES: Language[] = [
-  { id: "id", label: "Indonesian", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "ar", label: "Arabic", font: 'Lateef, "Noto Naskh Arabic", serif', dir: "rtl" },
-  { id: "bn", label: "Bengali", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "ur", label: "Urdu", font: '"Mehr Nastaliq Web", "Gulzar", "Lateef", serif', dir: "rtl" },
-  { id: "tr", label: "Turkish", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "fa", label: "Persian", font: 'Lateef, "Noto Naskh Arabic", serif', dir: "rtl" },
-  { id: "en", label: "English", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "hi", label: "Hindi", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "ms", label: "Malay", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "ha", label: "Hausa", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "sw", label: "Swahili", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "ps", label: "Pashto", font: '"Mehr Nastaliq Web", "Gulzar", "Lateef", serif', dir: "rtl" },
-  { id: "ta", label: "Tamil", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "sd", label: "Sindhi", font: '"Lateef", serif', dir: "rtl" },
-  { id: "ku", label: "Kurdish", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "so", label: "Somali", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "uz", label: "Uzbek", font: "Inter, system-ui, sans-serif", dir: "ltr" },
-  { id: "pa", label: "Punjabi", font: '"Mehr Nastaliq Web", "Gulzar", "Lateef", serif', dir: "rtl" },
-];
+export const LANGUAGES: Language[] = LANGUAGES_DATA;
 
 export const languageById = (id: string): Language =>
   LANGUAGES.find((l) => l.id === id) ?? LANGUAGES[6]!;

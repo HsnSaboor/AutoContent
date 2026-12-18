@@ -1,0 +1,182 @@
+name: Recitation long (chunked)
+
+# One long job from the queue: build the clip, split the render into frame-range
+# chunks so no job can hit GitHub's 6-hour cap, then concatenate the result.
+# It never posts; artifacts are the deliverable.
+
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: Long-queue offset
+        default: "0"
+        required: true
+      chunk_minutes:
+        description: Video minutes per chunk
+        default: "45"
+        required: true
+      concurrency:
+        description: Browser tabs per chunk
+        default: "4"
+
+concurrency:
+  group: recitation-long-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      job: ${{ steps.plan.outputs.job }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - id: plan
+        run: |
+          bun scripts/next-jobs.ts --mode=longs --offset=${{ inputs.offset }} --write=long-job.json > /dev/null
+          jq -c '.jobs[0] | {key, surah, from, to, reciter, translation, audio, composition}' long-job.json
+          echo "job=$(jq -c '.jobs[0]' long-job.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-job
+          path: long-job.json
+          retention-days: 1
+
+  prepare:
+    needs: plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      props: ${{ steps.plan.outputs.props }}
+      fps: ${{ steps.plan.outputs.fps }}
+      total: ${{ steps.plan.outputs.total }}
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx remotion browser ensure
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - id: clip
+        env:
+          AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
+          JOB: ${{ needs.plan.outputs.job }}
+        run: |
+          out=$(bun scripts/build-clip.ts \
+            --surah="$(jq -r .surah <<< "$JOB")" --from="$(jq -r .from <<< "$JOB")" \
+            --to="$(jq -r .to <<< "$JOB")" --reciter="$(jq -r .reciter <<< "$JOB")" \
+            --translation="$(jq -r .translation <<< "$JOB")" --audio="$(jq -r .audio <<< "$JOB")")
+          echo "$out"
+          props=$(jq -r .props <<< "$out")
+          mkdir -p out
+          cp "$props" out/clip.props.json
+          echo "props=out/clip.props.json" >> "$GITHUB_OUTPUT"
+      - id: plan
+        env:
+          PROPS: ${{ steps.clip.outputs.props }}
+          CHUNK_MINUTES: ${{ inputs.chunk_minutes }}
+        run: |
+          info=$(bun scripts/composition-info.ts "RecitationClip-169" "$PROPS")
+          echo "$info"
+          fps=$(jq -r .fps <<< "$info")
+          total=$(jq -r .durationInFrames <<< "$info")
+          per=$(awk -v m="$CHUNK_MINUTES" -v f="$fps" 'BEGIN { printf "%d", m * 60 * f }')
+          matrix=$(jq -nc --argjson total "$total" --argjson per "$per" '
+            [range(0; $total; $per)] | to_entries
+            | map({ index: .key, start: .value, end: ([.value + $per - 1, $total - 1] | min) })')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "fps=$fps" >> "$GITHUB_OUTPUT"
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "props=$PROPS" >> "$GITHUB_OUTPUT"
+          echo "$matrix" | jq -c '.[]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-assets
+          path: |
+            remotion/out/clip.props.json
+            remotion/public/cache
+          retention-days: 1
+
+  render:
+    needs: [plan, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-assets
+          path: assets
+      - name: Restore assets
+        run: |
+          mkdir -p public
+          cp -r ../assets/cache public/ 2>/dev/null || true
+      - name: Render frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+        run: |
+          mkdir -p out
+          bunx remotion render "RecitationClip-169" "out/chunk-${{ matrix.chunk.index }}.mp4" \
+            --props="$(find ../assets -name 'clip.props.json' | head -1)" \
+            --frames=${{ matrix.chunk.start }}-${{ matrix.chunk.end }} \
+            --for-seamless-aac-concatenation \
+            --concurrency=${{ inputs.concurrency }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-chunk-${{ matrix.chunk.index }}
+          path: remotion/out/chunk-${{ matrix.chunk.index }}.mp4
+          retention-days: 1
+          if-no-files-found: error
+
+  concat:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: long-chunk-*
+          merge-multiple: true
+          path: chunks
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Concatenate
+        env:
+          KEY: ${{ fromJSON(needs.plan.outputs.job).key }}
+        run: |
+          ls -1 chunks | sort -t- -k3 -n > files.txt
+          while read -r f; do echo "file '$PWD/chunks/$f'"; done < files.txt > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy "final-$KEY.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "final-$KEY.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-final
+          path: final-*.mp4
+          retention-days: 1
