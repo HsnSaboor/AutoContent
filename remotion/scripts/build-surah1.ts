@@ -255,6 +255,28 @@ async function wordTimes(wav: string): Promise<Seg[]> {
   return words.map((w, i) => ({ w: i + 1, start: w.start, end: w.end, text: w.word }));
 }
 
+/** Cached STT timings for the synthesized verses, committed with the data. */
+const TTS_TIMINGS = join(PROJECT, "src/recitation/data/ttsTimings.json");
+const ttsCache: Record<string, Seg[]> = existsSync(TTS_TIMINGS)
+  ? (JSON.parse(readFileSync(TTS_TIMINGS, "utf8")) as Record<string, Seg[]>)
+  : {};
+
+const hasTtsKey = () => Boolean(process.env.DEEPGRAM_API_KEY) || existsSync(join(homedir(), ".config/smc/deepgram.toml"));
+
+/** No key and no cached timings: spread the words over the audio by length. */
+function spreadTimings(text: string, durationSec: number): Seg[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const weights = words.map((w) => Math.max(2, w.replace(/[^\p{L}\p{N}]/gu, "").length));
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  let t = 0;
+  return words.map((word, i) => {
+    const d = (durationSec * (weights[i] ?? 1)) / total;
+    const seg = { w: i + 1, start: round(t), end: round(t + d), text: word };
+    t += d;
+    return seg;
+  });
+}
+
 const YASSER_DIR = join(CACHE, "recitation/yasser-al-dosari-murattal/001");
 const EN_DIR = join(CACHE, "translation/english-sahih");
 const UR_DIR = join(CACHE, "translation/urdu-maududi");
@@ -384,13 +406,23 @@ for (const [arr, slug] of [
     if (verse.audioUrl) continue;
     const wav = join(CACHE, `translation/${slug}/001-v${i + 1}-tts.wav`);
     const dest = join(CACHE, `translation/${slug}/001-v${i + 1}-tts.opus`);
-    if (!existsSync(wav)) await speak(verse.text, wav);
     if (!existsSync(dest)) {
+      if (!existsSync(wav)) await speak(verse.text, wav);
       execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wav, "-c:a", "libopus", "-b:a", "64k", dest]);
     }
     verse.audioUrl = `cache/translation/${slug}/001-v${i + 1}-tts.opus`;
     verse.audioDurationSec = round(probe(dest));
-    verse.timings = await wordTimes(wav);
+    const timingKey = `${slug}:${i + 1}`;
+    if (!ttsCache[timingKey]) {
+      if (hasTtsKey()) {
+        if (!existsSync(wav)) await speak(verse.text, wav);
+        ttsCache[timingKey] = await wordTimes(wav);
+      } else {
+        ttsCache[timingKey] = spreadTimings(verse.text, verse.audioDurationSec);
+      }
+      writeFileSync(TTS_TIMINGS, `${JSON.stringify(ttsCache, null, 2)}\n`);
+    }
+    verse.timings = ttsCache[timingKey]!;
     verse.tts = true;
     console.log("tts", slug, `1:${i + 1}`, verse.audioDurationSec + "s");
   }
