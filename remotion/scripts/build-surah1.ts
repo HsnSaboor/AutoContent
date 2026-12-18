@@ -422,7 +422,7 @@ for (const [arr, slug] of [
       }
       writeFileSync(TTS_TIMINGS, `${JSON.stringify(ttsCache, null, 2)}\n`);
     }
-    verse.timings = ttsCache[timingKey]!;
+    verse.timings = ttsCache[timingKey]!.map(({ w, start, end }) => ({ w, start, end }));
     verse.tts = true;
     console.log("tts", slug, `1:${i + 1}`, verse.audioDurationSec + "s");
   }

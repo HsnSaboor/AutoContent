@@ -282,68 +282,57 @@ export const SAHIH_INTERNATIONAL: TranslationVerse[] = [
       {
         "w": 1,
         "start": 0.16,
-        "end": 0.48,
-        "text": "in"
+        "end": 0.48
       },
       {
         "w": 2,
         "start": 0.48,
-        "end": 0.56,
-        "text": "the"
+        "end": 0.56
       },
       {
         "w": 3,
         "start": 0.56,
-        "end": 0.79999995,
-        "text": "name"
+        "end": 0.79999995
       },
       {
         "w": 4,
         "start": 0.79999995,
-        "end": 1.12,
-        "text": "of"
+        "end": 1.12
       },
       {
         "w": 5,
         "start": 1.12,
-        "end": 1.8399999,
-        "text": "allah"
+        "end": 1.8399999
       },
       {
         "w": 6,
         "start": 1.8399999,
-        "end": 2,
-        "text": "the"
+        "end": 2
       },
       {
         "w": 7,
         "start": 2,
-        "end": 2.48,
-        "text": "entirely"
+        "end": 2.48
       },
       {
         "w": 8,
         "start": 2.48,
-        "end": 3.5199997,
-        "text": "merciful"
+        "end": 3.5199997
       },
       {
         "w": 9,
         "start": 3.6,
-        "end": 3.76,
-        "text": "the"
+        "end": 3.76
       },
       {
         "w": 10,
         "start": 3.76,
-        "end": 4.3199997,
-        "text": "especially"
+        "end": 4.3199997
       },
       {
         "w": 11,
         "start": 4.3199997,
-        "end": 4.96,
-        "text": "merciful"
+        "end": 4.96
       }
     ],
     "tts": true
@@ -614,146 +603,122 @@ export const SAHIH_INTERNATIONAL: TranslationVerse[] = [
       {
         "w": 1,
         "start": 0.08,
-        "end": 0.39999998,
-        "text": "the"
+        "end": 0.39999998
       },
       {
         "w": 2,
         "start": 0.39999998,
-        "end": 0.71999997,
-        "text": "path"
+        "end": 0.71999997
       },
       {
         "w": 3,
         "start": 0.71999997,
-        "end": 0.88,
-        "text": "of"
+        "end": 0.88
       },
       {
         "w": 4,
         "start": 0.88,
-        "end": 1.12,
-        "text": "those"
+        "end": 1.12
       },
       {
         "w": 5,
         "start": 1.12,
-        "end": 1.4399999,
-        "text": "upon"
+        "end": 1.4399999
       },
       {
         "w": 6,
         "start": 1.4399999,
-        "end": 1.68,
-        "text": "whom"
+        "end": 1.68
       },
       {
         "w": 7,
         "start": 1.68,
-        "end": 1.92,
-        "text": "you"
+        "end": 1.92
       },
       {
         "w": 8,
         "start": 1.92,
-        "end": 2,
-        "text": "have"
+        "end": 2
       },
       {
         "w": 9,
         "start": 2,
-        "end": 2.48,
-        "text": "bestowed"
+        "end": 2.48
       },
       {
         "w": 10,
         "start": 2.48,
-        "end": 3.1999998,
-        "text": "favor"
+        "end": 3.1999998
       },
       {
         "w": 11,
         "start": 3.28,
-        "end": 3.52,
-        "text": "not"
+        "end": 3.52
       },
       {
         "w": 12,
         "start": 3.52,
-        "end": 3.6799998,
-        "text": "of"
+        "end": 3.6799998
       },
       {
         "w": 13,
         "start": 3.6799998,
-        "end": 3.9199998,
-        "text": "those"
+        "end": 3.9199998
       },
       {
         "w": 14,
         "start": 3.9199998,
-        "end": 4.08,
-        "text": "who"
+        "end": 4.08
       },
       {
         "w": 15,
         "start": 4.08,
-        "end": 4.24,
-        "text": "have"
+        "end": 4.24
       },
       {
         "w": 16,
         "start": 4.24,
-        "end": 4.56,
-        "text": "earned"
+        "end": 4.56
       },
       {
         "w": 17,
         "start": 4.56,
-        "end": 4.72,
-        "text": "your"
+        "end": 4.72
       },
       {
         "w": 18,
         "start": 4.72,
-        "end": 5.04,
-        "text": "anger"
+        "end": 5.04
       },
       {
         "w": 19,
         "start": 5.04,
-        "end": 5.44,
-        "text": "or"
+        "end": 5.44
       },
       {
         "w": 20,
         "start": 5.44,
-        "end": 5.6,
-        "text": "of"
+        "end": 5.6
       },
       {
         "w": 21,
         "start": 5.6,
-        "end": 5.8399997,
-        "text": "those"
+        "end": 5.8399997
       },
       {
         "w": 22,
         "start": 5.8399997,
-        "end": 6,
-        "text": "who"
+        "end": 6
       },
       {
         "w": 23,
         "start": 6,
-        "end": 6.16,
-        "text": "are"
+        "end": 6.16
       },
       {
         "w": 24,
         "start": 6.16,
-        "end": 6.64,
-        "text": "astray"
+        "end": 6.64
       }
     ],
     "tts": true
