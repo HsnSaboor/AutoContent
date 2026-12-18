@@ -98,4 +98,13 @@ jobs:
         run: |
           bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run=false \
-            ${{ inputs.schedule && format('--schedule={0}', inputs.schedule) || '' }}
+            ${{ inputs.schedule && format('--schedule={0}', inputs.schedule) || '--immediate' }}
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-results
+          path: post-results.json
+          retention-days: 7
+          if-no-files-found: ignore
