@@ -167,7 +167,9 @@ if (!dryRun && created.length && !immediate && !args.schedule) {
       const raw = run([SMC, "--profile", c.profile, ...BASE_ARGS, "posts", "get", c.postId, "--json"]);
       const post = (JSON.parse(raw) as { data?: { status?: string; platforms?: Array<Record<string, string>> } }).data;
       const platforms = post?.platforms ?? [];
-      const done = platforms.every((p) => !["pending", "processing", "queued", "scheduled"].includes(p.status ?? ""));
+      const done = platforms.every(
+        (p) => !["pending", "processing", "queued", "scheduled", "uploading"].includes(p.status ?? ""),
+      );
       if (!done) continue;
       for (const p of platforms) {
         results.push({
