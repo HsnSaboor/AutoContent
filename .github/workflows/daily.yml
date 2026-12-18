@@ -1,0 +1,170 @@
+name: Daily recitations
+
+# The 24/7 loop: every day at 05:00 UTC render 5 shorts and 1 long from the
+# priority queue, then hand them to Zernio with the day's posting slots
+# (12/14/16/18/20 UTC, the long at 18:00). The runner is gone after that;
+# Zernio publishes on its own. The queue cursor is committed at the end.
+#
+# Runs fully on GitHub-hosted runners: the laptop can be off.
+# Manual runs only publish with post=true; the schedule always publishes.
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      post:
+        description: Publish this run (the schedule always publishes)
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-recitations
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shorts: ${{ steps.plan.outputs.shorts }}
+      longOffset: ${{ steps.plan.outputs.longOffset }}
+      next: ${{ steps.plan.outputs.next }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - id: plan
+        run: |
+          longOffset=$(jq -r .longCursor state/recitations.json)
+          bun scripts/next-jobs.ts --mode=daily --date="$(date -u +%F)" --write=jobs.json > /dev/null
+          jq -c '.jobs[] | {kind, key, schedule}' jobs.json
+          echo "shorts=$(jq -c '[.jobs[] | select(.kind=="short")]' jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "longOffset=$longOffset" >> "$GITHUB_OUTPUT"
+          echo "next=$(jq -c .next jobs.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manifest
+          path: jobs.json
+          retention-days: 1
+
+  shorts:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.shorts) }}
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx remotion browser ensure
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Build ${{ matrix.job.key }}
+        id: clip
+        env:
+          AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
+          SURAH: ${{ matrix.job.surah }}
+          FROM: ${{ matrix.job.from }}
+          TO: ${{ matrix.job.to }}
+          RECITER: ${{ matrix.job.reciter }}
+          TRANSLATION: ${{ matrix.job.translation }}
+          AUDIO_MODE: ${{ matrix.job.audio }}
+        run: |
+          out=$(bun scripts/build-clip.ts --surah="$SURAH" --from="$FROM" --to="$TO" \
+            --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE")
+          echo "$out"
+          echo "props=$(jq -r .props <<< "$out")" >> "$GITHUB_OUTPUT"
+      - name: Render ${{ matrix.job.key }}
+        run: |
+          mkdir -p out
+          bunx remotion render "${{ matrix.job.composition }}" "out/${{ matrix.job.key }}.mp4" \
+            --props="${{ steps.clip.outputs.props }}" --concurrency=4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ matrix.job.key }}
+          path: remotion/out/${{ matrix.job.key }}.mp4
+          retention-days: 1
+          if-no-files-found: error
+
+  long:
+    needs: plan
+    uses: ./.github/workflows/recitations-long.yml
+    with:
+      offset: ${{ needs.plan.outputs.longOffset }}
+      chunk_minutes: "45"
+      concurrency: "4"
+    secrets: inherit
+
+  post:
+    needs: [plan, shorts, long]
+    if: ${{ vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: ./.github/actions/setup-smc
+        with:
+          key_mualim: ${{ secrets.ZERNIO_KEY_MUALIM }}
+          key_mualim_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
+          key_mualim_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clip-*
+          path: artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: manifest
+          path: artifacts/manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-final
+          path: artifacts/long-final
+      - name: Publish (scheduled by Zernio)
+        run: |
+          bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
+            --artifacts=artifacts --dry-run=false --results=post-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post-results
+          path: post-results.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  persist:
+    needs: [plan, post]
+    if: ${{ success() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Advance cursors
+        env:
+          NEXT: ${{ needs.plan.outputs.next }}
+        run: |
+          printf '%s\n' "$NEXT" > state/recitations.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/recitations.json
+          git commit -m "state: daily recitations cursor" || exit 0
+          git push

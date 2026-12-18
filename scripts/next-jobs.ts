@@ -54,7 +54,7 @@ const LONG_SPACE = T * R * S;
 const pickTranslation = (t: number) => ordered[t % T]!;
 const pickReciter = (r: number) => reciters[r % R]!;
 
-function makeJob(kind: "short" | "long", index: number) {
+function makeJob(kind: "short" | "long", index: number, dailyShortIndex = -1) {
   let t: number;
   let r: number;
   let surah: number;
@@ -103,6 +103,9 @@ function makeJob(kind: "short" | "long", index: number) {
     audio,
     aspect,
     composition: `RecitationClip-${aspect}`,
+    // The 5th daily short only goes to the shorts-only platforms, so the
+    // long-capable ones stay at 4 shorts + 1 long.
+    platforms: dailyShortIndex === 4 ? ["tiktok", "threads"] : undefined,
     schedule: kind === "long" ? slot(18) : slot(SHORT_SLOTS[index % SHORT_SLOTS.length]!),
     title: captionTitle(job, meta),
     captions: captionFor(job, meta),
@@ -112,7 +115,7 @@ function makeJob(kind: "short" | "long", index: number) {
 // Daily slots (UTC): shorts fill 12/14/16/20, the long takes 18:00.
 const date = args.date ?? new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 const slot = (hour: number) => `${date}T${String(hour).padStart(2, "0")}:00:00Z`;
-const SHORT_SLOTS = [12, 14, 16, 20];
+const SHORT_SLOTS = [12, 14, 16, 20, 18];
 
 const mode = args.mode ?? "mixed";
 const count = Number(args.count ?? (mode === "mixed" ? 5 : 1));
@@ -120,7 +123,12 @@ const offset = args.offset !== undefined ? Number(args.offset) : undefined;
 const jobs: ReturnType<typeof makeJob>[] = [];
 let next = { shortCursor: state.shortCursor, longCursor: state.longCursor };
 
-if (mode === "shorts") {
+if (mode === "daily") {
+  const start = offset ?? state.shortCursor;
+  for (let i = 0; i < 5; i++) jobs.push(makeJob("short", start + i, i));
+  jobs.push(makeJob("long", state.longCursor));
+  next = { shortCursor: start + 5, longCursor: state.longCursor + 1 };
+} else if (mode === "shorts") {
   const start = offset ?? state.shortCursor;
   for (let i = 0; i < count; i++) jobs.push(makeJob("short", start + i));
   next = { ...state, shortCursor: start + count };

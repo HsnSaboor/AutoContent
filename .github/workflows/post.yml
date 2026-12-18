@@ -34,46 +34,11 @@ jobs:
         with:
           bun-version: latest
 
-      - uses: actions/setup-go@v5
+      - uses: ./.github/actions/setup-smc
         with:
-          go-version: "stable"
-
-      - name: Build smc
-        run: |
-          git clone --depth 1 https://github.com/HsnSaboor/social-media-cli.git /tmp/smc
-          cd /tmp/smc
-          go build -o "$HOME/.local/bin/smc" ./cmd/smc
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - name: Configure Zernio workspaces
-        env:
-          KEY_MUALIM: ${{ secrets.ZERNIO_KEY_MUALIM }}
-          KEY_MUALIM_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
-          KEY_MUALIM_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
-        run: |
-          mkdir -p "$HOME/.config/smc"
-          cat > "$HOME/.config/smc/config.toml" <<'EOF'
-          default_profile = 'mualim'
-          drafts_dir = 'drafts'
-
-          [profiles]
-          [profiles.mualim]
-          label = 'mualim'
-          [profiles.mualim-2]
-          label = 'mualim-2'
-          [profiles.mualim-3]
-          label = 'mualim-3'
-          EOF
-          cat > "$HOME/.config/smc/credentials.toml" <<EOF
-          [profiles]
-          [profiles.mualim]
-          api_key = '$KEY_MUALIM'
-          [profiles.mualim-2]
-          api_key = '$KEY_MUALIM_2'
-          [profiles.mualim-3]
-          api_key = '$KEY_MUALIM_3'
-          EOF
-          chmod 600 "$HOME/.config/smc/credentials.toml"
+          key_mualim: ${{ secrets.ZERNIO_KEY_MUALIM }}
+          key_mualim_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
+          key_mualim_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
 
       - name: Download artifacts
         env:

@@ -50,6 +50,7 @@ type ManifestJob = {
   kind: "short" | "long";
   title: string;
   schedule?: string;
+  platforms?: string[];
   captions: Record<string, string>;
 };
 
@@ -96,14 +97,16 @@ const results: Array<Record<string, unknown>> = [];
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { jobs: ManifestJob[] };
 
 for (const job of manifest.jobs) {
-  const mp4 = findMp4(join(artifacts, `clip-${job.key}`));
+  const mp4 = findMp4(join(artifacts, job.kind === "long" ? "long-final" : `clip-${job.key}`));
   if (!mp4) {
     console.warn(`skip ${job.key}: no render under ${artifacts}`);
     continue;
   }
   // Scheduled posts keep the manifest time; --immediate publishes now.
   const scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
+  const allowed = new Set(job.platforms ?? PLATFORMS.map((p) => p.platform));
   for (const { platform, profile } of PLATFORMS) {
+    if (!allowed.has(platform)) continue;
     if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
     const caption = job.captions[platform];
     const accountId = accounts(profile)[platform];

@@ -18,6 +18,17 @@ on:
       concurrency:
         description: Browser tabs per chunk
         default: "4"
+  workflow_call:
+    inputs:
+      offset:
+        type: string
+        required: true
+      chunk_minutes:
+        type: string
+        default: "45"
+      concurrency:
+        type: string
+        default: "4"
 
 concurrency:
   group: recitation-long-${{ github.ref }}
