@@ -243,10 +243,24 @@ const pagePath = (slug: string, page: number) => join(CACHE, `translations/${slu
 export async function translationPage(slug: string, page: number): Promise<ToonRow[]> {
   const dest = pagePath(slug, page);
   if (!existsSync(dest)) {
-    const res = await fetch(`${TOON}/translations/${slug}/pages/${page}.toon`);
-    if (!res.ok) throw new Error(`${slug} page ${page} -> ${res.status}`);
-    mkdirSync(dirname(dest), { recursive: true });
-    writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+    // jsDelivr is fast but rate-limits shared runner IPs (403); GitHub raw is
+    // the authoritative fallback.
+    const urls = [
+      `${TOON}/translations/${slug}/pages/${page}.toon`,
+      `https://raw.githubusercontent.com/HsnSaboor/quran-api-toon/main/translations/${slug}/pages/${page}.toon`,
+    ];
+    let last = 0;
+    for (const url of urls) {
+      const res = await fetch(url);
+      if (res.ok) {
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+        last = 200;
+        break;
+      }
+      last = res.status;
+    }
+    if (last !== 200) throw new Error(`${slug} page ${page} -> ${last}`);
   }
   return parseQuranToon(readFileSync(dest, "utf8"));
 }
