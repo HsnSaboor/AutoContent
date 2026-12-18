@@ -2,9 +2,19 @@ import React from "react";
 import { AbsoluteFill, interpolate, random, useCurrentFrame } from "remotion";
 import type { WordTiming } from "../lib/protobufTimingParser";
 import { font } from "../ds/tokens";
+/**
+ * Quranic marks that Uthmani-Hafs draws as standalone ornaments (dotted
+ * circles, suns, rub-el-hizb). The PWA renders them with its page fonts; in
+ * the video they read as artifacts, so they are dropped.
+ */
+export const QURAN_ORNAMENTS = /[\u06DD\u06DE\u06DF\u06E0\u06E5\u06E6\u06E9]/g;
+
 /** Trim and drop bidi/zero-width controls that Uthmani-Hafs renders as boxes. */
 export const cleanArabic = (word: string) =>
-  word.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "").trim();
+  word
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
+    .replace(QURAN_ORNAMENTS, "")
+    .trim();
 
 
 /** Pure black ground with a sparse field of white particles drifting up. */
