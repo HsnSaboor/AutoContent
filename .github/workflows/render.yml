@@ -58,6 +58,13 @@ jobs:
       - name: Ensure browser
         run: bunx remotion browser ensure
 
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          ffprobe -version | head -1
+
       - name: Fetch Quran audio and build verse data
         env:
           AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
