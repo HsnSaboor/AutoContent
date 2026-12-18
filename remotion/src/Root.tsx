@@ -6,10 +6,16 @@ import { DesignSystem, DesignSystemVertical } from "./scenes/DesignSystem";
 import { END_CARD, RecitationLong, RecitationShort, shortDuration, verseSpan, type ShortProps } from "./recitation/variants";
 import { TRANSLATION_EN_96_1 } from "./recitation/data/translationEn";
 import { Surah1Video, surah1Duration, type Surah1Variant } from "./recitation/surah1Video";
+import { RecitationClip, clipDuration, type ClipProps } from "./recitation/RecitationClip";
+import { DEFAULT_CLIP } from "./recitation/data/defaultClip";
 import { LANGUAGE_META, SURAH1, SURAH1_FULL, SURAH1_GLOSSES } from "./recitation/data/surah1";
 import { staticFile } from "remotion";
 import { FPS, TOTAL_FRAMES } from "./timeline";
 import { gold } from "./theme";
+
+const calculateClipMetadata: CalculateMetadataFunction<ClipProps> = ({ props }) => ({
+  durationInFrames: clipDuration(props),
+});
 
 const calculateLaunchMetadata: CalculateMetadataFunction<LaunchProps> = async ({
   props,
@@ -67,6 +73,26 @@ const REC_TRANS = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+    <Composition
+      id="RecitationClip-916"
+      component={RecitationClip}
+      durationInFrames={clipDuration(DEFAULT_CLIP)}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={DEFAULT_CLIP}
+      calculateMetadata={calculateClipMetadata}
+    />
+    <Composition
+      id="RecitationClip-169"
+      component={RecitationClip}
+      durationInFrames={clipDuration(DEFAULT_CLIP)}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={DEFAULT_CLIP}
+      calculateMetadata={calculateClipMetadata}
+    />
     <Composition
       id="MualimLaunch"
       component={Launch}

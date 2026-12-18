@@ -132,6 +132,14 @@ reciters.sort((a, b) => rankOf(String(a.cdnSlug)) - rankOf(String(b.cdnSlug)) ||
 reciters.forEach((r, i) => (r.rank = i + 1));
 
 // ---- Translation audio voices --------------------------------------------
+const audioMapSrc = read("src/data/translationAudioMap.ts");
+const audioMapBlock = audioMapSrc.slice(
+  audioMapSrc.indexOf("translationAudioToTextResource"),
+  audioMapSrc.indexOf("export const textResourceToTranslationAudio"),
+);
+const audioToText: Record<string, number> = Object.fromEntries(
+  [...audioMapBlock.matchAll(/^\s+(\d+):\s*(\d+),?\s*\/\//gm)].map((m) => [m[1]!, Number(m[2])]),
+);
 const translationReciters: Array<Record<string, unknown>> = [];
 for (const line of translationBlock.split("\n")) {
   if (!/^\s+\d+:\s+\{ id: \d+,\s+reciter:/.test(line)) continue;
@@ -140,7 +148,7 @@ for (const line of translationBlock.split("\n")) {
   if (!id || !slug) continue;
   const label = field(line, "reciter");
   const [language = "", name = label] = label.split(" - ");
-  translationReciters.push({ id, label, language, name, cdnSlug: slug });
+  translationReciters.push({ id, label, language, name, cdnSlug: slug, textResourceId: audioToText[String(id)] ?? null });
 }
 translationReciters.sort((a, b) => {
   const ta = TOP_AUDIO.indexOf(String(a.cdnSlug));

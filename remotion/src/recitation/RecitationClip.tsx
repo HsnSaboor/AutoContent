@@ -1,0 +1,231 @@
+import React from "react";
+import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { languageById } from "./recitationData";
+import { BlackStage, activeWord } from "./ParticleStage";
+import { font } from "../ds/tokens";
+import "../fonts";
+import { BottomRail, END_CARD, EndCard, GlassAyah, Header, TYPE } from "./variants";
+
+export type WordTimingProp = { w: number; start: number; end: number };
+
+export type ClipVerse = {
+  ayah: number;
+  arabicWords: string[];
+  words: WordTimingProp[];
+  recitationAudio: string;
+  recitationDurationSec: number;
+  translationText: string;
+  translationAudio?: string;
+  translationDurationSec?: number;
+  translationTimings?: WordTimingProp[];
+};
+
+export type ClipProps = {
+  variant: "recitation" | "translation" | "bilingual" | "arabic";
+  surahTitle: string;
+  reference: string;
+  reciterName: string;
+  reciterAvatarUrl?: string;
+  translationName?: string;
+  languageId: string;
+  countryCode?: string;
+  verses: ClipVerse[];
+};
+
+const FPS = 30;
+const INTRO = 45;
+const TAIL = 18;
+const TRANS_GAP = 12;
+const OUTRO = 30;
+
+const recFrames = (v: ClipVerse) => Math.round(v.recitationDurationSec * FPS);
+const transFrames = (v: ClipVerse) => Math.round((v.translationDurationSec ?? 0) * FPS);
+
+export const verseBlock = (v: ClipVerse) =>
+  recFrames(v) + (v.translationAudio ? TRANS_GAP + transFrames(v) : 0) + TAIL;
+
+export const clipStarts = (verses: ClipVerse[]) => {
+  const starts: number[] = [];
+  let at = INTRO;
+  for (const verse of verses) {
+    starts.push(at);
+    at += verseBlock(verse);
+  }
+  return starts;
+};
+
+export const clipDuration = (props: ClipProps) => {
+  const starts = clipStarts(props.verses);
+  const last = props.verses[props.verses.length - 1];
+  if (!last) return INTRO + OUTRO + END_CARD;
+  return (starts[starts.length - 1] ?? INTRO) + verseBlock(last) + OUTRO + END_CARD;
+};
+
+/** Spread narration word timings over the displayed translation words. */
+const glossWindows = (text: string, timings: WordTimingProp[]) => {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!timings.length || !words.length) return [];
+  return words.map((_, i) => {
+    const a = timings[Math.floor((i * timings.length) / words.length)];
+    const b = timings[Math.min(timings.length - 1, Math.ceil(((i + 1) * timings.length) / words.length) - 1)];
+    return { start: a?.start ?? 0, end: b?.end ?? 0 };
+  });
+};
+
+const VerseBody: React.FC<{
+  verse: ClipVerse;
+  visible: boolean;
+  vertical: boolean;
+  languageId: string;
+}> = ({ verse, visible, vertical, languageId }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const lang = languageById(languageId);
+  const rec = recFrames(verse);
+  const audio = verse.translationAudio ? transFrames(verse) : 0;
+  const transFrom = rec + TRANS_GAP;
+  const inTranslation = audio > 0 && frame >= transFrom;
+  const active = inTranslation ? -1 : activeWord(verse.words, frame, fps, 0);
+  const windows = glossWindows(verse.translationText, verse.translationTimings ?? []);
+  const elapsed = (frame - transFrom) / fps;
+  const activeGloss = inTranslation
+    ? windows.reduce((best, w, i) => (elapsed >= w.start ? i : best), -1)
+    : -1;
+  const enter = spring({ frame, fps, config: { damping: 20 }, durationInFrames: 24 });
+  const words = verse.translationText.split(/\s+/).filter(Boolean);
+
+  return (
+    <AbsoluteFill
+      style={{
+        alignItems: "center",
+        justifyContent: "center",
+        padding: vertical ? "0 72px" : "0 110px",
+        opacity: enter,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: vertical ? 40 : 28,
+          maxWidth: vertical ? 940 : 1600,
+        }}
+      >
+        <GlassAyah
+          words={verse.arabicWords}
+          active={active}
+          fontSize={TYPE(vertical).ayah}
+          pastColor="#2f8f6f"
+          ayahNumber={verse.ayah}
+        />
+        {visible && words.length ? (
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "0.25em",
+              maxWidth: vertical ? 880 : 1400,
+              fontFamily: lang.font,
+              fontSize: TYPE(vertical).trans * (lang.dir === "rtl" ? 1.25 : 1),
+              lineHeight: 1.7,
+              color: "rgba(244,239,228,0.72)",
+              textAlign: "center",
+              direction: lang.dir,
+            }}
+          >
+            {words.map((w, i) => (
+              <span
+                key={i}
+                style={{
+                  color: i === activeGloss ? "#dca54c" : undefined,
+                  fontWeight: i === activeGloss ? 600 : 400,
+                }}
+              >
+                {w}
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** A full clip: one or more ayat, each recited (and optionally narrated). */
+export const RecitationClip: React.FC<ClipProps> = (props) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const vertical = height > width;
+  const starts = clipStarts(props.verses);
+  const last = props.verses[props.verses.length - 1];
+  const total = last ? (starts[starts.length - 1] ?? INTRO) + verseBlock(last) : INTRO;
+  const lang = languageById(props.languageId);
+  const showTranslation = props.variant !== "arabic";
+
+  return (
+    <BlackStage particles={vertical ? 110 : 150}>
+      <div
+        style={{
+          position: "absolute",
+          inset: vertical ? "90px 72px 120px" : "70px 110px 90px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          opacity: frame >= total + OUTRO ? 0 : 1,
+        }}
+      >
+        <Header
+          reciterName={props.reciterName}
+          reciterAvatarUrl={props.reciterAvatarUrl}
+          translationName={props.translationName}
+          languageId={lang.id}
+          countryCode={props.countryCode}
+          vertical={vertical}
+        />
+        {props.verses.map((verse, i) => (
+          <Sequence key={`${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)}>
+            <VerseBody
+              verse={verse}
+              visible={showTranslation}
+              vertical={vertical}
+              languageId={props.languageId}
+            />
+          </Sequence>
+        ))}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 18,
+            fontFamily: font.sans,
+            fontSize: TYPE(vertical).footer,
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "rgba(244,239,228,0.35)",
+          }}
+        >
+          <span>{props.reference}</span>
+          <span style={{ width: 4, height: 4, borderRadius: 4, backgroundColor: "rgba(220,165,76,0.7)" }} />
+          <span style={{ color: "rgba(220,165,76,0.85)" }}>www.mualim.app</span>
+        </div>
+      </div>
+      <BottomRail progress={frame / total} />
+      {props.verses.map((verse, i) => (
+        <Sequence key={`a-${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)}>
+          <Audio src={staticFile(verse.recitationAudio)} />
+          {verse.translationAudio ? (
+            <Sequence from={recFrames(verse) + TRANS_GAP}>
+              <Audio src={staticFile(verse.translationAudio)} />
+            </Sequence>
+          ) : null}
+        </Sequence>
+      ))}
+      <Sequence from={total + OUTRO} durationInFrames={END_CARD}>
+        <EndCard />
+      </Sequence>
+    </BlackStage>
+  );
+};

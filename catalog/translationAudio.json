@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-18T21:37:36.811Z",
+    "generatedAt": "2026-12-18T21:56:36.206Z",
     "source": "Mualim-Quran app data",
     "rules": "see scripts/build-catalog.ts"
   },
@@ -12,6 +12,7 @@
       "language": "English",
       "name": "Sahih International",
       "cdnSlug": "english-sahih",
+      "textResourceId": 160,
       "rank": 1
     },
     {
@@ -20,6 +21,7 @@
       "language": "Urdu",
       "name": "Syed Abul A'la Maududi",
       "cdnSlug": "urdu-maududi",
+      "textResourceId": 93,
       "rank": 2
     },
     {
@@ -28,6 +30,7 @@
       "language": "Indonesian",
       "name": "The Sabiq Company",
       "cdnSlug": "indonesian-the-sabiq-company",
+      "textResourceId": 252,
       "rank": 3
     },
     {
@@ -36,6 +39,7 @@
       "language": "Pashto",
       "name": "Rawwd Translation",
       "cdnSlug": "pashto-rawwd-translation",
+      "textResourceId": 60,
       "rank": 4
     },
     {
@@ -44,6 +48,7 @@
       "language": "Punjabi",
       "name": "Roshan Kakar",
       "cdnSlug": "punjabi-roshan-kakar",
+      "textResourceId": 261,
       "rank": 5
     },
     {
@@ -52,6 +57,7 @@
       "language": "Sindhi",
       "name": "Taj Mehmood Amroti",
       "cdnSlug": "sindhi-amroti",
+      "textResourceId": 70,
       "rank": 6
     },
     {
@@ -60,6 +66,7 @@
       "language": "French",
       "name": "Muhammad Hamidullah",
       "cdnSlug": "french-hamidullah",
+      "textResourceId": 169,
       "rank": 7
     },
     {
@@ -68,6 +75,7 @@
       "language": "German",
       "name": "Amir Zaidan",
       "cdnSlug": "german-amir-zaidan",
+      "textResourceId": 175,
       "rank": 8
     },
     {
@@ -76,6 +84,7 @@
       "language": "Russian",
       "name": "Unknown",
       "cdnSlug": "russian-unknown",
+      "textResourceId": 66,
       "rank": 9
     },
     {
@@ -84,6 +93,7 @@
       "language": "Chinese",
       "name": "Unknown",
       "cdnSlug": "chinese-unknown",
+      "textResourceId": 13,
       "rank": 10
     },
     {
@@ -92,6 +102,7 @@
       "language": "Arabic",
       "name": "Abdullah Al-Asmari Commentary",
       "cdnSlug": "arabic-abdullah-al-asmari-commentary",
+      "textResourceId": null,
       "rank": 11
     },
     {
@@ -100,6 +111,7 @@
       "language": "Urdu",
       "name": "Muhammad Junagarhi",
       "cdnSlug": "urdu-junagarhi",
+      "textResourceId": 92,
       "rank": 12
     },
     {
@@ -108,6 +120,7 @@
       "language": "Urdu",
       "name": "Mufti Taqi Usmani",
       "cdnSlug": "urdu-taqi-usmani",
+      "textResourceId": 240,
       "rank": 13
     },
     {
@@ -116,6 +129,7 @@
       "language": "Urdu",
       "name": "Ahmed Raza Khan Barelvi",
       "cdnSlug": "urdu-ahmed-raza-khan-barelvi",
+      "textResourceId": 250,
       "rank": 14
     },
     {
@@ -124,6 +138,7 @@
       "language": "Urdu",
       "name": "Allama Ghulam Rasool Saeedi",
       "cdnSlug": "urdu-allama-ghulam-rasool-saeedi",
+      "textResourceId": 311,
       "rank": 15
     },
     {
@@ -132,6 +147,7 @@
       "language": "Urdu",
       "name": "Dr. Tahir-Ul-Qadri",
       "cdnSlug": "urdu-dr-tahir-ul-qadri",
+      "textResourceId": 249,
       "rank": 16
     },
     {
@@ -140,6 +156,7 @@
       "language": "Urdu",
       "name": "Dr. Tahir-Ul-Qadri (Tasleem Ahmed Sabri)",
       "cdnSlug": "urdu-dr-tahir-ul-qadri-tasleem-ahmed-sabri",
+      "textResourceId": 249,
       "rank": 17
     },
     {
@@ -148,6 +165,7 @@
       "language": "Urdu",
       "name": "Farhat Hashmi",
       "cdnSlug": "urdu-farhat-hashmi",
+      "textResourceId": null,
       "rank": 18
     },
     {
@@ -156,6 +174,7 @@
       "language": "Urdu",
       "name": "Ilm Foundation",
       "cdnSlug": "urdu-ilm-foundation",
+      "textResourceId": 314,
       "rank": 19
     },
     {
@@ -164,6 +183,7 @@
       "language": "Urdu",
       "name": "Nighat Hashmi",
       "cdnSlug": "urdu-nighat-hashmi",
+      "textResourceId": 313,
       "rank": 20
     },
     {
@@ -172,6 +192,7 @@
       "language": "Urdu",
       "name": "Shamshad Ali Khan (Fateh Muhammad Jalandahri)",
       "cdnSlug": "urdu-shamshad-ali-khan-fateh-muhammad-jalandahri",
+      "textResourceId": 91,
       "rank": 21
     },
     {
@@ -180,6 +201,7 @@
       "language": "Persian",
       "name": "Fooladvand Hedayatfar",
       "cdnSlug": "fooladvand-hedayatfar",
+      "textResourceId": 271,
       "rank": 22
     },
     {
@@ -188,6 +210,7 @@
       "language": "Persian",
       "name": "Makarem Kabiri",
       "cdnSlug": "makarem-kabiri",
+      "textResourceId": 275,
       "rank": 23
     },
     {
@@ -196,6 +219,7 @@
       "language": "Persian",
       "name": "Shah Waliullah",
       "cdnSlug": "persian-shah-waliullah",
+      "textResourceId": null,
       "rank": 24
     },
     {
@@ -204,6 +228,7 @@
       "language": "English",
       "name": "Abul A'la Maududi",
       "cdnSlug": "english-maududi",
+      "textResourceId": 251,
       "rank": 25
     },
     {
@@ -212,6 +237,7 @@
       "language": "Pashto",
       "name": "Maulana Muhammad Idrees",
       "cdnSlug": "pashto-maulana-muhammad-idrees",
+      "textResourceId": null,
       "rank": 26
     },
     {
@@ -220,6 +246,7 @@
       "language": "Sindhi",
       "name": "Unknown",
       "cdnSlug": "sindhi-unknown",
+      "textResourceId": null,
       "rank": 27
     },
     {
@@ -228,6 +255,7 @@
       "language": "Punjabi",
       "name": "Hadayat Ullah",
       "cdnSlug": "punjabi-hadayatullah",
+      "textResourceId": 284,
       "rank": 28
     },
     {
@@ -236,6 +264,7 @@
       "language": "Korean",
       "name": "Hamed Choi Young Kil",
       "cdnSlug": "korean-hamed-choi-young-kil",
+      "textResourceId": 47,
       "rank": 29
     },
     {
@@ -244,6 +273,7 @@
       "language": "Italian",
       "name": "Hamza Roberto Piccardo",
       "cdnSlug": "italian-hamza-roberto-piccardo",
+      "textResourceId": 34,
       "rank": 30
     },
     {
@@ -252,6 +282,7 @@
       "language": "Portuguese",
       "name": "Helmi Nasr",
       "cdnSlug": "portuguese-helmi-nasr",
+      "textResourceId": 64,
       "rank": 31
     },
     {
@@ -260,6 +291,7 @@
       "language": "Bosnian",
       "name": "Besim Korkut",
       "cdnSlug": "bosnian-besim-korkut",
+      "textResourceId": 119,
       "rank": 32
     },
     {
@@ -268,6 +300,7 @@
       "language": "Azerbaijani",
       "name": "Alikhan Musayev",
       "cdnSlug": "azerbaijani-alikhan-musayev",
+      "textResourceId": 4,
       "rank": 33
     },
     {
@@ -276,6 +309,7 @@
       "language": "Gojri",
       "name": "Abid Hussain",
       "cdnSlug": "gojri-abid-hussain-rehmani",
+      "textResourceId": 306,
       "rank": 34
     },
     {
@@ -284,6 +318,7 @@
       "language": "Kashmiri",
       "name": "Maqbool Subhani",
       "cdnSlug": "kashmiri-maqbool-subhani",
+      "textResourceId": 42,
       "rank": 35
     },
     {
@@ -292,6 +327,7 @@
       "language": "Marathi",
       "name": "Unknown",
       "cdnSlug": "marathi-unknown",
+      "textResourceId": 309,
       "rank": 36
     },
     {
@@ -300,6 +336,7 @@
       "language": "Potohari",
       "name": "Raja Sharif Shaad",
       "cdnSlug": "potohari-raja-sharif-shaad",
+      "textResourceId": null,
       "rank": 37
     },
     {
@@ -308,6 +345,7 @@
       "language": "Seraiki",
       "name": "Dr. Mehr Abdul Haq",
       "cdnSlug": "seraiki-dr-mehr-abdul-haq",
+      "textResourceId": 291,
       "rank": 38
     },
     {
@@ -316,6 +354,7 @@
       "language": "Balochi",
       "name": "Qazi Abdul Samad Sarbazi",
       "cdnSlug": "balochi-qazi-abdul-samad-sarbazi",
+      "textResourceId": null,
       "rank": 39
     },
     {
@@ -324,6 +363,7 @@
       "language": "Bangali",
       "name": "Sharif Bayzid",
       "cdnSlug": "bangali-sharif-bayzid",
+      "textResourceId": 115,
       "rank": 40
     }
   ]

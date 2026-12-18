@@ -1,0 +1,105 @@
+name: Recitations (dry run)
+
+# Picks the next jobs from the priority queue, renders each clip on a runner,
+# and uploads them as artifacts. Posting is a separate, gated workflow.
+# State is not advanced in dry-run mode: pass `offset` to browse the queue.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [mixed, shorts, longs]
+        default: mixed
+      offset:
+        description: Queue offset (empty = start)
+        default: ""
+      count:
+        description: Job count (empty = 5 for mixed, 1 otherwise)
+        default: ""
+      audio:
+        type: choice
+        options: [auto, text, audio]
+        default: auto
+
+concurrency:
+  group: recitations-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          OFFSET: ${{ inputs.offset }}
+          COUNT: ${{ inputs.count }}
+          AUDIO: ${{ inputs.audio }}
+        run: |
+          extra=()
+          [ -n "$OFFSET" ] && extra+=("--offset=$OFFSET")
+          [ -n "$COUNT" ] && extra+=("--count=$COUNT")
+          bun scripts/next-jobs.ts --mode="$MODE" --audio="$AUDIO" "${extra[@]}" --write=jobs.json > /dev/null
+          jq -c '.jobs[] | {key, kind, composition}' jobs.json
+          echo "jobs=$(jq -c .jobs jobs.json)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx remotion browser ensure
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Build clip ${{ matrix.job.key }}
+        id: clip
+        env:
+          AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
+          SURAH: ${{ matrix.job.surah }}
+          FROM: ${{ matrix.job.from }}
+          TO: ${{ matrix.job.to }}
+          RECITER: ${{ matrix.job.reciter }}
+          TRANSLATION: ${{ matrix.job.translation }}
+          AUDIO_MODE: ${{ matrix.job.audio }}
+        run: |
+          out=$(bun scripts/build-clip.ts --surah="$SURAH" --from="$FROM" --to="$TO" \
+            --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE")
+          echo "$out"
+          echo "props=$(jq -r .props <<< "$out")" >> "$GITHUB_OUTPUT"
+      - name: Render ${{ matrix.job.composition }}
+        run: |
+          mkdir -p out
+          bunx remotion render "${{ matrix.job.composition }}" "out/${{ matrix.job.key }}.mp4" \
+            --props="${{ steps.clip.outputs.props }}" --concurrency=4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ matrix.job.key }}
+          path: remotion/out/${{ matrix.job.key }}.mp4
+          retention-days: 1
+          if-no-files-found: error
