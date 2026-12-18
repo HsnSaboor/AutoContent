@@ -136,7 +136,9 @@ jobs:
       - name: Restore assets
         run: |
           mkdir -p public
-          cp -r ../assets/cache public/ 2>/dev/null || true
+          if [ -d ../assets/public/cache ]; then cp -r ../assets/public/cache public/; fi
+          if [ -d ../assets/cache ]; then cp -r ../assets/cache public/; fi
+          find public/cache -maxdepth 2 -type d | head
       - name: Render frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
         run: |
           mkdir -p out
