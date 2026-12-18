@@ -7,6 +7,7 @@ import { font } from "../ds/tokens";
  * circles, suns, rub-el-hizb). The PWA renders them with its page fonts; in
  * the video they read as artifacts, so they are dropped.
  */
+// eslint-disable-next-line no-misleading-character-class -- Quranic combining marks we strip on purpose
 export const QURAN_ORNAMENTS = /[\u06DD\u06DE\u06DF\u06E0\u06E5\u06E6\u06E9]/g;
 
 /** Trim and drop bidi/zero-width controls that Uthmani-Hafs renders as boxes. */
