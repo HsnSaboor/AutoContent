@@ -74,7 +74,6 @@ export const ArabicVerse: React.FC<{
 }> = ({
   words,
   fontSize,
-  v4Font,
   endGlyph,
   active = -1,
   reveal = 1,
