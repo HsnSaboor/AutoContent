@@ -1,101 +1,66 @@
 # AutoContent - agent guide
 
-Content factory for our apps: one folder per product, one folder per automation
-group inside it. This file is the always-loaded orientation; load a skill when a
-task needs depth (see the routing table below).
+Content factory for our apps: one folder per product under `projects/`, one
+folder per automation group inside it. This file covers the repo as a whole;
+each project and group has its own `AGENTS.md` with the rules that only apply
+there. Read the nearest one before touching a project.
 
-## What lives here
+## Layout
 
 ```
 projects/
-  mualim.app/
-    catalog/            Shared catalogs generated from the Mualim-Quran app:
-                        surahs, reciters, translation audio, translations,
-                        popular ranges, platform exclusions
-    design.md           Video design system
-    scripts/            build-catalog.ts (local only; CI never runs it)
-    recitations/        The "recitations" automation group
-      remotion/         Remotion project: compositions, fonts, brand assets
-      scripts/          next-jobs, publish, collect, schedule-check, lib/
-      state/            Queue cursors, rendered log, last-daily guard
+  mualim.app/           product folder
+    AGENTS.md           rules for every Mualim automation
+    catalog/            shared catalogs
+    design.md
+    scripts/
+    recitations/        one automation group
+      AGENTS.md         rules for this group only
+      remotion/         Remotion project
+      scripts/
+      state/
 .github/
-  actions/setup-smc/    Builds smc from source and configures the workspaces
-  workflows/            daily, post, recitations, recitations-long, render, collect
+  actions/setup-smc/    shared CI action
+  workflows/            CI for the groups
 ```
 
-The app itself lives in `~/code/Mualim-Quran`; never edit it from this repo.
+Adding an automation = a new folder under a product with its own `AGENTS.md`
+and a thin workflow. Don't clone rules into the root file.
 
-## Commands
+## Working here
 
-Run from the repo root unless noted.
+- Keep each rule in the most specific file: repo conventions here, product
+  rules in `projects/<app>/AGENTS.md`, group rules in the group's `AGENTS.md`.
+- This is a public repo: everything committed is public. Secrets are Actions
+  secrets and are never printed or committed.
+- Don't edit other repos from here (the apps live in their own checkouts).
+- Run the gates of the project you touched before pushing.
+- Never force-push or reset shared state.
+- Compute belongs on GitHub Actions; nothing should depend on a local machine
+  being online.
 
-```bash
-# queue (next jobs, no side effects)
-bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode=mixed --offset=0
+## Skills
 
-# video gates (must pass before pushing)
-cd projects/mualim.app/recitations/remotion && bun run lint   # eslint + tsc
-
-# render one clip on GitHub
-gh workflow run recitations.yml -f mode=shorts -f count=1 -f offset=0
-gh run watch
-
-# daily dry run (renders, never posts)
-gh workflow run daily.yml -f post=false -f force=true
-
-# post dry run (local drafts only)
-gh workflow run post.yml -f run_id=<recitations-run-id> -f dry_run=true
-
-# analytics report
-bun projects/mualim.app/recitations/scripts/collect.ts --days=30
-```
-
-The catalog is regenerated locally, never in CI:
-`MUALIM_APP_DIR=~/code/Mualim-Quran bun projects/mualim.app/scripts/build-catalog.ts`.
-
-## Rules
-
-- **Zernio only through `smc`** - never the Zernio MCP server or the raw API. The
-  six platforms sit behind three workspaces (`mualim`, `mualim-2`, `mualim-3`),
-  joined into one logical account with `smc group`.
-- **Never post unless both hold**: the repo variable `POSTING_ENABLED` is `true`
-  and the run was dispatched with posting enabled. Default dispatches only draft.
-- **Never reset or force-push `state/`** - the cursor only advances after a posted
-  batch, and a clip is posted once per platform. Recovering state is a deliberate,
-  explained commit.
-- **Shorts are 9:16, longs are 16:9.** Longs go only to YouTube, Facebook,
-  Instagram and Pinterest, and only when the duration fits the platform.
-- **No footnotes** in any video. No Mishary on YouTube (Content ID); the list is
-  `platformExclusions.json`.
-- **Priority is data, not prose**: translation-audio first, then reciter order,
-  then range popularity, then surah/ayah.
-- **Secrets never go in logs or files**: `AUDIO_SIGN_SECRET` and the three
-  `ZERNIO_KEY_*` are Actions secrets. This repo is public - everything committed
-  is public.
-- No n8n, no R2 or paid storage: renders run on GitHub-hosted runners and media
-  goes straight to Zernio.
-
-## Skills - load, do not duplicate
+Load a skill for depth. AGENTS.md files route to skills, they don't duplicate
+them.
 
 | Task | Skill |
 |---|---|
-| Any Zernio/social task | `social-media-cli`, then `zernio-via-smc` |
-| Zernio routing overview | `social-media-index` |
-| Exact Zernio fields for a platform | the relevant `zernio-*` skill |
 | Remotion composition or render work | `remotion-video-projects`, `remotion-index`, then the specific `remotion-*` skill |
 | TTS / STT / captions | `deepgram` |
-| UI or visual design review | `impeccable` (and `hallmark` for marketing surfaces) |
-| Cloudflare/DNS/Worker work | `wrangler`, `cloudflare` |
-| Payments (Creem) | `creem-api` |
+| UI or visual design | `impeccable` (`hallmark` for marketing surfaces) |
+| Cloudflare / DNS / Workers | `wrangler`, `cloudflare` |
+| Payments | `creem-api` |
+
+Social/Zernio routing lives in `projects/mualim.app/AGENTS.md`.
 
 ## Boundaries
 
-Always: read the workflow and script before changing it; keep a clip's job key
-stable; run the video gates before pushing; leave a run's evidence (artifact or
-log) when you claim something rendered.
+Always: read the workflow and scripts before changing them; keep job keys
+stable; leave evidence (artifact or log) when you claim something ran.
 
-Ask first: enabling posting, deleting platform posts, changing `state/`,
-rotating secrets, changing a workflow's trigger or schedule.
+Ask first: changing a workflow's trigger or schedule, rotating secrets,
+deleting platform content, changing shared state.
 
-Never: post from a local machine, commit `public/cache/` or `.env`, print API
-keys, bypass `smc`, or edit `Mualim-Quran` from here.
+Never: commit `.env` or media caches, print API keys, force-push, or edit
+another repo from here.
