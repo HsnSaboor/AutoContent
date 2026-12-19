@@ -147,8 +147,12 @@ const VerseBody: React.FC<{
         flex: 1,
         minHeight: 0,
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
+        // Top-anchored: the ayah must not move when the translation line
+        // grows from one line to two.
+        justifyContent: "flex-start",
+        paddingTop: availH * 0.18,
         opacity: enter,
       }}
     >
