@@ -31,11 +31,8 @@ const analytics = run(["analytics", GROUP, `--from=${from}`, `--to=${to}`, "--js
 
 type Platform = { platform: string; status: string; publishedAt?: string; platformPostUrl?: string };
 type Post = { id: string; title?: string; platforms?: Platform[] };
-type Metric = { views?: number; likes?: number; comments?: number; shares?: number; impressions?: number };
 
 const posts: Array<{ workspace: string; title: string; platform: Platform }> = [];
-const metrics: Array<{ platform: string; url: string; publishedAt: string; metrics: Metric }> = [];
-
 for (const profile of group.profiles) {
   const res = run([
     "--profile", profile, "api", "GET", "/posts",
@@ -43,39 +40,33 @@ for (const profile of group.profiles) {
   ]).data as { data?: Post[] };
   for (const post of res.data ?? []) {
     for (const platform of post.platforms ?? []) {
-      if (platform.status === "published") {
-        posts.push({ workspace: profile, title: post.title ?? "", platform });
-      }
-    }
-  }
-
-  const accounts = run(["--profile", profile, "accounts", "list", "--json"]).data as {
-    Headers: string[];
-    Rows: string[][];
-  };
-  for (const row of accounts.Rows) {
-    const account = Object.fromEntries(accounts.Headers.map((h, i) => [h, row[i]]));
-    if (!account.ID) continue;
-    const page = run([
-      "--profile", profile, "api", "GET", "/metrics/posts",
-      "--query", `accountId=${String(account.ID)}`,
-      "--query", `fromDate=${from}`, "--query", `toDate=${to}`,
-      "--query", "sort=published-desc", "--json",
-    ]).data as { data?: Array<{ platform?: string; platformPostUrl?: string; publishedAt?: string; metrics?: Metric }> };
-    for (const item of page.data ?? []) {
-      if (!item.platformPostUrl) continue;
-      metrics.push({
-        platform: item.platform ?? String(account.PLATFORM),
-        url: item.platformPostUrl,
-        publishedAt: item.publishedAt ?? "",
-        metrics: item.metrics ?? {},
-      });
+      if (platform.status === "published") posts.push({ workspace: profile, title: post.title ?? "", platform });
     }
   }
 }
 
+// Per-post metrics come from the CLI, which fans them out across the group.
+const postTable = run(["analytics", GROUP, `--from=${from}`, `--to=${to}`, "--by=post", "--json"]).data as {
+  Headers: string[];
+  Rows: string[][];
+};
+const col = (name: string) => postTable.Headers.indexOf(name);
+const metrics = postTable.Rows
+  .filter((row) => row[col("URL")])
+  .map((row) => ({
+    platform: row[col("PLATFORM")] ?? "",
+    url: row[col("URL")] ?? "",
+    publishedAt: row[col("PUBLISHED")] ?? "",
+    metrics: {
+      views: row[col("VIEWS")],
+      likes: row[col("LIKES")],
+      comments: row[col("COMMENTS")],
+      shares: row[col("SHARES")],
+    },
+  }));
+
 const byUrl = new Map(metrics.map((m) => [m.url, m]));
-const num = (v: number | undefined) => (v === undefined || v === null ? "-" : String(v));
+const num = (v: string | undefined) => (v === undefined || v === "" ? "-" : v);
 
 const lines: string[] = [
   "# Mualim recitations report",
