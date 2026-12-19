@@ -54,7 +54,7 @@ jobs:
           extra=()
           [ -n "$OFFSET" ] && extra+=("--offset=$OFFSET")
           [ -n "$COUNT" ] && extra+=("--count=$COUNT")
-          bun scripts/next-jobs.ts --mode="$MODE" --audio="$AUDIO" "${extra[@]}" --write=jobs.json > /dev/null
+          bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode="$MODE" --audio="$AUDIO" "${extra[@]}" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {key, kind, composition}' jobs.json
           echo "jobs=$(jq -c .jobs jobs.json)" >> "$GITHUB_OUTPUT"
           echo "next=$(jq -c .next jobs.json)" >> "$GITHUB_OUTPUT"
@@ -78,11 +78,11 @@ jobs:
           JOBS: ${{ needs.plan.outputs.jobs }}
         run: |
           mkdir -p state
-          printf '%s\n' "$NEXT" > state/recitations.json
-          jq -r '.[].key' <<< "$JOBS" >> state/rendered.jsonl
+          printf '%s\n' "$NEXT" > projects/mualim.app/recitations/state/recitations.json
+          jq -r '.[].key' <<< "$JOBS" >> projects/mualim.app/recitations/state/rendered.jsonl
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/recitations.json state/rendered.jsonl
+          git add projects/mualim.app/recitations/state/recitations.json projects/mualim.app/recitations/state/rendered.jsonl
           git commit -m "state: advance recitations queue" || exit 0
           git push
 
@@ -97,7 +97,7 @@ jobs:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     defaults:
       run:
-        working-directory: remotion
+        working-directory: projects/mualim.app/recitations/remotion
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -133,6 +133,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clip-${{ matrix.job.key }}
-          path: remotion/out/${{ matrix.job.key }}.mp4
+          path: projects/mualim.app/recitations/remotion/out/${{ matrix.job.key }}.mp4
           retention-days: 1
           if-no-files-found: error

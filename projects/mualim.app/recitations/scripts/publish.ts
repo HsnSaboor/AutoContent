@@ -1,0 +1,235 @@
+/**
+ * Publish rendered clips through Zernio, always via the smc CLI.
+ *
+ *   bun scripts/publish.ts --manifest=jobs.json --artifacts=artifacts --dry-run
+ *   bun scripts/publish.ts --manifest=jobs.json --artifacts=artifacts \
+ *     --dry-run=false --immediate --results=post-results.json
+ *
+ * Dry run creates local smc drafts (nothing leaves the machine). Live mode
+ * validates each destination, uploads the MP4 once per workspace, creates the
+ * post, then polls it until every platform reports a URL or an error.
+ *
+ * Platform/workspace pairing:
+ *   mualim    Instagram, Facebook
+ *   mualim-2  TikTok, Pinterest
+ *   mualim-3  YouTube, Threads
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const args: Record<string, string> = {};
+for (const arg of process.argv.slice(2)) {
+  const match = arg.match(/^--([^=]+)(?:=(.*))?$/);
+  if (match) args[match[1]!] = match[2] ?? "true";
+}
+
+const manifestPath = args.manifest;
+const artifacts = args.artifacts ?? "artifacts";
+const dryRun = args["dry-run"] !== "false";
+const immediate = args.immediate === "true";
+const resultsPath = args.results ?? "post-results.json";
+const exclusionsPath =
+  args.exclusions ?? join(import.meta.dir, "../../catalog/platformExclusions.json");
+type Exclusion = { reciters?: string[]; reason?: string };
+const exclusions: Record<string, Exclusion> = existsSync(exclusionsPath)
+  ? (JSON.parse(readFileSync(exclusionsPath, "utf8")) as Record<string, Exclusion>)
+  : {};
+const SMC = process.env.SMC_BIN ?? "smc";
+const BASE_ARGS = (process.env.SMC_BASE_ARGS ?? "").split(" ").filter(Boolean);
+
+const PLATFORMS = [
+  { platform: "instagram", profile: "mualim" },
+  { platform: "facebook", profile: "mualim" },
+  { platform: "tiktok", profile: "mualim-2" },
+  { platform: "pinterest", profile: "mualim-2" },
+  { platform: "youtube", profile: "mualim-3" },
+  { platform: "threads", profile: "mualim-3" },
+];
+const SHORTS_ONLY = new Set(["tiktok", "threads"]);
+// Conservative API duration ceilings per platform (seconds). YouTube and
+// Facebook have no practical cap here.
+const MAX_SECONDS: Record<string, number> = {
+  instagram: 900,
+  pinterest: 900,
+  tiktok: 600,
+  threads: 300,
+};
+
+if (!manifestPath) throw new Error("usage: bun scripts/publish.ts --manifest=<jobs.json> [--artifacts=dir] [--dry-run=false]");
+
+type ManifestJob = {
+  key: string;
+  kind: "short" | "long";
+  title: string;
+  schedule?: string;
+  platforms?: string[];
+  reciter?: string;
+  captions: Record<string, string>;
+};
+
+const run = (cmd: string[]) =>
+  execFileSync(cmd[0]!, cmd.slice(1), { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const accountCache = new Map<string, Record<string, string>>();
+function accounts(profile: string): Record<string, string> {
+  const cached = accountCache.get(profile);
+  if (cached) return cached;
+  const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "accounts", "list", "--json"]);
+  const data = (JSON.parse(raw) as { data: { Headers: string[]; Rows: string[][] } }).data;
+  const map: Record<string, string> = {};
+  for (const row of data.Rows) {
+    const item = Object.fromEntries(data.Headers.map((h, i) => [h, row[i]]));
+    if (item.PLATFORM && item.ID) map[item.PLATFORM] = item.ID;
+  }
+  accountCache.set(profile, map);
+  return map;
+}
+
+const mediaCache = new Map<string, string>();
+function uploadMedia(profile: string, file: string): string {
+  const cached = mediaCache.get(profile);
+  if (cached) return cached;
+  const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "media", "upload", file, "--json"]);
+  const url = (JSON.parse(raw) as { data?: { url?: string } }).data?.url;
+  if (!url) throw new Error(`media upload returned no url for ${file}`);
+  mediaCache.set(profile, url);
+  return url;
+}
+
+function findMp4(dir: string): string | null {
+  if (!existsSync(dir)) return null;
+  for (const name of readdirSync(dir)) if (name.endsWith(".mp4")) return join(dir, name);
+  return null;
+}
+
+type Created = { profile: string; platform: string; jobKey: string; postId: string };
+const created: Created[] = [];
+const results: Array<Record<string, unknown>> = [];
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { jobs: ManifestJob[] };
+const durationOf = (file: string) =>
+  Number(
+    execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file])
+      .toString()
+      .trim(),
+  );
+
+for (const job of manifest.jobs) {
+  const mp4 = findMp4(join(artifacts, job.kind === "long" ? "long-final" : `clip-${job.key}`));
+  if (!mp4) {
+    console.warn(`skip ${job.key}: no render under ${artifacts}`);
+    continue;
+  }
+  const seconds = durationOf(mp4);
+  // Scheduled posts keep the manifest time; --immediate publishes now.
+  let scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
+  if (scheduledFor) {
+    // A slot in the past makes Zernio publish at once, so roll it forward.
+    let when = new Date(scheduledFor);
+    const floor = Date.now() + 60_000;
+    while (when.getTime() < floor) when = new Date(when.getTime() + 86_400_000);
+    if (when.toISOString() !== new Date(scheduledFor).toISOString()) {
+      console.warn(`slot ${scheduledFor} is in the past; using ${when.toISOString()}`);
+      scheduledFor = when.toISOString();
+    }
+  }
+  const allowed = new Set(job.platforms ?? PLATFORMS.map((p) => p.platform));
+  for (const { platform, profile } of PLATFORMS) {
+    if (!allowed.has(platform)) continue;
+    if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
+    if (exclusions[platform]?.reciters?.includes(job.reciter ?? "")) {
+      console.warn(`skip ${job.key}/${platform}: ${exclusions[platform]?.reason ?? "excluded reciter"}`);
+      continue;
+    }
+    if (seconds > (MAX_SECONDS[platform] ?? Infinity)) {
+      console.warn(`skip ${job.key}/${platform}: ${Math.round(seconds)}s exceeds the platform limit`);
+      continue;
+    }
+    const caption = job.captions[platform];
+    const accountId = accounts(profile)[platform];
+    if (!caption || !accountId) {
+      console.warn(`skip ${job.key}/${platform}: ${!caption ? "no caption" : "no connected account"}`);
+      continue;
+    }
+    if (dryRun) {
+      run([
+        SMC, "--profile", profile, ...BASE_ARGS, "drafts", "create",
+        "--platform", `${platform}:${accountId}`,
+        "--title", job.title,
+        "--body", caption,
+      ]);
+      console.log(`draft ${platform} ${job.key}`);
+      continue;
+    }
+
+    const payload = {
+      content: caption,
+      title: job.title,
+      mediaItems: [{ url: uploadMedia(profile, mp4) }],
+      platforms: [{ platform, accountId }],
+      // Without a future time the API saves a draft; publishNow sends it.
+      ...(scheduledFor ? { scheduledFor } : { publishNow: true }),
+    };
+    const tmp = mkdtempSync(join(tmpdir(), "post-")) + "/post.json";
+    writeFileSync(tmp, JSON.stringify(payload));
+
+    const check = JSON.parse(
+      run([SMC, "--profile", profile, ...BASE_ARGS, "api", "POST", "/posts/validations", "--data", `@${tmp}`, "--json"]),
+    ) as { data?: { valid?: boolean; issues?: unknown[] } };
+    if (check.data?.valid === false) {
+      console.error(`invalid ${platform} ${job.key}: ${JSON.stringify(check.data.issues)}`);
+      results.push({ job: job.key, platform, status: "invalid", issues: check.data.issues });
+      continue;
+    }
+
+    const body = JSON.parse(
+      run([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
+    ) as { data?: { id?: string; post?: { _id?: string; id?: string } } };
+    const postId = body.data?.id ?? body.data?.post?._id ?? body.data?.post?.id;
+    if (!postId) {
+      console.error(`no post id for ${platform} ${job.key}: ${JSON.stringify(body)}`);
+      results.push({ job: job.key, platform, status: "no-id" });
+      continue;
+    }
+    console.log(`created ${platform} ${postId}`);
+    created.push({ profile, platform, jobKey: job.key, postId });
+  }
+}
+
+if (!dryRun && created.length && !immediate && !args.schedule) {
+  for (const c of created) results.push({ job: c.jobKey, platform: c.platform, postId: c.postId, status: "scheduled" });
+} else if (!dryRun && created.length) {
+  // Poll until every platform has a URL or an error (bounded).
+  const deadline = Date.now() + 20 * 60 * 1000;
+  const pending = new Map(created.map((c) => [`${c.profile}:${c.postId}`, c]));
+  while (pending.size && Date.now() < deadline) {
+    for (const [id, c] of [...pending]) {
+      const raw = run([SMC, "--profile", c.profile, ...BASE_ARGS, "posts", "get", c.postId, "--json"]);
+      const post = (JSON.parse(raw) as { data?: { status?: string; platforms?: Array<Record<string, string>> } }).data;
+      const platforms = post?.platforms ?? [];
+      const done = platforms.every(
+        (p) => !["pending", "processing", "queued", "scheduled", "uploading"].includes(p.status ?? ""),
+      );
+      if (!done) continue;
+      for (const p of platforms) {
+        results.push({
+          job: c.jobKey,
+          platform: p.platform,
+          postId: c.postId,
+          status: p.status,
+          url: p.platformPostUrl ?? "",
+          error: p.errorMessage ?? "",
+        });
+      }
+      pending.delete(id);
+    }
+    if (pending.size) await sleep(15_000);
+  }
+  for (const c of pending.values()) results.push({ job: c.jobKey, platform: c.platform, postId: c.postId, status: "timeout" });
+}
+
+writeFileSync(resultsPath, `${JSON.stringify({ dryRun, results }, null, 2)}\n`);
+console.log(JSON.stringify({ dryRun, created: created.length, results: results.length, file: resultsPath }));

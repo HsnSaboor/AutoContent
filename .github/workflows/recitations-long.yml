@@ -49,7 +49,7 @@ jobs:
           bun-version: latest
       - id: plan
         run: |
-          bun scripts/next-jobs.ts --mode=longs --offset=${{ inputs.offset }} --write=long-job.json > /dev/null
+          bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode=longs --offset=${{ inputs.offset }} --write=long-job.json > /dev/null
           jq -c '.jobs[0] | {key, surah, from, to, reciter, translation, audio, composition}' long-job.json
           echo "job=$(jq -c '.jobs[0]' long-job.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -68,7 +68,7 @@ jobs:
       total: ${{ steps.plan.outputs.total }}
     defaults:
       run:
-        working-directory: remotion
+        working-directory: projects/mualim.app/recitations/remotion
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -117,8 +117,8 @@ jobs:
         with:
           name: long-assets
           path: |
-            remotion/out/clip.props.json
-            remotion/public/cache
+            projects/mualim.app/recitations/remotion/out/clip.props.json
+            projects/mualim.app/recitations/remotion/public/cache
           retention-days: 1
 
   render:
@@ -132,7 +132,7 @@ jobs:
         chunk: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     defaults:
       run:
-        working-directory: remotion
+        working-directory: projects/mualim.app/recitations/remotion
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -161,7 +161,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: long-chunk-${{ matrix.chunk.index }}
-          path: remotion/out/chunk-${{ matrix.chunk.index }}.mp4
+          path: projects/mualim.app/recitations/remotion/out/chunk-${{ matrix.chunk.index }}.mp4
           retention-days: 1
           if-no-files-found: error
 

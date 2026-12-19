@@ -59,7 +59,7 @@ jobs:
       - name: Draft (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
+          bun projects/mualim.app/recitations/scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run
 
       - name: Ensure ffmpeg
@@ -71,7 +71,7 @@ jobs:
       - name: Publish
         if: ${{ !inputs.dry_run && vars.POSTING_ENABLED == 'true' }}
         run: |
-          bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
+          bun projects/mualim.app/recitations/scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run=false \
             ${{ inputs.schedule && format('--schedule={0}', inputs.schedule) || '' }} \
             ${{ inputs.publish_now && '--immediate' || '' }}

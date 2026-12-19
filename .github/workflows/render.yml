@@ -44,7 +44,7 @@ jobs:
         composition: ${{ fromJSON(needs.setup.outputs.matrix) }}
     defaults:
       run:
-        working-directory: remotion
+        working-directory: projects/mualim.app/recitations/remotion
     steps:
       - uses: actions/checkout@v4
 
@@ -81,6 +81,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.composition }}
-          path: remotion/out/${{ matrix.composition }}.mp4
+          path: projects/mualim.app/recitations/remotion/out/${{ matrix.composition }}.mp4
           retention-days: 1
           if-no-files-found: error

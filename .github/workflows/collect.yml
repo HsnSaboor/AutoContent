@@ -30,7 +30,7 @@ jobs:
           key_mualim_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
           key_mualim_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
       - name: Collect
-        run: bun scripts/collect.ts --days=${{ inputs.days || 30 }}
+        run: bun projects/mualim.app/recitations/scripts/collect.ts --days=${{ inputs.days || 30 }}
       - name: Summarize
         run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

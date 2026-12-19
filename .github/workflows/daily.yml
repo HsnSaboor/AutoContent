@@ -11,7 +11,7 @@ name: Daily recitations
 on:
   schedule:
     # Two entries: GitHub's scheduler is best effort, and the run is
-    # idempotent per day (state/last-daily.json), so a late duplicate no-ops.
+    # idempotent per day (projects/mualim.app/recitations/state/last-daily.json), so a late duplicate no-ops.
     - cron: "0 5 * * *"
     - cron: "30 7 * * *"
   workflow_dispatch:
@@ -50,7 +50,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           today=$(date -u +%F)
-          last=$(jq -r '.date // ""' state/last-daily.json 2>/dev/null || true)
+          last=$(jq -r '.date // ""' projects/mualim.app/recitations/state/last-daily.json 2>/dev/null || true)
           echo "ran=true" >> "$GITHUB_OUTPUT"
           if [ "$last" = "$today" ] && [ "$FORCE" != "true" ]; then
             echo "already ran for $today"
@@ -59,8 +59,8 @@ jobs:
             echo "longOffset=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          longOffset=$(jq -r .longCursor state/recitations.json)
-          bun scripts/next-jobs.ts --mode=daily --date="$(date -u +%F)" --write=jobs.json > /dev/null
+          longOffset=$(jq -r .longCursor projects/mualim.app/recitations/state/recitations.json)
+          bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode=daily --date="$(date -u +%F)" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {kind, key, schedule}' jobs.json
           echo "shorts=$(jq -c '[.jobs[] | select(.kind=="short")]' jobs.json)" >> "$GITHUB_OUTPUT"
           echo "longOffset=$longOffset" >> "$GITHUB_OUTPUT"
@@ -83,7 +83,7 @@ jobs:
         job: ${{ fromJSON(needs.plan.outputs.shorts) }}
     defaults:
       run:
-        working-directory: remotion
+        working-directory: projects/mualim.app/recitations/remotion
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -119,7 +119,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clip-${{ matrix.job.key }}
-          path: remotion/out/${{ matrix.job.key }}.mp4
+          path: projects/mualim.app/recitations/remotion/out/${{ matrix.job.key }}.mp4
           retention-days: 1
           if-no-files-found: error
 
@@ -168,7 +168,7 @@ jobs:
 
       - name: Publish (scheduled by Zernio)
         run: |
-          bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
+          bun projects/mualim.app/recitations/scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run=false --results=post-results.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -190,11 +190,11 @@ jobs:
         env:
           NEXT: ${{ needs.plan.outputs.next }}
         run: |
-          printf '%s\n' "$NEXT" > state/recitations.json
-          printf '{"date": "%s"}\n' "$(date -u +%F)" > state/last-daily.json
+          printf '%s\n' "$NEXT" > projects/mualim.app/recitations/state/recitations.json
+          printf '{"date": "%s"}\n' "$(date -u +%F)" > projects/mualim.app/recitations/state/last-daily.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/recitations.json state/last-daily.json
+          git add projects/mualim.app/recitations/state/recitations.json projects/mualim.app/recitations/state/last-daily.json
           git commit -m "state: daily recitations cursor" || exit 0
           # main can move while a long render runs; rebase before pushing.
           git pull --rebase origin main
