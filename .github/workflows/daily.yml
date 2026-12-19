@@ -20,6 +20,10 @@ on:
         description: Publish this run (the schedule always publishes)
         type: boolean
         default: false
+      force:
+        description: Run even if today's batch already ran
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-recitations
@@ -42,11 +46,13 @@ jobs:
         with:
           bun-version: latest
       - id: plan
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           today=$(date -u +%F)
           last=$(jq -r '.date // ""' state/last-daily.json 2>/dev/null || true)
           echo "ran=true" >> "$GITHUB_OUTPUT"
-          if [ "$last" = "$today" ]; then
+          if [ "$last" = "$today" ] && [ "$FORCE" != "true" ]; then
             echo "already ran for $today"
             echo "ran=false" >> "$GITHUB_OUTPUT"
             echo "shorts=[]" >> "$GITHUB_OUTPUT"
