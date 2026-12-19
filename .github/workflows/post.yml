@@ -58,6 +58,12 @@ jobs:
           bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run
 
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
       - name: Publish
         if: ${{ !inputs.dry_run && vars.POSTING_ENABLED == 'true' }}
         run: |
