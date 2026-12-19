@@ -3,13 +3,14 @@
  * platform, verify it stays scheduled (not published), then delete it.
  *
  *   SMC_BIN=/path/to/smc bun scripts/schedule-check.ts --media=https://...mp4
- *   ... --keep   # leave the scheduled posts in place
+ *   ... --keep --hours=24          # leave them scheduled, record their ids
+ *   ... --cleanup                  # delete the kept ones later
  *
  * Read/write against Zernio, but nothing is published while the slot is in
  * the future and the posts are deleted by default.
  */
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -18,11 +19,24 @@ for (const arg of process.argv.slice(2)) {
   const match = arg.match(/^--([^=]+)(?:=(.*))?$/);
   if (match) args[match[1]!] = match[2] ?? "true";
 }
-if (!args.media) throw new Error("usage: bun scripts/schedule-check.ts --media=<public mp4 url> [--keep]");
 const keep = args.keep === "true";
+const record = args.record ?? "out/schedule-check.json";
+if (args.cleanup === "true") {
+  if (!existsSync(record)) throw new Error(`nothing recorded in ${record}`);
+  const kept = JSON.parse(readFileSync(record, "utf8")) as Array<{ profile: string; platform: string; postId: string }>;
+  for (const item of kept) {
+    execFileSync(SMC, ["--profile", item.profile, "posts", "delete", item.postId, "--json"]);
+    console.log(`deleted ${item.platform} ${item.postId}`);
+  }
+  writeFileSync(record, "[]\n");
+  process.exit(0);
+}
+if (!args.media) throw new Error("usage: bun scripts/schedule-check.ts --media=<public mp4 url> [--keep] [--hours=24]");
+const hours = Number(args.hours ?? 2);
 const SMC = process.env.SMC_BIN ?? "smc";
 const PROFILES = ["mualim", "mualim-2", "mualim-3"];
-const when = new Date(Date.now() + 2 * 3600_000).toISOString().replace(/\.\d+Z$/, "Z");
+const when = new Date(Date.now() + hours * 3600_000).toISOString().replace(/\.\d+Z$/, "Z");
+const kept: Array<{ profile: string; platform: string; postId: string; scheduledFor: string }> = [];
 const run = (argv: string[]) => JSON.parse(execFileSync(SMC, argv, { encoding: "utf8" })) as { data: any };
 
 let failures = 0;
@@ -54,12 +68,17 @@ for (const profile of PROFILES) {
       console.log(
         `${ok ? "OK  " : "FAIL"} ${platform.padEnd(10)} ${post.status}/${target.status} scheduledFor=${target.scheduledFor} publishedAt=${target.publishedAt ?? "-"}`,
       );
-      if (!keep) run(["--profile", profile, "posts", "delete", id, "--json"]);
+      if (keep) kept.push({ profile, platform, postId: id, scheduledFor: when });
+      else run(["--profile", profile, "posts", "delete", id, "--json"]);
     } catch (err) {
       failures++;
       console.log(`FAIL ${platform.padEnd(10)} ${(err as Error).message.split("\n")[0]}`);
     }
   }
+}
+if (keep) {
+  writeFileSync(record, `${JSON.stringify(kept, null, 2)}\n`);
+  console.log(`kept ${kept.length} scheduled post(s), recorded in ${record}`);
 }
 console.log(failures === 0 ? "all platforms keep a future post scheduled" : `${failures} platform(s) failed the scheduling check`);
 process.exit(failures === 0 ? 0 : 1);
