@@ -47,6 +47,14 @@ const PLATFORMS = [
   { platform: "threads", profile: "mualim-3" },
 ];
 const SHORTS_ONLY = new Set(["tiktok", "threads"]);
+// Conservative API duration ceilings per platform (seconds). YouTube and
+// Facebook have no practical cap here.
+const MAX_SECONDS: Record<string, number> = {
+  instagram: 900,
+  pinterest: 900,
+  tiktok: 600,
+  threads: 300,
+};
 
 if (!manifestPath) throw new Error("usage: bun scripts/publish.ts --manifest=<jobs.json> [--artifacts=dir] [--dry-run=false]");
 
@@ -101,6 +109,12 @@ type Created = { profile: string; platform: string; jobKey: string; postId: stri
 const created: Created[] = [];
 const results: Array<Record<string, unknown>> = [];
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { jobs: ManifestJob[] };
+const durationOf = (file: string) =>
+  Number(
+    execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file])
+      .toString()
+      .trim(),
+  );
 
 for (const job of manifest.jobs) {
   const mp4 = findMp4(join(artifacts, job.kind === "long" ? "long-final" : `clip-${job.key}`));
@@ -108,6 +122,7 @@ for (const job of manifest.jobs) {
     console.warn(`skip ${job.key}: no render under ${artifacts}`);
     continue;
   }
+  const seconds = durationOf(mp4);
   // Scheduled posts keep the manifest time; --immediate publishes now.
   let scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
   if (scheduledFor) {
@@ -126,6 +141,10 @@ for (const job of manifest.jobs) {
     if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
     if (exclusions[platform]?.reciters?.includes(job.reciter ?? "")) {
       console.warn(`skip ${job.key}/${platform}: ${exclusions[platform]?.reason ?? "excluded reciter"}`);
+      continue;
+    }
+    if (seconds > (MAX_SECONDS[platform] ?? Infinity)) {
+      console.warn(`skip ${job.key}/${platform}: ${Math.round(seconds)}s exceeds the platform limit`);
       continue;
     }
     const caption = job.captions[platform];
