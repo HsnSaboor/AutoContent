@@ -94,15 +94,40 @@ const VerseBody: React.FC<{
   const enter = spring({ frame, fps, config: { damping: 20 }, durationInFrames: 24 });
   const words = verse.translationText.split(/\s+/).filter(Boolean);
 
-  // Fit the ayah and its translation inside the space between the header and
-  // the footer. Long ayat (Al-Baqarah 255) would otherwise overflow the frame.
+  // One line at a time: 5 words on 9:16, 10 on 16:9, for Arabic and translation.
+  const perPage = vertical ? 5 : 10;
+  const arabicPages = Math.max(1, Math.ceil(verse.arabicWords.length / perPage));
+  const arabicPage =
+    active >= 0
+      ? Math.min(arabicPages - 1, Math.floor(active / perPage))
+      : inTranslation
+        ? arabicPages - 1
+        : 0;
+  const arabicFrom = arabicPage * perPage;
+  const pageArabic = verse.arabicWords.slice(arabicFrom, arabicFrom + perPage);
+  const activeLocal = active >= 0 ? active - arabicFrom : -1;
+
+  const transPages = Math.max(1, Math.ceil(words.length / perPage));
+  const transPage =
+    inTranslation && activeGloss >= 0
+      ? Math.min(transPages - 1, Math.floor(activeGloss / perPage))
+      : Math.min(
+          transPages - 1,
+          Math.floor(
+            ((Math.max(0, active) / Math.max(1, verse.arabicWords.length)) * words.length) / perPage,
+          ),
+        );
+  const transFromIdx = transPage * perPage;
+  const pageWords = words.slice(transFromIdx, transFromIdx + perPage);
+
+  // Fit the page inside the space between the header and the footer.
   const { width, height } = useVideoConfig();
   const availW = width - (vertical ? 144 : 220);
   const availH = height - (vertical ? 90 + 120 : 70 + 90) - (vertical ? 180 : 160);
   const baseArabic = TYPE(vertical).ayah;
   const baseTrans = TYPE(vertical).trans * (lang.dir === "rtl" ? 1.25 : 1);
-  const arabicChars = verse.arabicWords.join(" ").length;
-  const transChars = visible ? (verse.translationText ?? "").length : 0;
+  const arabicChars = pageArabic.join(" ").length;
+  const transChars = visible ? pageWords.join(" ").length : 0;
   const scale = React.useMemo(() => {
     for (let s = 1; s >= 0.3; s -= 0.02) {
       const af = baseArabic * s;
@@ -137,11 +162,11 @@ const VerseBody: React.FC<{
         }}
       >
         <GlassAyah
-          words={verse.arabicWords}
-          active={active}
+          words={pageArabic}
+          active={activeLocal}
           fontSize={baseArabic * scale}
           pastColor="#2f8f6f"
-          ayahNumber={verse.ayah}
+          ayahNumber={arabicPage === arabicPages - 1 ? verse.ayah : undefined}
         />
         {visible && words.length ? (
           <div
@@ -159,12 +184,12 @@ const VerseBody: React.FC<{
               direction: lang.dir,
             }}
           >
-            {words.map((w, i) => (
+            {pageWords.map((w, i) => (
               <span
                 key={i}
                 style={{
-                  color: i === activeGloss ? "#dca54c" : undefined,
-                  fontWeight: i === activeGloss ? 600 : 400,
+                  color: i + transFromIdx === activeGloss ? "#dca54c" : undefined,
+                  fontWeight: i + transFromIdx === activeGloss ? 600 : 400,
                 }}
               >
                 {w}
