@@ -1,0 +1,40 @@
+name: Recitations report
+
+# Read-only daily report: combined analytics for the mualim group plus the URL
+# of every published post. It posts nothing and changes nothing.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Analytics window in days
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: ./.github/actions/setup-smc
+        with:
+          key_mualim: ${{ secrets.ZERNIO_KEY_MUALIM }}
+          key_mualim_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
+          key_mualim_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
+      - name: Collect
+        run: bun scripts/collect.ts --days=${{ inputs.days || 30 }}
+      - name: Summarize
+        run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: reports
+          retention-days: 30

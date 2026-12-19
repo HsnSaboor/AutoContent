@@ -58,3 +58,7 @@ runs:
         api_key = '$KEY_MUALIM_3'
         EOF
         chmod 600 "$HOME/.config/smc/credentials.toml"
+
+    - name: Group the Mualim workspaces
+      shell: bash
+      run: smc group add mualim --profile mualim --profile mualim-2 --profile mualim-3 --json > /dev/null
