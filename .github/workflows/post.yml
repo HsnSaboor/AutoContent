@@ -18,6 +18,10 @@ on:
       schedule:
         description: Optional RFC3339 publish time (e.g. 2026-12-20T18:00:00Z)
         default: ""
+      publish_now:
+        description: Ignore the manifest slots and publish immediately
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,7 +73,8 @@ jobs:
         run: |
           bun scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
             --artifacts=artifacts --dry-run=false \
-            ${{ inputs.schedule && format('--schedule={0}', inputs.schedule) || '--immediate' }}
+            ${{ inputs.schedule && format('--schedule={0}', inputs.schedule) || '' }} \
+            ${{ inputs.publish_now && '--immediate' || '' }}
 
       - name: Upload results
         if: always()

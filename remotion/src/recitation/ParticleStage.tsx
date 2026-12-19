@@ -68,11 +68,19 @@ export const activeWord = (
   offset = 0,
 ): number => {
   const ms = ((frame - offset) / fps) * 1000;
+  if (ms < 0 || words.length === 0) return -1;
+  // Hold the last started word through the gaps between words (and after its
+  // own end) so the highlight never blinks off at a boundary.
+  let current = -1;
   for (let i = 0; i < words.length; i++) {
     const w = words[i]!;
-    if (ms >= w.start && ms < w.end) return i;
+    if (ms >= w.start) current = i;
+    else break;
   }
-  return -1;
+  if (current === -1) return -1;
+  const last = words[current]!;
+  if (current === words.length - 1 && ms > last.end + 250) return -1;
+  return current;
 };
 
 export const AyahBlock: React.FC<{

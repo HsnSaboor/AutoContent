@@ -228,21 +228,21 @@ export const GlassAyah: React.FC<{
   fontSize: number;
   pastColor: string;
   ayahNumber?: number;
-}> = ({ words, active, fontSize, pastColor, ayahNumber }) => {
+  /** Word start times in ms, for the pill's spring clock. */
+  wordStarts?: number[];
+}> = ({ words, active, fontSize, pastColor, ayahNumber, wordStarts }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const refs = React.useRef<Array<HTMLSpanElement | null>>([]);
-  const [maxH, setMaxH] = React.useState(0);
-
-  // One measurement per verse: the tallest word sets the pill height.
-  React.useLayoutEffect(() => {
-    const heights = (refs.current ?? [])
-      .filter((el): el is HTMLSpanElement => Boolean(el))
-      .map((el) => el.offsetHeight);
-    setMaxH(heights.length ? Math.max(...heights) : 0);
-  }, [words, fontSize]);
-
-  const pillHeight = maxH > 0 ? maxH + fontSize * 0.1 : fontSize * 1.7;
+  // A fixed height keeps the pill from jumping between words or pages.
+  const pillHeight = fontSize * 1.8;
+  // Deterministic spring clock: time since the active word started.
+  const activeStart = active >= 0 ? ((wordStarts?.[active] ?? 0) / 1000) * fps : 0;
+  const pill = spring({
+    frame: frame - activeStart,
+    fps,
+    config: { damping: 22, stiffness: 160, mass: 0.5 },
+    durationInFrames: 10,
+  });
 
   return (
     <div
@@ -261,12 +261,6 @@ export const GlassAyah: React.FC<{
     >
       {words.map((w, i) => {
         const on = i === active;
-        const pill = spring({
-          frame: frame - (on ? 0 : 1),
-          fps,
-          config: { damping: 22, stiffness: 160, mass: 0.5 },
-          durationInFrames: 10,
-        });
         const clean = w
           .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
           .replace(QURAN_ORNAMENTS, "")
@@ -274,9 +268,6 @@ export const GlassAyah: React.FC<{
         return (
           <span
             key={i}
-            ref={(el) => {
-              refs.current[i] = el;
-            }}
             style={{
               position: "relative",
               display: "inline-block",

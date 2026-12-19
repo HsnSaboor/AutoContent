@@ -167,6 +167,7 @@ const VerseBody: React.FC<{
           fontSize={baseArabic * scale}
           pastColor="#2f8f6f"
           ayahNumber={arabicPage === arabicPages - 1 ? verse.ayah : undefined}
+          wordStarts={verse.words.slice(arabicFrom, arabicFrom + perPage).map((w) => w.start)}
         />
         {visible && words.length ? (
           <div
@@ -188,8 +189,8 @@ const VerseBody: React.FC<{
               <span
                 key={i}
                 style={{
+                  // Color only: a weight change reflows the line and flickers.
                   color: i + transFromIdx === activeGloss ? "#dca54c" : undefined,
-                  fontWeight: i + transFromIdx === activeGloss ? 600 : 400,
                 }}
               >
                 {w}

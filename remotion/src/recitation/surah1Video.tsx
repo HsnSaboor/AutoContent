@@ -134,6 +134,7 @@ const VerseBody: React.FC<{ variant: Surah1Variant; index: number; vertical: boo
           fontSize={baseArabic * scale}
           pastColor="#2f8f6f"
           ayahNumber={verse.ayah}
+          wordStarts={verse.words.map((w) => w.start)}
         />
         {trans ? (
           <div
@@ -156,7 +157,6 @@ const VerseBody: React.FC<{ variant: Surah1Variant; index: number; vertical: boo
                 key={i}
                 style={{
                   color: i === activeGloss ? "#dca54c" : undefined,
-                  fontWeight: i === activeGloss ? 600 : 400,
                 }}
               >
                 {w}
