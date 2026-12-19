@@ -10,7 +10,10 @@ name: Daily recitations
 
 on:
   schedule:
+    # Two entries: GitHub's scheduler is best effort, and the run is
+    # idempotent per day (state/last-daily.json), so a late duplicate no-ops.
     - cron: "0 5 * * *"
+    - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       post:
@@ -32,6 +35,7 @@ jobs:
       shorts: ${{ steps.plan.outputs.shorts }}
       longOffset: ${{ steps.plan.outputs.longOffset }}
       next: ${{ steps.plan.outputs.next }}
+      ran: ${{ steps.plan.outputs.ran }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -39,6 +43,16 @@ jobs:
           bun-version: latest
       - id: plan
         run: |
+          today=$(date -u +%F)
+          last=$(jq -r '.date // ""' state/last-daily.json 2>/dev/null || true)
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+          if [ "$last" = "$today" ]; then
+            echo "already ran for $today"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            echo "shorts=[]" >> "$GITHUB_OUTPUT"
+            echo "longOffset=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           longOffset=$(jq -r .longCursor state/recitations.json)
           bun scripts/next-jobs.ts --mode=daily --date="$(date -u +%F)" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {kind, key, schedule}' jobs.json
@@ -53,6 +67,7 @@ jobs:
 
   shorts:
     needs: plan
+    if: ${{ needs.plan.outputs.ran == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -104,6 +119,7 @@ jobs:
 
   long:
     needs: plan
+    if: ${{ needs.plan.outputs.ran == 'true' }}
     uses: ./.github/workflows/recitations-long.yml
     with:
       offset: ${{ needs.plan.outputs.longOffset }}
@@ -113,7 +129,7 @@ jobs:
 
   post:
     needs: [plan, shorts, long]
-    if: ${{ vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    if: ${{ needs.plan.outputs.ran == 'true' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -163,8 +179,9 @@ jobs:
           NEXT: ${{ needs.plan.outputs.next }}
         run: |
           printf '%s\n' "$NEXT" > state/recitations.json
+          printf '{"date": "%s"}\n' "$(date -u +%F)" > state/last-daily.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/recitations.json
+          git add state/recitations.json state/last-daily.json
           git commit -m "state: daily recitations cursor" || exit 0
           git push
