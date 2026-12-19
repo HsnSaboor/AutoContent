@@ -147,14 +147,14 @@ jobs:
       - name: Restore assets
         run: |
           mkdir -p public
-          if [ -d ../assets/public/cache ]; then cp -r ../assets/public/cache public/; fi
-          if [ -d ../assets/cache ]; then cp -r ../assets/cache public/; fi
+          if [ -d "${{ github.workspace }}/assets/public/cache" ]; then cp -r "${{ github.workspace }}/assets/public/cache" public/; fi
+          if [ -d "${{ github.workspace }}/assets/cache" ]; then cp -r "${{ github.workspace }}/assets/cache" public/; fi
           find public/cache -maxdepth 2 -type d | head
       - name: Render frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
         run: |
           mkdir -p out
           bunx remotion render "RecitationClip-169" "out/chunk-${{ matrix.chunk.index }}.mp4" \
-            --props="$(find ../assets -name 'clip.props.json' | head -1)" \
+            --props="$(find "${{ github.workspace }}/assets" -name 'clip.props.json' | head -1)" \
             --frames=${{ matrix.chunk.start }}-${{ matrix.chunk.end }} \
             --for-seamless-aac-concatenation \
             --concurrency=${{ inputs.concurrency }}
