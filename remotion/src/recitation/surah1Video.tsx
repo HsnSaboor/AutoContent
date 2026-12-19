@@ -185,7 +185,7 @@ export const Surah1Video: React.FC<Surah1Props> = ({ variant }) => {
           vertical={vertical}
         />
         {YASSER_SURAH1.map((v, i) => (
-          <Sequence key={v.key} from={starts[i]} durationInFrames={verseBlock(variant, i)}>
+          <Sequence key={v.key} from={starts[i]} durationInFrames={verseBlock(variant, i)} layout="none">
             <VerseBody variant={variant} index={i} vertical={vertical} />
           </Sequence>
         ))}

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { languageById } from "./recitationData";
 import { BlackStage, activeWord } from "./ParticleStage";
 import { font } from "../ds/tokens";
@@ -94,12 +94,36 @@ const VerseBody: React.FC<{
   const enter = spring({ frame, fps, config: { damping: 20 }, durationInFrames: 24 });
   const words = verse.translationText.split(/\s+/).filter(Boolean);
 
+  // Fit the ayah and its translation inside the space between the header and
+  // the footer. Long ayat (Al-Baqarah 255) would otherwise overflow the frame.
+  const { width, height } = useVideoConfig();
+  const availW = width - (vertical ? 144 : 220);
+  const availH = height - (vertical ? 90 + 120 : 70 + 90) - (vertical ? 180 : 160);
+  const baseArabic = TYPE(vertical).ayah;
+  const baseTrans = TYPE(vertical).trans * (lang.dir === "rtl" ? 1.25 : 1);
+  const arabicChars = verse.arabicWords.join(" ").length;
+  const transChars = visible ? (verse.translationText ?? "").length : 0;
+  const scale = React.useMemo(() => {
+    for (let s = 1; s >= 0.3; s -= 0.02) {
+      const af = baseArabic * s;
+      const tf = baseTrans * s;
+      const arabicLines = Math.max(1, Math.ceil((arabicChars * 0.52 * af) / availW));
+      const transLines = transChars ? Math.max(1, Math.ceil((transChars * 0.5 * tf) / availW)) : 0;
+      const needed =
+        arabicLines * af * 1.6 + (transChars ? 40 * s + transLines * tf * 1.7 : 0);
+      if (needed <= availH * 0.95) return s;
+    }
+    return 0.3;
+  }, [availW, availH, baseArabic, baseTrans, arabicChars, transChars]);
+
   return (
-    <AbsoluteFill
+    <div
       style={{
+        flex: 1,
+        minHeight: 0,
+        display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: vertical ? "0 72px" : "0 110px",
         opacity: enter,
       }}
     >
@@ -108,14 +132,14 @@ const VerseBody: React.FC<{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: vertical ? 40 : 28,
+          gap: (vertical ? 40 : 28) * scale,
           maxWidth: vertical ? 940 : 1600,
         }}
       >
         <GlassAyah
           words={verse.arabicWords}
           active={active}
-          fontSize={TYPE(vertical).ayah}
+          fontSize={baseArabic * scale}
           pastColor="#2f8f6f"
           ayahNumber={verse.ayah}
         />
@@ -128,7 +152,7 @@ const VerseBody: React.FC<{
               gap: "0.25em",
               maxWidth: vertical ? 880 : 1400,
               fontFamily: lang.font,
-              fontSize: TYPE(vertical).trans * (lang.dir === "rtl" ? 1.25 : 1),
+              fontSize: baseTrans * scale,
               lineHeight: 1.7,
               color: "rgba(244,239,228,0.72)",
               textAlign: "center",
@@ -149,7 +173,7 @@ const VerseBody: React.FC<{
           </div>
         ) : null}
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
@@ -185,7 +209,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
           vertical={vertical}
         />
         {props.verses.map((verse, i) => (
-          <Sequence key={`${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)}>
+          <Sequence key={`${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)} layout="none">
             <VerseBody
               verse={verse}
               visible={showTranslation}
