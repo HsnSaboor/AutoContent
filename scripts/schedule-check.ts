@@ -21,6 +21,7 @@ for (const arg of process.argv.slice(2)) {
 }
 const keep = args.keep === "true";
 const record = args.record ?? "out/schedule-check.json";
+const SMC = process.env.SMC_BIN ?? "smc";
 if (args.cleanup === "true") {
   if (!existsSync(record)) throw new Error(`nothing recorded in ${record}`);
   const kept = JSON.parse(readFileSync(record, "utf8")) as Array<{ profile: string; platform: string; postId: string }>;
@@ -33,7 +34,6 @@ if (args.cleanup === "true") {
 }
 if (!args.media) throw new Error("usage: bun scripts/schedule-check.ts --media=<public mp4 url> [--keep] [--hours=24]");
 const hours = Number(args.hours ?? 2);
-const SMC = process.env.SMC_BIN ?? "smc";
 const PROFILES = ["mualim", "mualim-2", "mualim-3"];
 const when = new Date(Date.now() + hours * 3600_000).toISOString().replace(/\.\d+Z$/, "Z");
 const kept: Array<{ profile: string; platform: string; postId: string; scheduledFor: string }> = [];
