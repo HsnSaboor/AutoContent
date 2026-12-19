@@ -30,6 +30,11 @@ const artifacts = args.artifacts ?? "artifacts";
 const dryRun = args["dry-run"] !== "false";
 const immediate = args.immediate === "true";
 const resultsPath = args.results ?? "post-results.json";
+const exclusionsPath = args.exclusions ?? "catalog/platformExclusions.json";
+type Exclusion = { reciters?: string[]; reason?: string };
+const exclusions: Record<string, Exclusion> = existsSync(exclusionsPath)
+  ? (JSON.parse(readFileSync(exclusionsPath, "utf8")) as Record<string, Exclusion>)
+  : {};
 const SMC = process.env.SMC_BIN ?? "smc";
 const BASE_ARGS = (process.env.SMC_BASE_ARGS ?? "").split(" ").filter(Boolean);
 
@@ -51,6 +56,7 @@ type ManifestJob = {
   title: string;
   schedule?: string;
   platforms?: string[];
+  reciter?: string;
   captions: Record<string, string>;
 };
 
@@ -103,11 +109,25 @@ for (const job of manifest.jobs) {
     continue;
   }
   // Scheduled posts keep the manifest time; --immediate publishes now.
-  const scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
+  let scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
+  if (scheduledFor) {
+    // A slot in the past makes Zernio publish at once, so roll it forward.
+    let when = new Date(scheduledFor);
+    const floor = Date.now() + 60_000;
+    while (when.getTime() < floor) when = new Date(when.getTime() + 86_400_000);
+    if (when.toISOString() !== new Date(scheduledFor).toISOString()) {
+      console.warn(`slot ${scheduledFor} is in the past; using ${when.toISOString()}`);
+      scheduledFor = when.toISOString();
+    }
+  }
   const allowed = new Set(job.platforms ?? PLATFORMS.map((p) => p.platform));
   for (const { platform, profile } of PLATFORMS) {
     if (!allowed.has(platform)) continue;
     if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
+    if (exclusions[platform]?.reciters?.includes(job.reciter ?? "")) {
+      console.warn(`skip ${job.key}/${platform}: ${exclusions[platform]?.reason ?? "excluded reciter"}`);
+      continue;
+    }
     const caption = job.captions[platform];
     const accountId = accounts(profile)[platform];
     if (!caption || !accountId) {
