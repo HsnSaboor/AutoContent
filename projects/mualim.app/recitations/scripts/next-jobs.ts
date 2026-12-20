@@ -9,6 +9,10 @@
  *   longs:  translation -> reciter -> surah
  * Translation-audio editions come first by default (`--order=audio-first`).
  * State lives in state/recitations.json and is advanced by the live workflow.
+ *
+ * A platform that cannot take a reciter (Content ID, see
+ * catalog/platformExclusions.json) gets a companion job with the next safe
+ * reciter instead of being skipped.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,21 +26,19 @@ for (const arg of process.argv.slice(2)) {
 }
 
 type Range = { id: string; surah: number; from: number; to: number; title: string; priority: number };
+type Exclusion = { reciters?: string[]; reason?: string };
 
 const STATE = join(import.meta.dir, "../state/recitations.json");
 const ranges = JSON.parse(readFileSync(join(CATALOG, "popularRanges.json"), "utf8")) as Range[];
 const reciters = catalog("reciters");
 const translations = catalog("translations");
+const exclusions = JSON.parse(readFileSync(join(CATALOG, "platformExclusions.json"), "utf8")) as Record<string, Exclusion>;
+const excludedOn = (platform: string, slug: string) =>
+  exclusions[platform]?.reciters?.includes(slug) ?? false;
 
-const audioByText = new Map(
-  catalog("translationAudio").map((v) => [Number(v.textResourceId), v]),
-);
 const ordered: CatalogItem[] =
   (args.order ?? "audio-first") === "audio-first"
-    ? [
-        ...translations.filter((t) => Boolean(t.hasAudio)),
-        ...translations.filter((t) => !t.hasAudio),
-      ]
+    ? [...translations.filter((t) => Boolean(t.hasAudio)), ...translations.filter((t) => !t.hasAudio)]
     : translations;
 
 const state = existsSync(STATE)
@@ -53,28 +55,39 @@ const LONG_SPACE = T * R * S;
 const pickTranslation = (t: number) => ordered[t % T]!;
 const pickReciter = (r: number) => reciters[r % R]!;
 
-function makeJob(kind: "short" | "long", index: number, dailyShortIndex = -1) {
-  let t: number;
-  let r: number;
-  let surah: number;
-  let from: number;
-  let to: number;
-  if (kind === "short") {
-    t = Math.floor(index / (R * P));
-    r = Math.floor((index % (R * P)) / P);
-    const range = ranges[index % P]!;
-    surah = range.surah;
-    from = range.from;
-    to = range.to;
-  } else {
-    t = Math.floor(index / (R * S));
-    r = Math.floor((index % (R * S)) / S);
-    surah = (index % S) + 1;
-    from = 1;
-    to = surahMeta(surah).verses;
+// Daily slots (UTC): shorts fill 12/14/16/20, the long takes 18:00.
+const date = args.date ?? new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+const slot = (hour: number) => `${date}T${String(hour).padStart(2, "0")}:00:00Z`;
+const SHORT_SLOTS = [12, 14, 16, 20, 18];
+
+const ALL_SHORT = ["instagram", "facebook", "tiktok", "pinterest", "youtube", "threads"];
+const ALL_LONG = ["instagram", "facebook", "pinterest", "youtube"];
+
+function platformsFor(kind: "short" | "long", dailyShortIndex: number): string[] {
+  // The 5th daily short only goes to the shorts-only platforms, so the
+  // long-capable ones stay at 4 shorts + 1 long.
+  if (kind === "short" && dailyShortIndex === 4) return ["tiktok", "threads"];
+  return kind === "long" ? ALL_LONG : ALL_SHORT;
+}
+
+function nextSafeReciter(fromIndex: number, platform: string) {
+  for (let step = 1; step <= R; step++) {
+    const candidate = reciters[(fromIndex + step) % R]!;
+    if (!excludedOn(platform, String(candidate.cdnSlug))) return candidate;
   }
-  const translation = pickTranslation(t);
-  const reciter = pickReciter(r);
+  return reciters[fromIndex % R]!;
+}
+
+function jobFor(
+  kind: "short" | "long",
+  translation: CatalogItem,
+  reciter: CatalogItem,
+  surah: number,
+  from: number,
+  to: number,
+  schedule: string,
+  platforms: string[],
+) {
   const meta = surahMeta(surah);
   const audio =
     args.audio === "text"
@@ -102,43 +115,73 @@ function makeJob(kind: "short" | "long", index: number, dailyShortIndex = -1) {
     audio,
     aspect,
     composition: `RecitationClip-${aspect}`,
-    // The 5th daily short only goes to the shorts-only platforms, so the
-    // long-capable ones stay at 4 shorts + 1 long.
-    platforms: dailyShortIndex === 4 ? ["tiktok", "threads"] : undefined,
-    schedule: kind === "long" ? slot(18) : slot(SHORT_SLOTS[index % SHORT_SLOTS.length]!),
+    platforms,
+    schedule,
     title: captionTitle(job, meta),
     captions: captionFor(job, meta),
   };
 }
 
-// Daily slots (UTC): shorts fill 12/14/16/20, the long takes 18:00.
-const date = args.date ?? new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-const slot = (hour: number) => `${date}T${String(hour).padStart(2, "0")}:00:00Z`;
-const SHORT_SLOTS = [12, 14, 16, 20, 18];
+type Job = ReturnType<typeof jobFor>;
+
+function makeJobs(kind: "short" | "long", index: number, dailyShortIndex = -1): Job[] {
+  let t: number;
+  let r: number;
+  let surah: number;
+  let from: number;
+  let to: number;
+  if (kind === "short") {
+    t = Math.floor(index / (R * P));
+    r = Math.floor((index % (R * P)) / P);
+    const range = ranges[index % P]!;
+    surah = range.surah;
+    from = range.from;
+    to = range.to;
+  } else {
+    t = Math.floor(index / (R * S));
+    r = Math.floor((index % (R * S)) / S);
+    surah = (index % S) + 1;
+    from = 1;
+    to = surahMeta(surah).verses;
+  }
+  const translation = pickTranslation(t);
+  const reciter = pickReciter(r);
+  const schedule = kind === "long" ? slot(18) : slot(SHORT_SLOTS[index % SHORT_SLOTS.length]!);
+  const base = platformsFor(kind, dailyShortIndex);
+  const allowed = base.filter((platform) => !excludedOn(platform, String(reciter.cdnSlug)));
+
+  const jobs = [jobFor(kind, translation, reciter, surah, from, to, schedule, allowed)];
+  for (const platform of base.filter((p) => !allowed.includes(p))) {
+    const safe = nextSafeReciter(r, platform);
+    console.error(`# ${platform}: ${String(reciter.cdnSlug)} excluded, using ${String(safe.cdnSlug)}`);
+    jobs.push(jobFor(kind, translation, safe, surah, from, to, schedule, [platform]));
+  }
+  return jobs;
+}
 
 const mode = args.mode ?? "mixed";
 const count = Number(args.count ?? (mode === "mixed" ? 5 : 1));
 const offset = args.offset !== undefined ? Number(args.offset) : undefined;
-const jobs: ReturnType<typeof makeJob>[] = [];
+const jobs: Job[] = [];
 let next = { shortCursor: state.shortCursor, longCursor: state.longCursor };
 
 if (mode === "daily") {
   const start = offset ?? state.shortCursor;
-  for (let i = 0; i < 5; i++) jobs.push(makeJob("short", start + i, i));
-  jobs.push(makeJob("long", state.longCursor));
+  for (let i = 0; i < 5; i++) jobs.push(...makeJobs("short", start + i, i));
+  jobs.push(...makeJobs("long", state.longCursor));
   next = { shortCursor: start + 5, longCursor: state.longCursor + 1 };
 } else if (mode === "shorts") {
   const start = offset ?? state.shortCursor;
-  for (let i = 0; i < count; i++) jobs.push(makeJob("short", start + i));
+  for (let i = 0; i < count; i++) jobs.push(...makeJobs("short", start + i));
   next = { ...state, shortCursor: start + count };
 } else if (mode === "longs") {
   const start = offset ?? state.longCursor;
-  for (let i = 0; i < count; i++) jobs.push(makeJob("long", start + i));
+  for (let i = 0; i < count; i++) jobs.push(...makeJobs("long", start + i));
   next = { ...state, longCursor: start + count };
 } else {
   const batch = offset ?? Math.max(state.shortCursor / 4, state.longCursor);
-  for (let i = 0; i < 4; i++) jobs.push(makeJob("short", batch * 4 + i));
-  jobs.push(makeJob("long", batch));
+  for (let i = 0; i < 4; i++) jobs.push(...makeJobs("short", batch * 4 + i));
+  jobs.push(...makeJobs("long", batch));
   next = { shortCursor: batch * 4 + 4, longCursor: batch + 1 };
 }
 
