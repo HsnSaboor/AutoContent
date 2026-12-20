@@ -12,8 +12,8 @@ on:
   schedule:
     # Two entries: GitHub's scheduler is best effort, and the run is
     # idempotent per day (projects/mualim.app/recitations/state/last-daily.json), so a late duplicate no-ops.
-    - cron: "0 5 * * *"
-    - cron: "30 7 * * *"
+    - cron: "0 0 * * *"   # 05:00 PKT
+    - cron: "30 2 * * *"   # 07:30 PKT backup
   workflow_dispatch:
     inputs:
       post:
