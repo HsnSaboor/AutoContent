@@ -9,8 +9,8 @@ The Quran recitation video group for mualim.app (Remotion renders, Zernio posts)
   duration fits the platform (Instagram/Pinterest 15 min). TikTok and Threads are
   shorts-only - skip the long there, never substitute an extra short.
 - **No footnotes**, never displayed.
-- **No Mishary on YouTube** (Content ID claim). The list is
-  `../../catalog/platformExclusions.json`.
+- **No Mishary or Ahmad Al-Nufais on YouTube** (Content ID claims). The list is
+  `../../catalog/platformExclusions.json`; other platforms are unaffected.
 - Longs with translation audio only for translations whose text and audio cover
   all 6,236 ayat.
 - Priority order (top to bottom): translation-audio variants, then reciter
