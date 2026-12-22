@@ -89,14 +89,17 @@ function accounts(profile: string): Record<string, string> {
   return map;
 }
 
+// One upload per workspace and file: the same clip goes to two platforms in a
+// workspace, but a different clip must never reuse the first upload.
 const mediaCache = new Map<string, string>();
 function uploadMedia(profile: string, file: string): string {
-  const cached = mediaCache.get(profile);
+  const cacheKey = `${profile}\u0000${file}`;
+  const cached = mediaCache.get(cacheKey);
   if (cached) return cached;
   const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "media", "upload", file, "--json"]);
   const url = (JSON.parse(raw) as { data?: { url?: string } }).data?.url;
   if (!url) throw new Error(`media upload returned no url for ${file}`);
-  mediaCache.set(profile, url);
+  mediaCache.set(cacheKey, url);
   return url;
 }
 
@@ -118,7 +121,11 @@ const durationOf = (file: string) =>
   );
 
 for (const job of manifest.jobs) {
-  const mp4 = findMp4(join(artifacts, job.kind === "long" ? "long-final" : `clip-${job.key}`));
+  const longArtifact =
+    (job.platforms ?? []).length === 1 && job.platforms?.includes("youtube")
+      ? "long-final-youtube"
+      : "long-final";
+  const mp4 = findMp4(join(artifacts, job.kind === "long" ? longArtifact : `clip-${job.key}`));
   if (!mp4) {
     console.warn(`skip ${job.key}: no render under ${artifacts}`);
     continue;

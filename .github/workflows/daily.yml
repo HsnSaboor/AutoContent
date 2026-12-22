@@ -40,6 +40,7 @@ jobs:
       longOffset: ${{ steps.plan.outputs.longOffset }}
       next: ${{ steps.plan.outputs.next }}
       ran: ${{ steps.plan.outputs.ran }}
+      youtubeLong: ${{ steps.plan.outputs.youtubeLong }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -57,6 +58,7 @@ jobs:
             echo "ran=false" >> "$GITHUB_OUTPUT"
             echo "shorts=[]" >> "$GITHUB_OUTPUT"
             echo "longOffset=" >> "$GITHUB_OUTPUT"
+            echo "youtubeLong=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           longOffset=$(jq -r .longCursor projects/mualim.app/recitations/state/recitations.json)
@@ -65,6 +67,7 @@ jobs:
           echo "shorts=$(jq -c '[.jobs[] | select(.kind=="short")]' jobs.json)" >> "$GITHUB_OUTPUT"
           echo "longOffset=$longOffset" >> "$GITHUB_OUTPUT"
           echo "next=$(jq -c .next jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "youtubeLong=$(jq -r '[.jobs[] | select(.kind=="long" and (.platforms|length)==1 and (.platforms|index("youtube")))] | length > 0' jobs.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: manifest
@@ -131,11 +134,24 @@ jobs:
       offset: ${{ needs.plan.outputs.longOffset }}
       chunk_minutes: "45"
       concurrency: "4"
+      artifact: long-final
+    secrets: inherit
+
+  long-youtube:
+    needs: plan
+    if: ${{ needs.plan.outputs.ran == 'true' && needs.plan.outputs.youtubeLong == 'true' }}
+    uses: ./.github/workflows/recitations-long.yml
+    with:
+      offset: ${{ needs.plan.outputs.longOffset }}
+      chunk_minutes: "45"
+      concurrency: "4"
+      platform: youtube
+      artifact: long-final-youtube
     secrets: inherit
 
   post:
-    needs: [plan, shorts, long]
-    if: ${{ needs.plan.outputs.ran == 'true' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    needs: [plan, shorts, long, long-youtube]
+    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.shorts.result == 'success' && needs.long.result == 'success' && (needs.long-youtube.result == 'success' || needs.long-youtube.result == 'skipped') && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -160,6 +176,11 @@ jobs:
         with:
           name: long-final
           path: artifacts/long-final
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.outputs.youtubeLong == 'true' }}
+        with:
+          name: long-final-youtube
+          path: artifacts/long-final-youtube
       - name: Ensure ffmpeg
         run: |
           if ! command -v ffprobe >/dev/null; then

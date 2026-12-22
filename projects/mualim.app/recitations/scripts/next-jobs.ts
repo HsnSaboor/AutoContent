@@ -146,7 +146,8 @@ function makeJobs(kind: "short" | "long", index: number, dailyShortIndex = -1): 
   }
   const translation = pickTranslation(t);
   const reciter = pickReciter(r);
-  const schedule = kind === "long" ? slot(18) : slot(SHORT_SLOTS[index % SHORT_SLOTS.length]!);
+  const slotIndex = dailyShortIndex >= 0 ? dailyShortIndex : index;
+  const schedule = kind === "long" ? slot(18) : slot(SHORT_SLOTS[slotIndex % SHORT_SLOTS.length]!);
   const base = platformsFor(kind, dailyShortIndex);
   const allowed = base.filter((platform) => !excludedOn(platform, String(reciter.cdnSlug)));
 

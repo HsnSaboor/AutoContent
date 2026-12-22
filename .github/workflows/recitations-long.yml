@@ -18,6 +18,14 @@ on:
       concurrency:
         description: Browser tabs per chunk
         default: "4"
+      platform:
+        description: Platform to select when the long has a companion (for example youtube)
+        default: ""
+        required: false
+      artifact:
+        description: Artifact name for the final long video
+        default: long-final
+        required: false
   workflow_call:
     inputs:
       offset:
@@ -29,9 +37,17 @@ on:
       concurrency:
         type: string
         default: "4"
+      platform:
+        type: string
+        default: ""
+        required: false
+      artifact:
+        type: string
+        default: long-final
+        required: false
 
 concurrency:
-  group: recitation-long-${{ github.ref }}
+  group: recitation-long-${{ github.ref }}-${{ inputs.artifact }}
   cancel-in-progress: false
 
 permissions:
@@ -50,8 +66,17 @@ jobs:
       - id: plan
         run: |
           bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode=longs --offset=${{ inputs.offset }} --write=long-job.json > /dev/null
-          jq -c '.jobs[0] | {key, surah, from, to, reciter, translation, audio, composition}' long-job.json
-          echo "job=$(jq -c '.jobs[0]' long-job.json)" >> "$GITHUB_OUTPUT"
+          if [ -n "${{ inputs.platform }}" ]; then
+            jq -c --arg p "${{ inputs.platform }}" '.jobs[] | select(.platforms == [$p])' long-job.json > selected.json
+          else
+            jq -c '.jobs[0]' long-job.json > selected.json
+          fi
+          if [ ! -s selected.json ] || [ "$(cat selected.json)" = "null" ]; then
+            echo "no long job for platform '${{ inputs.platform }}'" >&2
+            exit 1
+          fi
+          jq -c '{key, surah, from, to, reciter, translation, audio, composition}' selected.json
+          echo "job=$(jq -c . selected.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: long-job
@@ -190,6 +215,6 @@ jobs:
           ffprobe -v error -show_entries format=duration -of csv=p=0 "final-$KEY.mp4"
       - uses: actions/upload-artifact@v4
         with:
-          name: long-final
+          name: ${{ inputs.artifact }}
           path: final-*.mp4
           retention-days: 1
