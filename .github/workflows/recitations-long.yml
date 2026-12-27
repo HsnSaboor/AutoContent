@@ -79,7 +79,7 @@ jobs:
           echo "job=$(jq -c . selected.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: long-job
+          name: ${{ inputs.artifact }}-job
           path: long-job.json
           retention-days: 1
 
@@ -140,7 +140,7 @@ jobs:
           echo "$matrix" | jq -c '.[]'
       - uses: actions/upload-artifact@v4
         with:
-          name: long-assets
+          name: ${{ inputs.artifact }}-assets
           path: |
             projects/mualim.app/recitations/remotion/out/clip.props.json
             projects/mualim.app/recitations/remotion/public/cache
@@ -167,13 +167,21 @@ jobs:
       - run: bunx remotion browser ensure
       - uses: actions/download-artifact@v4
         with:
-          name: long-assets
+          name: ${{ inputs.artifact }}-assets
           path: assets
       - name: Restore assets
+        env:
+          EXPECTED_RECITER: ${{ fromJSON(needs.plan.outputs.job).reciterName }}
         run: |
           mkdir -p public
           if [ -d "${{ github.workspace }}/assets/public/cache" ]; then cp -r "${{ github.workspace }}/assets/public/cache" public/; fi
           if [ -d "${{ github.workspace }}/assets/cache" ]; then cp -r "${{ github.workspace }}/assets/cache" public/; fi
+          props="$(find "${{ github.workspace }}/assets" -name 'clip.props.json' | head -1)"
+          actual="$(jq -r .reciterName "$props")"
+          if [ "$actual" != "$EXPECTED_RECITER" ]; then
+            echo "reciter mismatch in props: expected '$EXPECTED_RECITER', got '$actual'" >&2
+            exit 1
+          fi
           find public/cache -maxdepth 2 -type d | head
       - name: Render frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
         run: |
@@ -185,19 +193,19 @@ jobs:
             --concurrency=${{ inputs.concurrency }}
       - uses: actions/upload-artifact@v4
         with:
-          name: long-chunk-${{ matrix.chunk.index }}
+          name: ${{ inputs.artifact }}-chunk-${{ matrix.chunk.index }}
           path: projects/mualim.app/recitations/remotion/out/chunk-${{ matrix.chunk.index }}.mp4
           retention-days: 1
           if-no-files-found: error
 
   concat:
-    needs: [plan, render]
+    needs: [plan, prepare, render]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: long-chunk-*
+          pattern: ${{ inputs.artifact }}-chunk-*
           merge-multiple: true
           path: chunks
       - name: Ensure ffmpeg
@@ -208,8 +216,16 @@ jobs:
       - name: Concatenate
         env:
           KEY: ${{ fromJSON(needs.plan.outputs.job).key }}
+          MATRIX: ${{ needs.prepare.outputs.matrix }}
         run: |
-          ls -1 chunks | sort -t- -k3 -n > files.txt
+          expected=$(jq 'length' <<< "$MATRIX")
+          ls -1 chunks | sort -t- -k2 -n > files.txt
+          actual=$(wc -l < files.txt)
+          if [ "$actual" -ne "$expected" ]; then
+            echo "chunk count mismatch: expected $expected, got $actual" >&2
+            cat files.txt >&2
+            exit 1
+          fi
           while read -r f; do echo "file '$PWD/chunks/$f'"; done < files.txt > list.txt
           ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy "final-$KEY.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "final-$KEY.mp4"

@@ -25,6 +25,7 @@ export type ClipProps = {
   surahTitle: string;
   reference: string;
   reciterName: string;
+  reciterStyle?: string;
   reciterAvatarUrl?: string;
   translationName?: string;
   languageId: string;
@@ -232,6 +233,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
       >
         <Header
           reciterName={props.reciterName}
+          reciterStyle={props.reciterStyle}
           reciterAvatarUrl={props.reciterAvatarUrl ? staticFile(props.reciterAvatarUrl) : undefined}
           translationName={props.translationName}
           languageId={lang.id}

@@ -138,6 +138,7 @@ const Avatar: React.FC<{ src?: string; name: string; size: number }> = ({ src, n
 
 export const Header: React.FC<{
   reciterName: string;
+  reciterStyle?: string;
   reciterAvatarUrl?: string;
   translationName?: string;
   /** "ayah": the verse as one sentence. "wbw": the current word gloss. */
@@ -146,7 +147,7 @@ export const Header: React.FC<{
   languageId: string;
   countryCode?: string;
   vertical: boolean;
-}> = ({ reciterName, reciterAvatarUrl, translationName, languageId, countryCode, vertical }) => {
+}> = ({ reciterName, reciterStyle = "Murattal", reciterAvatarUrl, translationName, languageId, countryCode, vertical }) => {
   const lang = languageById(languageId);
   const scale = vertical ? 1 : 1.15;
   return (
@@ -188,7 +189,7 @@ export const Header: React.FC<{
               color: "rgba(244,239,228,0.5)",
             }}
           >
-            Murattal
+            {reciterStyle}
           </span>
         </div>
       </div>

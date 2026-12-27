@@ -17,7 +17,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 const args: Record<string, string> = {};
 for (const arg of process.argv.slice(2)) {
@@ -129,6 +129,10 @@ for (const job of manifest.jobs) {
   if (!mp4) {
     console.warn(`skip ${job.key}: no render under ${artifacts}`);
     continue;
+  }
+  const expectedFile = job.kind === "long" ? `final-${job.key}.mp4` : `${job.key}.mp4`;
+  if (basename(mp4) !== expectedFile) {
+    throw new Error(`artifact mismatch for ${job.key}: expected ${expectedFile}, found ${basename(mp4)}`);
   }
   const seconds = durationOf(mp4);
   // Scheduled posts keep the manifest time; --immediate publishes now.

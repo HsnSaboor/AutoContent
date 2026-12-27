@@ -149,6 +149,7 @@ const props = {
   surahTitle: `Surah ${meta.transliteration}`,
   reference: `${meta.transliteration} ${surah}:${from}${to !== from ? `-${to}` : ""}`,
   reciterName: String(reciter.name),
+  reciterStyle: String(reciter.style ?? "Murattal"),
   reciterAvatarUrl: reciter.image ? `reciters/${String(reciter.image).split("/").pop()}` : "",
   translationName: String(translation.name),
   languageId: languageRow?.id ?? "en",
