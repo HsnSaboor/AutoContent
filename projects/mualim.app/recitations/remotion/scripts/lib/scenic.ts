@@ -23,7 +23,7 @@ const RAW_CACHE_DIR = join(CACHE, "scenic/raw");
 const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
 const SEGMENT_SEC = 8;
-const FADE_SEC = 0.7;
+const FADE_SEC = 1.1;
 const MAX_UNIQUE_CLIPS = 24;
 const DOWNLOAD_TIMEOUT_MS = 30_000;
 
@@ -454,7 +454,7 @@ function stitchClips(
     const offset = Math.max(0, runningDuration - fade);
     const outLabel = i === segments.length - 1 ? "vout" : `x${i}`;
     filters.push(
-      `[${prevLabel}][v${i}]xfade=transition=fade:duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[${outLabel}]`,
+      `[${prevLabel}][v${i}]xfade=transition=dissolve:duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[${outLabel}]`,
     );
     prevLabel = outLabel;
     runningDuration = offset + seg.segDuration;

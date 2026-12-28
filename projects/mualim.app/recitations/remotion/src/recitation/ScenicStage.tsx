@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BlackStage } from "./ParticleStage";
 
 export const ScenicStage: React.FC<{
@@ -8,6 +8,9 @@ export const ScenicStage: React.FC<{
   particles?: number;
   children?: React.ReactNode;
 }> = ({ bgVideo, scrim = 0.54, particles = 90, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
   if (!bgVideo) {
     return <BlackStage particles={particles}>{children}</BlackStage>;
   }
@@ -15,9 +18,11 @@ export const ScenicStage: React.FC<{
   // Enforce a contrast floor so white/gold/emerald typography stays readable
   // even over bright snow, sunlit skies, or window highlights.
   const veil = Math.min(0.82, Math.max(0.5, scrim));
+  // Subtle cinematic breathing drift so static scenic shots feel alive.
+  const driftScale = 1.015 + Math.sin((frame / (fps * 14)) * Math.PI * 2) * 0.015;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+    <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
       <OffthreadVideo
         src={staticFile(bgVideo)}
         muted
@@ -25,6 +30,7 @@ export const ScenicStage: React.FC<{
           width: "100%",
           height: "100%",
           objectFit: "cover",
+          transform: `scale(${driftScale.toFixed(4)})`,
         }}
       />
       {/* Uniform dark atmospheric veil for overall text contrast */}

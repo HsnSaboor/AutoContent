@@ -90,6 +90,54 @@ if (transPack) {
   }
 }
 
+/**
+ * Detect excess leading/trailing dead silence (< -42dB) in a verse audio file.
+ * Returns { trimStartSec, trimEndSec } keeping a 60ms natural breath cushion.
+ */
+function detectAudioBounds(audioPath: string, totalDur: number): { trimStart: number; trimEnd: number } {
+  const CUSHION = 0.06;
+  const MIN_TRIM = 0.18;
+  const proc = Bun.spawnSync([
+    "ffmpeg",
+    "-i",
+    audioPath,
+    "-af",
+    "silencedetect=noise=-42dB:d=0.12",
+    "-f",
+    "null",
+    "-",
+  ]);
+  const log = proc.stderr.toString();
+  let trimStart = 0;
+  let trimEnd = totalDur;
+
+  // Leading silence: silence_start near 0 (< 0.05s)
+  const leadMatch = log.match(/silence_start:\s*([0-9.]+)\s*\n[^\n]*silence_end:\s*([0-9.]+)/);
+  if (leadMatch) {
+    const s = Number(leadMatch[1]);
+    const e = Number(leadMatch[2]);
+    if (s <= 0.05 && e > MIN_TRIM) {
+      trimStart = Math.max(0, e - CUSHION);
+    }
+  }
+
+  // Trailing silence: last silence_start with no end or end near totalDur
+  const starts = [...log.matchAll(/silence_start:\s*([0-9.]+)/g)].map((m) => Number(m[1]));
+  const ends = [...log.matchAll(/silence_end:\s*([0-9.]+)/g)].map((m) => Number(m[1]));
+  if (starts.length > 0) {
+    const lastStart = starts[starts.length - 1]!;
+    const lastEnd = ends.length >= starts.length ? ends[starts.length - 1]! : totalDur;
+    if (lastEnd >= totalDur - 0.08 && totalDur - lastStart > MIN_TRIM) {
+      trimEnd = Math.min(totalDur, lastStart + CUSHION);
+    }
+  }
+
+  if (trimEnd - trimStart < 0.4) {
+    return { trimStart: 0, trimEnd: totalDur };
+  }
+  return { trimStart, trimEnd };
+}
+
 const verses: Array<Record<string, unknown>> = [];
 for (let ayah = from; ayah <= to; ayah++) {
   const verseKey = `${surah}:${ayah}`;
@@ -102,12 +150,30 @@ for (let ayah = from; ayah <= to; ayah++) {
   const audioPath = join(CACHE, rel);
   await download(`https://cdn.mualim.app/${rel}`, audioPath);
 
+  const rawDur = probe(audioPath);
+  const { trimStart, trimEnd } = detectAudioBounds(audioPath, rawDur);
+  let recitationAudio = `cache/${rel}`;
+  let recitationDurationSec = round(rawDur);
+  let offsetMs = 0;
+
+  if (trimStart > 0.05 || rawDur - trimEnd > 0.05) {
+    const trimmedDest = join(clipDir, `r${aaa(ayah)}.opus`);
+    const trimmedDur = cut(audioPath, trimmedDest, trimStart, trimEnd - trimStart);
+    recitationAudio = `cache/clips/${key}/r${aaa(ayah)}.opus`;
+    recitationDurationSec = round(trimmedDur);
+    offsetMs = Math.round(trimStart * 1000);
+  }
+
   const verse: Record<string, unknown> = {
     ayah,
     arabicWords: segs.map((s) => s.text),
-    words: segs.map((s) => ({ w: s.w, start: s.start, end: s.end })),
-    recitationAudio: `cache/${rel}`,
-    recitationDurationSec: round(probe(audioPath)),
+    words: segs.map((s) => ({
+      w: s.w,
+      start: Math.max(0, s.start - offsetMs),
+      end: Math.max(0, s.end - offsetMs),
+    })),
+    recitationAudio,
+    recitationDurationSec,
     translationText: texts[verseKey] ?? "",
   };
 
@@ -145,10 +211,10 @@ for (let ayah = from; ayah <= to; ayah++) {
 
 // ---- Scenic background ----------------------------------------------------
 const FPS = 30;
-const INTRO = 45;
-const TAIL = 18;
-const TRANS_GAP = 12;
-const OUTRO = 30;
+const INTRO = 12;
+const TAIL = 4;
+const TRANS_GAP = 6;
+const OUTRO = 12;
 const END_CARD = 120;
 const totalFrames =
   INTRO +

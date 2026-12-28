@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { languageById } from "./recitationData";
 import { activeWord } from "./ParticleStage";
 import { ScenicStage } from "./ScenicStage";
@@ -48,10 +48,10 @@ export type ClipProps = {
 };
 
 const FPS = 30;
-const INTRO = 45;
-const TAIL = 18;
-const TRANS_GAP = 12;
-const OUTRO = 30;
+const INTRO = 12;
+const TAIL = 4;
+const TRANS_GAP = 6;
+const OUTRO = 12;
 
 const recFrames = (v: ClipVerse) => Math.round(v.recitationDurationSec * FPS);
 const transFrames = (v: ClipVerse) => Math.round((v.translationDurationSec ?? 0) * FPS);
@@ -106,7 +106,15 @@ const VerseBody: React.FC<{
   const activeGloss = inTranslation
     ? windows.reduce((best, w, i) => (elapsed >= w.start ? i : best), -1)
     : -1;
-  const enter = spring({ frame, fps, config: { damping: 20 }, durationInFrames: 24 });
+  const blockFrames = verseBlock(verse);
+  const enter = spring({ frame, fps, config: { damping: 20, stiffness: 170, mass: 0.7 }, durationInFrames: 16 });
+  const exit = interpolate(frame, [Math.max(16, blockFrames - 8), blockFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const verseOpacity = enter * exit;
+  const verseY = interpolate(enter, [0, 1], [16, 0]) + interpolate(exit, [1, 0], [0, -10]);
+  const verseScale = interpolate(enter, [0, 1], [0.985, 1]);
   const words = verse.translationText.split(/\s+/).filter(Boolean);
 
   // One line at a time: 5 words on 9:16, 10 on 16:9, for Arabic and translation.
@@ -168,7 +176,8 @@ const VerseBody: React.FC<{
         // grows from one line to two.
         justifyContent: "flex-start",
         paddingTop: availH * (vertical ? 0.16 : 0.12),
-        opacity: enter,
+        opacity: verseOpacity,
+        transform: `translateY(${verseY}px) scale(${verseScale})`,
       }}
     >
       <div
@@ -245,6 +254,11 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
       ? [Math.max(INTRO + 45, Math.round(total * 0.52))]
       : [];
 
+  const stageOpacity = interpolate(frame, [total, total + OUTRO], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   return (
     <ScenicStage
       bgVideo={props.bgVideo}
@@ -260,7 +274,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          opacity: frame >= total + OUTRO ? 0 : 1,
+          opacity: stageOpacity,
         }}
       >
         <Header
@@ -330,16 +344,38 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
         </div>
       </div>
       <BottomRail progress={frame / total} />
-      {props.verses.map((verse, i) => (
-        <Sequence key={`a-${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)}>
-          <Audio src={staticFile(verse.recitationAudio)} />
-          {verse.translationAudio ? (
-            <Sequence from={recFrames(verse) + TRANS_GAP}>
-              <Audio src={staticFile(verse.translationAudio)} />
-            </Sequence>
-          ) : null}
-        </Sequence>
-      ))}
+      {props.verses.map((verse, i) => {
+        const rFrames = recFrames(verse);
+        const tFrames = verse.translationAudio ? transFrames(verse) : 0;
+        return (
+          <Sequence key={`a-${verse.ayah}-${i}`} from={starts[i]} durationInFrames={verseBlock(verse)}>
+            <Audio
+              src={staticFile(verse.recitationAudio)}
+              volume={(f) =>
+                interpolate(f, [0, 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) *
+                interpolate(f, [Math.max(2, rFrames - 3), Math.max(3, rFrames)], [1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              }
+            />
+            {verse.translationAudio ? (
+              <Sequence from={rFrames + TRANS_GAP}>
+                <Audio
+                  src={staticFile(verse.translationAudio)}
+                  volume={(f) =>
+                    interpolate(f, [0, 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) *
+                    interpolate(f, [Math.max(2, tFrames - 3), Math.max(3, tFrames)], [1, 0], {
+                      extrapolateLeft: "clamp",
+                      extrapolateRight: "clamp",
+                    })
+                  }
+                />
+              </Sequence>
+            ) : null}
+          </Sequence>
+        );
+      })}
       <Sequence from={total + OUTRO} durationInFrames={END_CARD}>
         <EndCard />
       </Sequence>
