@@ -16,7 +16,8 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { APP, CACHE, CATALOG, env } from "./quran";
@@ -25,7 +26,7 @@ const SCENIC_DIR = join(CATALOG, "scenic");
 const RAW_CACHE_DIR = join(CACHE, "scenic/raw");
 const HISTORY_PATH = join(APP, "recitations/state/scenic-history.json");
 
-const CHOOSER_VERSION = 2;
+const CHOOSER_VERSION = 3;
 const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
 const FADE_SEC = 1.1;
@@ -34,6 +35,17 @@ const MAX_UNIQUE_CLIPS = 96;
 const STITCH_BATCH_SIZE = 16;
 const HISTORY_MAX_ENTRIES = 250;
 const DOWNLOAD_TIMEOUT_MS = 30_000;
+
+/**
+ * NASA broadcast / news / talking-head / title-slate IDs that routinely carry
+ * burned-in text ("NASA Direct presents", "This Week @NASA", "What's Up", lower-thirds).
+ */
+const NASA_BROADCAST_BLOCKLIST =
+  /(this\s*week|whats[\s_-]*up|rptrpkg|highlights|webcast|briefing|interview|press|podcast|contributors|nsl\b|nslep|episode|ep\d+|football|nasa\s*direct|^ksc[_-]|^vafb[_-]|^nhq[_-]|^maf[_-]|^afrc[_-]|^msfc[_-]|^arc-|trailer|promo|recap|overview|q&a|qa_|panel|lecture|talk|speech|message|announcement|rollout|launch_replay|fixture|testing)/i;
+
+/** Pure visual space / scientific visualization NASA keywords to prefer. */
+const NASA_PURE_VISUAL_BOOST =
+  /(animation|b[_-]?roll|timelapse|supernova|nebula|galaxy|milky|starlight|aurora|eclipse|earth|iss|orbit|solar|sun|moon|lunar|jupiter|saturn|mars|cosmos|space|flythrough|visualization|sim)/i;
 
 export type ThemeDef = {
   id: string;
@@ -459,6 +471,9 @@ export function rankCandidatesForChapter(
     if (excludedIds.has(clip.id)) continue;
 
     const isNasa = clip.source === "nasa";
+    // Skip NASA broadcast/news/press/webcast clips that carry burned-in slates & lower-thirds.
+    if (isNasa && NASA_BROADCAST_BLOCKLIST.test(clip.sourceId)) continue;
+
     const hasPrimary = clip.themes.includes(chapter.theme);
     const hasSecondary = !hasPrimary && clip.themes.some((t) => secondarySet.has(t));
     const hasCategory =
@@ -491,9 +506,10 @@ export function rankCandidatesForChapter(
     // 4. Orientation: zero penalty for NASA; soft +20 for native non-NASA.
     const orientScore = isNasa ? 0 : clip.orientation === aspect ? 20 : 0;
 
-    // 5. Duration fit: prefer 8-25s clips so cuts feel unhurried without micro-loops.
+    // 5. Duration fit + pure visual NASA boost.
     const dur = Number(clip.duration ?? 0);
     const durScore = dur >= 8 && dur <= 25 ? 15 : dur >= 5 && dur <= 60 ? 8 : dur > 0 && dur < 5 ? -10 : 0;
+    const nasaVisualBoost = isNasa && NASA_PURE_VISUAL_BOOST.test(clip.sourceId) ? 35 : 0;
 
     // 6. Deterministic tie-breaker for variety across surahs/ranges.
     const tieBreak = hashUnit(seed, clip.id) * 12;
@@ -501,7 +517,7 @@ export function rankCandidatesForChapter(
     scored.push({
       clip,
       tier,
-      score: recencyScore + purityScore + resScore + orientScore + durScore + tieBreak,
+      score: recencyScore + purityScore + resScore + orientScore + durScore + nasaVisualBoost + tieBreak,
     });
   }
 
@@ -637,8 +653,226 @@ async function downloadRawClip(clip: ClipRecord): Promise<{ file: string; durati
   return null;
 }
 
+// ---- Zero-Text / Slate Verification Guard ----------------------------------
+let tesseractAvailable: boolean | null = null;
+function hasTesseract(): boolean {
+  if (tesseractAvailable !== null) return tesseractAvailable;
+  try {
+    execFileSync("tesseract", ["--version"], { stdio: ["ignore", "pipe", "pipe"] });
+    tesseractAvailable = true;
+  } catch {
+    tesseractAvailable = false;
+  }
+  return tesseractAvailable;
+}
+
+/**
+ * Inspect 3 frames (start+0.5s, mid, end-0.5s) of the exact cropped output
+ * window [trimStart, trimStart + segDuration].
+ * Rejects any window containing burned-in text, title slates, lower-thirds,
+ * watermarks, or completely black blank frames.
+ */
+function verifyWindowHasNoText(
+  file: string,
+  trimStart: number,
+  segDuration: number,
+  width: number,
+  height: number,
+): { clean: boolean; reason?: string } {
+  const workDir = join(
+    tmpdir(),
+    `scenic-ocr-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  );
+  mkdirSync(workDir, { recursive: true });
+  try {
+    const sampleOffsets = [
+      trimStart + Math.min(0.6, segDuration * 0.15),
+      trimStart + segDuration * 0.5,
+      trimStart + Math.max(0.6, segDuration - 0.6),
+    ];
+
+    const checkW = width < height ? 450 : 640;
+    const checkH = Math.round((checkW * height) / width);
+    const vfCrop = `scale=${checkW}:${checkH}:force_original_aspect_ratio=increase,crop=${checkW}:${checkH},setsar=1`;
+    const useOcr = hasTesseract();
+
+    for (let idx = 0; idx < sampleOffsets.length; idx++) {
+      const ts = sampleOffsets[idx]!;
+      const framePath = join(workDir, `f${idx}.png`);
+      const boostPath = join(workDir, `b${idx}.png`);
+
+      try {
+        execFileSync(
+          "ffmpeg",
+          [
+            "-y",
+            "-v",
+            "error",
+            "-ss",
+            ts.toFixed(3),
+            "-i",
+            file,
+            "-frames:v",
+            "1",
+            "-vf",
+            vfCrop,
+            framePath,
+          ],
+          { stdio: ["ignore", "pipe", "pipe"] },
+        );
+      } catch {
+        return { clean: false, reason: "frame-extract-failed" };
+      }
+
+      if (!existsSync(framePath)) return { clean: false, reason: "missing-frame" };
+
+      // 1. Blank/black slate guard: check average luma via ffmpeg signalstats.
+      try {
+        const statsOut = execFileSync(
+          "ffprobe",
+          [
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            `movie=${framePath.replace(/:/g, "\\:")},signalstats`,
+            "-show_entries",
+            "frame_tags=lavfi.signalstats.YAVG,lavfi.signalstats.YMAX",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+          ],
+          { stdio: ["ignore", "pipe", "pipe"] },
+        )
+          .toString()
+          .trim()
+          .split("\n");
+        const yAvg = Number(statsOut[0] ?? "50");
+        const yMax = Number(statsOut[1] ?? "200");
+        if (Number.isFinite(yAvg) && Number.isFinite(yMax) && yAvg < 12 && yMax < 45) {
+          return { clean: false, reason: `black-slate(YAVG=${yAvg.toFixed(1)})` };
+        }
+      } catch {
+        // Non-fatal if signalstats probe fails
+      }
+
+      if (!useOcr) continue;
+
+      // 2. High-contrast grayscale pass so even faint dark-gray slates/watermarks are caught.
+      try {
+        execFileSync(
+          "ffmpeg",
+          [
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            framePath,
+            "-vf",
+            "format=gray,eq=contrast=1.65:brightness=0.06",
+            boostPath,
+          ],
+          { stdio: ["ignore", "pipe", "pipe"] },
+        );
+      } catch {
+        // Fallback to raw framePath
+      }
+
+      for (const target of existsSync(boostPath) ? [framePath, boostPath] : [framePath]) {
+        try {
+          const tsv = execFileSync("tesseract", [target, "stdout", "--psm", "11", "tsv"], {
+            stdio: ["ignore", "pipe", "ignore"],
+            timeout: 8000,
+          }).toString();
+
+          let confidentWords = 0;
+          let confidentChars = 0;
+          for (const line of tsv.split("\n").slice(1)) {
+            const cols = line.split("\t");
+            if (cols.length < 12) continue;
+            const conf = Number(cols[10]);
+            const text = (cols[11] ?? "").trim();
+            if (!Number.isFinite(conf) || conf < 58 || !text) continue;
+            const cleanAlpha = text.replace(/[^A-Za-z0-9]/g, "");
+            if (/[A-Za-z]{3,}/.test(cleanAlpha) || /^\d{4}$/.test(cleanAlpha)) {
+              confidentWords++;
+              confidentChars += cleanAlpha.length;
+              if (confidentWords >= 1 && cleanAlpha.length >= 4 && conf >= 68) {
+                return { clean: false, reason: `ocr-text("${cleanAlpha}",conf=${Math.round(conf)})` };
+              }
+              if (confidentWords >= 2 || confidentChars >= 6) {
+                return { clean: false, reason: `ocr-text("${cleanAlpha}",words=${confidentWords})` };
+              }
+            }
+          }
+        } catch {
+          // Non-fatal tesseract timeout
+        }
+      }
+    }
+
+    return { clean: true };
+  } finally {
+    try {
+      rmSync(workDir, { recursive: true, force: true });
+    } catch {
+      // ignore
+    }
+  }
+}
+
+/**
+ * Find a verified text-free [trimStart, trimStart + segDuration] window inside a
+ * downloaded clip. For NASA and long clips (>20s), always seeks into the middle
+ * (skipping intro slates and outro credits). Returns null if no clean window exists.
+ */
+function findCleanWindow(
+  file: string,
+  clip: ClipRecord,
+  clipDuration: number,
+  segDuration: number,
+  width: number,
+  height: number,
+): number | null {
+  const maxStart = Math.max(0, clipDuration - segDuration - 0.15);
+  const isNasa = clip.source === "nasa";
+  const candidates: number[] = [];
+
+  if (isNasa || clipDuration > 22) {
+    // Skip intro slates (first >= 8s or 22%) and outro credits (last >= 5s or 15%).
+    const safeMin = Math.min(maxStart, Math.max(isNasa ? 8 : 3, clipDuration * 0.22));
+    const safeMax = Math.max(safeMin, Math.min(maxStart, clipDuration * 0.72));
+    const span = Math.max(0, safeMax - safeMin);
+    candidates.push(
+      safeMin + span * 0.25,
+      safeMin + span * 0.6,
+      safeMin + span * 0.9,
+    );
+  } else {
+    candidates.push(0);
+    if (maxStart >= 3) candidates.push(maxStart * 0.45);
+    if (maxStart >= 6) candidates.push(maxStart * 0.8);
+  }
+
+  // Deduplicate candidate offsets within 1.5s of each other
+  const uniqueStarts: number[] = [];
+  for (const s of candidates) {
+    const clamped = Math.max(0, Math.min(maxStart, s));
+    if (!uniqueStarts.some((u) => Math.abs(u - clamped) < 1.5)) {
+      uniqueStarts.push(clamped);
+    }
+  }
+
+  for (const start of uniqueStarts) {
+    const check = verifyWindowHasNoText(file, start, segDuration, width, height);
+    if (check.clean) return start;
+    console.error(`[scenic] skipped ${clip.id} @${start.toFixed(1)}s: ${check.reason}`);
+  }
+  return null;
+}
+
 function stitchBatch(
-  segments: Array<{ file: string; segDuration: number }>,
+  segments: Array<{ file: string; trimStart: number; segDuration: number }>,
   width: number,
   height: number,
   outPath: string,
@@ -652,6 +886,9 @@ function stitchBatch(
     const args = ["-y", "-v", "error"];
     if (only.segDuration < dur) {
       args.push("-stream_loop", "-1");
+    }
+    if (only.trimStart > 0.05) {
+      args.push("-ss", only.trimStart.toFixed(3));
     }
     args.push(
       "-i",
@@ -681,6 +918,9 @@ function stitchBatch(
   const filters: string[] = [];
   for (let i = 0; i < segments.length; i++) {
     const seg = segments[i]!;
+    if (seg.trimStart > 0.05) {
+      inputs.push("-ss", seg.trimStart.toFixed(3));
+    }
     inputs.push("-i", seg.file);
     filters.push(
       `[${i}:v]${vfNorm},trim=duration=${seg.segDuration.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`,
@@ -771,7 +1011,7 @@ function stitchBatch(
 }
 
 function stitchClips(
-  segments: Array<{ file: string; segDuration: number }>,
+  segments: Array<{ file: string; trimStart: number; segDuration: number }>,
   width: number,
   height: number,
   targetDurationSec: number,
@@ -783,13 +1023,13 @@ function stitchClips(
   }
 
   // Chunked stitching for long videos (>16 unique clips) to keep FFmpeg memory low.
-  const chunkFiles: Array<{ file: string; segDuration: number }> = [];
+  const chunkFiles: Array<{ file: string; trimStart: number; segDuration: number }> = [];
   try {
     for (let i = 0; i < segments.length; i += STITCH_BATCH_SIZE) {
       const batch = segments.slice(i, i + STITCH_BATCH_SIZE);
       const chunkPath = `${outPath}.chunk-${chunkFiles.length}.mp4`;
       const chunkDur = stitchBatch(batch, width, height, chunkPath);
-      chunkFiles.push({ file: chunkPath, segDuration: chunkDur });
+      chunkFiles.push({ file: chunkPath, trimStart: 0, segDuration: chunkDur });
     }
     stitchBatch(chunkFiles, width, height, outPath, targetDurationSec);
   } finally {
@@ -869,10 +1109,13 @@ export async function buildScenicBackground(opts: {
   );
   const recentHistory = loadRecentHistory();
 
+  const width = opts.aspect === "9x16" ? 1080 : 1920;
+  const height = opts.aspect === "9x16" ? 1920 : 1080;
+
   // Strict zero-repeat across all chapters within a single video.
   const usedClipIds = new Set<string>();
   const usedSourceKeys = new Set<string>();
-  const selected: Array<{ clip: ClipRecord; file: string; segDuration: number }> = [];
+  const selected: Array<{ clip: ClipRecord; file: string; trimStart: number; segDuration: number }> = [];
   const chapterSummary: Array<{ from: number; to: number; theme: string; clips: number; nasa: number }> = [];
 
   for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
@@ -890,9 +1133,9 @@ export async function buildScenicBackground(opts: {
       recentHistory,
     );
 
-    const chapterClips: Array<{ clip: ClipRecord; file: string; segDuration: number }> = [];
+    const chapterClips: Array<{ clip: ClipRecord; file: string; trimStart: number; segDuration: number }> = [];
     let covered = 0;
-    const maxAttempts = Math.min(candidates.length, Math.max(remainingBudget * 4, 32));
+    const maxAttempts = Math.min(candidates.length, Math.max(remainingBudget * 5, 40));
 
     for (let i = 0; i < maxAttempts && covered < neededChapterDur - 0.15; i++) {
       if (selected.length + chapterClips.length >= MAX_UNIQUE_CLIPS) break;
@@ -903,24 +1146,34 @@ export async function buildScenicBackground(opts: {
       const downloaded = await downloadRawClip(candidate);
       if (!downloaded) continue;
 
-      // Pick a natural segment duration around TARGET_SEG_SEC (7.2–9.4s), clamped to clip length
+      // Pick a natural segment duration around 7.2-9.4s, clamped to clip length
       // and remaining chapter duration so chapter boundaries stay tightly synced to ayahs.
       const remaining = neededChapterDur - covered;
       const jitter = hashUnit(`${opts.key}:dur`, candidate.id) * 2.2;
       const naturalSeg = 7.2 + jitter;
-      const maxUsable = Math.max(MIN_SEG_SEC, downloaded.duration - 0.1);
+      const maxUsable = Math.max(MIN_SEG_SEC, downloaded.duration - 0.2);
       let segDuration: number;
 
       if (remaining <= naturalSeg + FADE_SEC + 1.8 && maxUsable >= remaining) {
-        // Finish this chapter cleanly in one shot instead of leaving a tiny 1–2s tail clip.
         segDuration = Math.min(maxUsable, remaining + (chapterClips.length > 0 ? FADE_SEC : 0));
       } else {
         segDuration = Math.min(naturalSeg, maxUsable);
       }
 
+      // Verify the exact clipped window [trimStart, trimStart + segDuration] has ZERO burned-in text or blank slates.
+      const trimStart = findCleanWindow(
+        downloaded.file,
+        candidate,
+        downloaded.duration,
+        segDuration,
+        width,
+        height,
+      );
+      if (trimStart === null) continue;
+
       usedClipIds.add(candidate.id);
       usedSourceKeys.add(sourceKey);
-      chapterClips.push({ clip: candidate, file: downloaded.file, segDuration });
+      chapterClips.push({ clip: candidate, file: downloaded.file, trimStart, segDuration });
 
       const effectiveAdd = chapterClips.length === 1 ? segDuration : Math.max(0.5, segDuration - FADE_SEC);
       covered += effectiveAdd;
@@ -942,12 +1195,10 @@ export async function buildScenicBackground(opts: {
   }
 
   mkdirSync(clipDir, { recursive: true });
-  const width = opts.aspect === "9x16" ? 1080 : 1920;
-  const height = opts.aspect === "9x16" ? 1920 : 1080;
 
   try {
     stitchClips(
-      selected.map((s) => ({ file: s.file, segDuration: s.segDuration })),
+      selected.map((s) => ({ file: s.file, trimStart: s.trimStart, segDuration: s.segDuration })),
       width,
       height,
       targetDurationSec,
