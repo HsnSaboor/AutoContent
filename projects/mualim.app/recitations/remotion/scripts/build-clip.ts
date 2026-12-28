@@ -27,7 +27,7 @@ import {
   translationVerses,
   type Seg,
 } from "./lib/quran";
-import { buildScenicBackground } from "./lib/scenic";
+import { buildScenicBackground, type AyahTiming } from "./lib/scenic";
 
 const args: Record<string, string> = {};
 for (const arg of process.argv.slice(2)) {
@@ -200,8 +200,8 @@ for (let ayah = from; ayah <= to; ayah++) {
     verse.translationDurationSec = round(duration);
     verse.translationTimings = transPack.verses[verseKey]!.map((s) => ({
       w: s.w,
-      start: Math.max(0, Math.min(duration, round((s.start - span.first) / 1000))),
-      end: Math.max(0, Math.min(duration, round((s.end - span.first) / 1000))),
+      start: Math.max(0, Math.min(duration, round((s.start - cutStart) / 1000))),
+      end: Math.max(0, Math.min(duration, round((s.end - cutStart) / 1000))),
     }));
   } else if (audioMode === "audio") {
     console.warn(`no translation audio for ${verseKey} (${translationSlug})`);
@@ -216,17 +216,22 @@ const TAIL = 4;
 const TRANS_GAP = 6;
 const OUTRO = 12;
 const END_CARD = 120;
-const totalFrames =
-  INTRO +
-  verses.reduce((sum, v) => {
-    const rec = Math.round(Number(v.recitationDurationSec ?? 0) * FPS);
-    const trans = v.translationAudio
-      ? TRANS_GAP + Math.round(Number(v.translationDurationSec ?? 0) * FPS)
-      : 0;
-    return sum + rec + trans + TAIL;
-  }, 0) +
-  OUTRO +
-  END_CARD;
+let cursorFrames = INTRO;
+const ayahTimings: AyahTiming[] = [];
+for (const v of verses) {
+  const rec = Math.round(Number(v.recitationDurationSec ?? 0) * FPS);
+  const trans = v.translationAudio
+    ? TRANS_GAP + Math.round(Number(v.translationDurationSec ?? 0) * FPS)
+    : 0;
+  const blockFrames = rec + trans + TAIL;
+  ayahTimings.push({
+    ayah: Number(v.ayah),
+    startSec: cursorFrames / FPS,
+    endSec: (cursorFrames + blockFrames) / FPS,
+  });
+  cursorFrames += blockFrames;
+}
+const totalFrames = cursorFrames + OUTRO + END_CARD;
 const totalDurationSec = totalFrames / FPS;
 
 let scenic: Awaited<ReturnType<typeof buildScenicBackground>> = null;
@@ -239,6 +244,7 @@ if (background === "scenic") {
       to,
       aspect,
       durationSec: totalDurationSec,
+      ayahTimings,
     });
   } catch (err) {
     console.warn(`[scenic] failed to build background (${String(err)}); falling back to black stage`);

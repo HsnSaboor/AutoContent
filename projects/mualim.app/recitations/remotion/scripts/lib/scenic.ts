@@ -6,25 +6,33 @@
  *  - quran-topics.json
  *  - clips.jsonl (or clips.jsonl.gz)
  *
- * Selects a deterministic, non-repeating sequence of clips matching the ayah
- * range's themes, downloads & verifies them into `public/cache/scenic/raw/`,
- * and stitches a crossfaded background reel at `public/cache/clips/<key>/bg-<aspect>.mp4`.
+ * S-Tier Chooser (v2):
+ *  - Ayah-synchronized per-topic visual chapters driven by `quran-topics.json`
+ *  - Strict direct-theme tiering with tag-purity scoring (1/themes.length)
+ *  - Strong NASA priority (up to 100% NASA on matching themes, zero 16:9->9:16 penalty)
+ *  - Allows >= 720p clips with soft quality preference for 1080p/1440p/4K
+ *  - Strict zero-repeat internally per video + cross-video history ring buffer
+ *  - Chunked FFmpeg xfade stitching so long videos never OOM or loop early
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { CACHE, CATALOG, env } from "./quran";
+import { APP, CACHE, CATALOG, env } from "./quran";
 
 const SCENIC_DIR = join(CATALOG, "scenic");
 const RAW_CACHE_DIR = join(CACHE, "scenic/raw");
+const HISTORY_PATH = join(APP, "recitations/state/scenic-history.json");
 
+const CHOOSER_VERSION = 2;
 const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
-const SEGMENT_SEC = 8;
 const FADE_SEC = 1.1;
-const MAX_UNIQUE_CLIPS = 24;
+const MIN_SEG_SEC = 2.4;
+const MAX_UNIQUE_CLIPS = 96;
+const STITCH_BATCH_SIZE = 16;
+const HISTORY_MAX_ENTRIES = 250;
 const DOWNLOAD_TIMEOUT_MS = 30_000;
 
 export type ThemeDef = {
@@ -56,6 +64,24 @@ export type ClipRecord = {
   license: string;
 };
 
+export type AyahTiming = {
+  ayah: number;
+  startSec: number;
+  endSec: number;
+};
+
+export type VisualChapter = {
+  from: number;
+  to: number;
+  theme: string;
+  secondary: string[];
+  topic: string;
+  scrim: number;
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+};
+
 export type ResolvedThemes = {
   primaryTheme: string;
   themes: string[];
@@ -68,6 +94,7 @@ export type ScenicBackgroundResult = {
   theme: string;
   scrim: number;
   clipsUsed: string[];
+  chapters?: Array<{ from: number; to: number; theme: string; clips: number; nasa: number }>;
 };
 
 let themesCache: Map<string, ThemeDef> | null = null;
@@ -111,7 +138,7 @@ function loadTopics(): Record<string, TopicRange[]> | null {
   return topicsCache;
 }
 
-function loadClips(): ClipRecord[] | null {
+export function loadClips(): ClipRecord[] | null {
   if (clipsCache !== undefined) return clipsCache;
   const jsonlPath = join(SCENIC_DIR, "clips.jsonl");
   const gzPath = join(SCENIC_DIR, "clips.jsonl.gz");
@@ -149,6 +176,50 @@ function loadClips(): ClipRecord[] | null {
   return clips;
 }
 
+// ---- Cross-video history ring buffer ---------------------------------------
+type ScenicHistoryFile = {
+  maxEntries: number;
+  recent: string[];
+};
+
+function loadRecentHistory(): string[] {
+  if (!existsSync(HISTORY_PATH)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(HISTORY_PATH, "utf8")) as Partial<ScenicHistoryFile>;
+    if (Array.isArray(parsed.recent)) {
+      return parsed.recent.filter((x): x is string => typeof x === "string" && x.length > 0);
+    }
+  } catch {
+    // Ignore corrupt history
+  }
+  return [];
+}
+
+function recordRecentHistory(newClipIds: string[]): void {
+  if (!newClipIds.length) return;
+  try {
+    const prev = loadRecentHistory();
+    const merged: string[] = [];
+    const seen = new Set<string>();
+    for (const id of [...newClipIds, ...prev]) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        merged.push(id);
+      }
+      if (merged.length >= HISTORY_MAX_ENTRIES) break;
+    }
+    const dir = join(APP, "recitations/state");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      HISTORY_PATH,
+      `${JSON.stringify({ maxEntries: HISTORY_MAX_ENTRIES, recent: merged }, null, 2)}\n`,
+    );
+  } catch (err) {
+    console.warn(`[scenic] could not update scenic-history.json: ${String(err)}`);
+  }
+}
+
+// ---- Theme & Chapter Resolution --------------------------------------------
 /**
  * Resolve matching primary/secondary scenic themes and recommended scrim
  * for a given Quran surah and inclusive ayah range [from, to].
@@ -173,7 +244,6 @@ export function resolveThemesForRange(
     };
   }
 
-  // Weight primary themes by number of overlapping ayahs so dominant theme wins.
   const primaryWeights = new Map<string, number>();
   const primaryOrder: string[] = [];
   const secondaryOrder: string[] = [];
@@ -204,8 +274,6 @@ export function resolveThemesForRange(
     if (!themes.includes(id)) themes.push(id);
   }
 
-  // Compute recommended scrim from themes.json (use max of matched primary themes
-  // so brighter footage stays legible, defaulting to primaryTheme's scrim or 0.50).
   const scrimValues = primaryOrder
     .map((id) => themeMap.get(id)?.scrim)
     .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
@@ -221,17 +289,231 @@ export function resolveThemesForRange(
   };
 }
 
-function hashRank(seed: string, item: string): string {
-  return createHash("sha256").update(`${seed}:${item}`).digest("hex");
+/**
+ * Resolve ayah-synchronized visual chapters for [from, to].
+ * Consecutive ayahs sharing the same `quran-topics.json` theme/topic merge into
+ * one chapter whose duration matches their exact combined audio timeline.
+ */
+export function resolveChaptersForRange(
+  surah: number,
+  from: number,
+  to: number,
+  totalDurationSec: number,
+  ayahTimings?: AyahTiming[],
+): VisualChapter[] {
+  const themeMap = loadThemes();
+  const topicsBySurah = loadTopics();
+  const ranges = topicsBySurah?.[String(surah)] ?? [];
+
+  const timingByAyah = new Map<number, AyahTiming>();
+  for (const t of ayahTimings ?? []) {
+    timingByAyah.set(t.ayah, t);
+  }
+
+  const rawChapters: Array<{
+    from: number;
+    to: number;
+    theme: string;
+    secondary: string[];
+    topic: string;
+    scrim: number;
+    ayahs: number[];
+  }> = [];
+
+  for (let ayah = from; ayah <= to; ayah++) {
+    const match = ranges.find((r) => ayah >= r.from && ayah <= r.to);
+    const theme = match?.theme || DEFAULT_THEME;
+    const secondary = (match?.secondary ?? []).filter(Boolean);
+    const topic = match?.topic?.trim() || "";
+    const scrim = themeMap.get(theme)?.scrim ?? DEFAULT_SCRIM;
+
+    const prev = rawChapters[rawChapters.length - 1];
+    if (prev && prev.theme === theme && prev.topic === topic) {
+      prev.to = ayah;
+      prev.ayahs.push(ayah);
+      for (const s of secondary) {
+        if (!prev.secondary.includes(s)) prev.secondary.push(s);
+      }
+    } else {
+      rawChapters.push({
+        from: ayah,
+        to: ayah,
+        theme,
+        secondary: [...secondary],
+        topic,
+        scrim,
+        ayahs: [ayah],
+      });
+    }
+  }
+
+  if (!rawChapters.length) {
+    const fallback = themeMap.get(DEFAULT_THEME);
+    return [
+      {
+        from,
+        to,
+        theme: fallback?.id ?? DEFAULT_THEME,
+        secondary: [],
+        topic: "",
+        scrim: fallback?.scrim ?? DEFAULT_SCRIM,
+        startSec: 0,
+        endSec: totalDurationSec,
+        durationSec: totalDurationSec,
+      },
+    ];
+  }
+
+  const hasAllTimings =
+    ayahTimings &&
+    ayahTimings.length > 0 &&
+    rawChapters.every((ch) => ch.ayahs.some((a) => timingByAyah.has(a)));
+
+  const chapters: VisualChapter[] = [];
+  const totalAyahs = Math.max(1, to - from + 1);
+  let cursor = 0;
+
+  for (let i = 0; i < rawChapters.length; i++) {
+    const ch = rawChapters[i]!;
+    let startSec: number;
+    let endSec: number;
+
+    if (hasAllTimings) {
+      const times = ch.ayahs
+        .map((a) => timingByAyah.get(a))
+        .filter((t): t is AyahTiming => Boolean(t));
+      startSec = i === 0 ? 0 : times[0]!.startSec;
+      endSec =
+        i === rawChapters.length - 1 ? totalDurationSec : times[times.length - 1]!.endSec;
+    } else {
+      startSec = cursor;
+      const share = (ch.ayahs.length / totalAyahs) * totalDurationSec;
+      endSec = i === rawChapters.length - 1 ? totalDurationSec : cursor + share;
+      cursor = endSec;
+    }
+
+    const durationSec = Math.max(MIN_SEG_SEC, endSec - startSec);
+    chapters.push({
+      from: ch.from,
+      to: ch.to,
+      theme: ch.theme,
+      secondary: ch.secondary,
+      topic: ch.topic,
+      scrim: ch.scrim,
+      startSec,
+      endSec: startSec + durationSec,
+      durationSec,
+    });
+  }
+
+  return chapters;
 }
 
-function deterministicSort<T>(items: T[], seed: string, idOf: (item: T) => string): T[] {
-  return [...items]
-    .map((item) => ({ item, rank: hashRank(seed, idOf(item)) }))
-    .sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0))
-    .map((x) => x.item);
+// ---- S-Tier Candidate Ranking ----------------------------------------------
+function hashUnit(seed: string, item: string): number {
+  const hex = createHash("sha256").update(`${seed}:${item}`).digest("hex").slice(0, 8);
+  return parseInt(hex, 16) / 0xffffffff;
 }
 
+/**
+ * Rank all eligible catalog clips for a single visual chapter.
+ *
+ * Strict tier priority (lower tier index wins):
+ *   0: Direct primary theme + NASA (zero 16:9->9:16 penalty; allows up to 100% NASA)
+ *   1: Direct primary theme (all other sources, purity-weighted)
+ *   2: Direct secondary theme + NASA (zero orientation penalty)
+ *   3: Direct secondary theme (all other sources, purity-weighted)
+ *   4: Same-category theme + NASA
+ *   5: Same-category theme (all other sources)
+ *   6: Catalog fallback
+ *
+ * Inside every tier:
+ *   - Unseen clips (not in cross-video history) beat recently used clips (+1000)
+ *   - Direct theme purity (1 / themes.length) strongly beats diluted multi-tag clips (+300 * purity)
+ *   - Resolution >= 720p allowed; soft bonus for 1080p / 1440p / 4K
+ *   - Native orientation soft bonus (+20) for non-NASA only; NASA has 0 orientation penalty
+ *   - Ideal duration fit (8–25s) gets +15
+ */
+export function rankCandidatesForChapter(
+  clips: ClipRecord[],
+  chapter: Pick<VisualChapter, "theme" | "secondary">,
+  aspect: "9x16" | "16x9",
+  seed: string,
+  excludedIds: Set<string>,
+  recentHistory: string[],
+): ClipRecord[] {
+  const themeMap = loadThemes();
+  const primaryCategory = themeMap.get(chapter.theme)?.category ?? "";
+  const secondarySet = new Set(chapter.secondary);
+
+  // Map clip ID -> recency index (0 = most recently used, higher = older).
+  const recencyIndex = new Map<string, number>();
+  for (let i = 0; i < recentHistory.length; i++) {
+    const id = recentHistory[i]!;
+    if (!recencyIndex.has(id)) recencyIndex.set(id, i);
+  }
+
+  const scored: Array<{ clip: ClipRecord; tier: number; score: number }> = [];
+
+  for (const clip of clips) {
+    if (excludedIds.has(clip.id)) continue;
+
+    const isNasa = clip.source === "nasa";
+    const hasPrimary = clip.themes.includes(chapter.theme);
+    const hasSecondary = !hasPrimary && clip.themes.some((t) => secondarySet.has(t));
+    const hasCategory =
+      !hasPrimary &&
+      !hasSecondary &&
+      primaryCategory.length > 0 &&
+      clip.themes.some((t) => themeMap.get(t)?.category === primaryCategory);
+
+    let tier: number;
+    if (hasPrimary && isNasa) tier = 0;
+    else if (hasPrimary) tier = 1;
+    else if (hasSecondary && isNasa) tier = 2;
+    else if (hasSecondary) tier = 3;
+    else if (hasCategory && isNasa) tier = 4;
+    else if (hasCategory) tier = 5;
+    else tier = 6;
+
+    // 1. Cross-video recency: unseen clips strongly beat recently used ones.
+    const histIdx = recencyIndex.get(clip.id);
+    const recencyScore = histIdx === undefined ? 1000 : (histIdx / Math.max(1, recentHistory.length)) * 100;
+
+    // 2. Direct thematic purity: 1-tag clip (+300) >> 2-tag (+150) >> 5-tag (+60).
+    const tagCount = Math.max(1, clip.themes.length);
+    const purityScore = 300 / tagCount;
+
+    // 3. Resolution quality (>= 720p all allowed; prefer higher res softly).
+    const minDim = Math.min(clip.width, clip.height);
+    const resScore = minDim >= 2160 ? 45 : minDim >= 1440 ? 35 : minDim >= 1080 ? 25 : 10;
+
+    // 4. Orientation: zero penalty for NASA; soft +20 for native non-NASA.
+    const orientScore = isNasa ? 0 : clip.orientation === aspect ? 20 : 0;
+
+    // 5. Duration fit: prefer 8-25s clips so cuts feel unhurried without micro-loops.
+    const dur = Number(clip.duration ?? 0);
+    const durScore = dur >= 8 && dur <= 25 ? 15 : dur >= 5 && dur <= 60 ? 8 : dur > 0 && dur < 5 ? -10 : 0;
+
+    // 6. Deterministic tie-breaker for variety across surahs/ranges.
+    const tieBreak = hashUnit(seed, clip.id) * 12;
+
+    scored.push({
+      clip,
+      tier,
+      score: recencyScore + purityScore + resScore + orientScore + durScore + tieBreak,
+    });
+  }
+
+  scored.sort((a, b) => {
+    if (a.tier !== b.tier) return a.tier - b.tier;
+    return b.score - a.score;
+  });
+
+  return scored.map((s) => s.clip);
+}
+
+// ---- Download & FFmpeg Stitching -------------------------------------------
 function safeFilename(id: string, url: string): string {
   const safeId = id.replace(/[^a-zA-Z0-9._-]/g, "_");
   let ext = ".mp4";
@@ -355,65 +637,27 @@ async function downloadRawClip(clip: ClipRecord): Promise<{ file: string; durati
   return null;
 }
 
-function buildCandidates(
-  clips: ClipRecord[],
-  resolved: ResolvedThemes,
-  aspect: "9x16" | "16x9",
-  seed: string,
-): ClipRecord[] {
-  const primarySet = new Set([resolved.primaryTheme]);
-  const themeSet = new Set(resolved.themes);
-
-  const primaryNative: ClipRecord[] = [];
-  const secondaryNative: ClipRecord[] = [];
-  const primaryAlt: ClipRecord[] = [];
-  const secondaryAlt: ClipRecord[] = [];
-  const fallbackNative: ClipRecord[] = [];
-  const fallbackAlt: ClipRecord[] = [];
-
-  for (const clip of clips) {
-    const hasPrimary = clip.themes.some((t) => primarySet.has(t));
-    const hasAny = hasPrimary || clip.themes.some((t) => themeSet.has(t));
-    const native = clip.orientation === aspect;
-
-    if (hasPrimary && native) primaryNative.push(clip);
-    else if (hasAny && native) secondaryNative.push(clip);
-    else if (hasPrimary) primaryAlt.push(clip);
-    else if (hasAny) secondaryAlt.push(clip);
-    else if (native) fallbackNative.push(clip);
-    else fallbackAlt.push(clip);
-  }
-
-  return [
-    ...deterministicSort(primaryNative, `${seed}:pn`, (c) => c.id),
-    ...deterministicSort(secondaryNative, `${seed}:sn`, (c) => c.id),
-    ...deterministicSort(primaryAlt, `${seed}:pa`, (c) => c.id),
-    ...deterministicSort(secondaryAlt, `${seed}:sa`, (c) => c.id),
-    ...deterministicSort(fallbackNative, `${seed}:fn`, (c) => c.id),
-    ...deterministicSort(fallbackAlt, `${seed}:fa`, (c) => c.id),
-  ];
-}
-
-function stitchClips(
+function stitchBatch(
   segments: Array<{ file: string; segDuration: number }>,
   width: number,
   height: number,
-  targetDurationSec: number,
   outPath: string,
-): void {
+  targetDurationSec?: number,
+): number {
   const vfNorm = `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},fps=30,settb=AVTB,format=yuv420p,setsar=1`;
 
   if (segments.length === 1) {
     const only = segments[0]!;
+    const dur = targetDurationSec ?? only.segDuration;
     const args = ["-y", "-v", "error"];
-    if (only.segDuration < targetDurationSec) {
+    if (only.segDuration < dur) {
       args.push("-stream_loop", "-1");
     }
     args.push(
       "-i",
       only.file,
       "-t",
-      targetDurationSec.toFixed(3),
+      dur.toFixed(3),
       "-an",
       "-vf",
       vfNorm,
@@ -430,13 +674,11 @@ function stitchClips(
       outPath,
     );
     execFileSync("ffmpeg", args, { stdio: ["ignore", "pipe", "pipe"] });
-    return;
+    return dur;
   }
 
   const inputs: string[] = [];
   const filters: string[] = [];
-  let runningDuration = 0;
-
   for (let i = 0; i < segments.length; i++) {
     const seg = segments[i]!;
     inputs.push("-i", seg.file);
@@ -446,7 +688,7 @@ function stitchClips(
   }
 
   let prevLabel = "v0";
-  runningDuration = segments[0]!.segDuration;
+  let runningDuration = segments[0]!.segDuration;
 
   for (let i = 1; i < segments.length; i++) {
     const seg = segments[i]!;
@@ -460,7 +702,7 @@ function stitchClips(
     runningDuration = offset + seg.segDuration;
   }
 
-  const needsLoop = runningDuration + 0.25 < targetDurationSec;
+  const needsLoop = targetDurationSec !== undefined && runningDuration + 0.25 < targetDurationSec;
   const stitchTarget = needsLoop ? `${outPath}.reel.mp4` : outPath;
 
   const stitchArgs = [
@@ -484,14 +726,14 @@ function stitchClips(
     "-movflags",
     "+faststart",
   ];
-  if (!needsLoop) {
+  if (targetDurationSec !== undefined && !needsLoop) {
     stitchArgs.push("-t", targetDurationSec.toFixed(3));
   }
   stitchArgs.push(stitchTarget);
 
   execFileSync("ffmpeg", stitchArgs, { stdio: ["ignore", "pipe", "pipe"] });
 
-  if (needsLoop) {
+  if (needsLoop && targetDurationSec !== undefined) {
     try {
       execFileSync(
         "ffmpeg",
@@ -513,10 +755,48 @@ function stitchClips(
         ],
         { stdio: ["ignore", "pipe", "pipe"] },
       );
+      return targetDurationSec;
     } finally {
       if (existsSync(stitchTarget)) {
         try {
           unlinkSync(stitchTarget);
+        } catch {
+          // ignore
+        }
+      }
+    }
+  }
+
+  return targetDurationSec !== undefined ? Math.min(runningDuration, targetDurationSec) : runningDuration;
+}
+
+function stitchClips(
+  segments: Array<{ file: string; segDuration: number }>,
+  width: number,
+  height: number,
+  targetDurationSec: number,
+  outPath: string,
+): void {
+  if (segments.length <= STITCH_BATCH_SIZE) {
+    stitchBatch(segments, width, height, outPath, targetDurationSec);
+    return;
+  }
+
+  // Chunked stitching for long videos (>16 unique clips) to keep FFmpeg memory low.
+  const chunkFiles: Array<{ file: string; segDuration: number }> = [];
+  try {
+    for (let i = 0; i < segments.length; i += STITCH_BATCH_SIZE) {
+      const batch = segments.slice(i, i + STITCH_BATCH_SIZE);
+      const chunkPath = `${outPath}.chunk-${chunkFiles.length}.mp4`;
+      const chunkDur = stitchBatch(batch, width, height, chunkPath);
+      chunkFiles.push({ file: chunkPath, segDuration: chunkDur });
+    }
+    stitchBatch(chunkFiles, width, height, outPath, targetDurationSec);
+  } finally {
+    for (const chunk of chunkFiles) {
+      if (existsSync(chunk.file)) {
+        try {
+          unlinkSync(chunk.file);
         } catch {
           // ignore
         }
@@ -536,6 +816,7 @@ export async function buildScenicBackground(opts: {
   to: number;
   aspect: "9x16" | "16x9";
   durationSec: number;
+  ayahTimings?: AyahTiming[];
 }): Promise<ScenicBackgroundResult | null> {
   const resolved = resolveThemesForRange(opts.surah, opts.from, opts.to);
   const clipDir = join(CACHE, "clips", opts.key);
@@ -544,24 +825,31 @@ export async function buildScenicBackground(opts: {
   const metaPath = join(clipDir, `bg-${opts.aspect}.meta.json`);
   const relPath = `cache/clips/${opts.key}/${outName}`;
 
-  if (existsSync(outPath) && statSync(outPath).size > 10_000) {
-    const existingDur = probeVideoDuration(outPath);
-    if (existingDur && existingDur >= opts.durationSec - 0.5) {
-      let clipsUsed: string[] = [];
-      if (existsSync(metaPath)) {
-        try {
-          const saved = JSON.parse(readFileSync(metaPath, "utf8")) as { clipsUsed?: string[] };
-          if (Array.isArray(saved.clipsUsed)) clipsUsed = saved.clipsUsed;
-        } catch {
-          // ignore
-        }
-      }
-      return {
-        relPath,
-        theme: resolved.primaryTheme,
-        scrim: resolved.scrim,
-        clipsUsed,
+  if (existsSync(outPath) && statSync(outPath).size > 10_000 && existsSync(metaPath)) {
+    try {
+      const saved = JSON.parse(readFileSync(metaPath, "utf8")) as {
+        chooserVersion?: number;
+        theme?: string;
+        scrim?: number;
+        clipsUsed?: string[];
+        chapters?: ScenicBackgroundResult["chapters"];
       };
+      const existingDur = probeVideoDuration(outPath);
+      if (
+        saved.chooserVersion === CHOOSER_VERSION &&
+        existingDur &&
+        existingDur >= opts.durationSec - 0.5
+      ) {
+        return {
+          relPath,
+          theme: saved.theme ?? resolved.primaryTheme,
+          scrim: saved.scrim ?? resolved.scrim,
+          clipsUsed: Array.isArray(saved.clipsUsed) ? saved.clipsUsed : [],
+          chapters: saved.chapters,
+        };
+      }
+    } catch {
+      // Rebuild if meta is unreadable
     }
   }
 
@@ -572,26 +860,80 @@ export async function buildScenicBackground(opts: {
   }
 
   const targetDurationSec = Math.max(2, opts.durationSec + 1);
-  const effectiveStep = SEGMENT_SEC - FADE_SEC;
-  const rawNeeded = Math.max(1, Math.ceil((targetDurationSec - FADE_SEC) / effectiveStep));
-  const desiredCount = Math.min(MAX_UNIQUE_CLIPS, rawNeeded);
+  const chapters = resolveChaptersForRange(
+    opts.surah,
+    opts.from,
+    opts.to,
+    targetDurationSec,
+    opts.ayahTimings,
+  );
+  const recentHistory = loadRecentHistory();
 
-  const candidates = buildCandidates(allClips, resolved, opts.aspect, `${opts.key}:${opts.aspect}`);
+  // Strict zero-repeat across all chapters within a single video.
+  const usedClipIds = new Set<string>();
+  const usedSourceKeys = new Set<string>();
   const selected: Array<{ clip: ClipRecord; file: string; segDuration: number }> = [];
-  const maxAttempts = Math.min(candidates.length, Math.max(desiredCount * 4, 24));
+  const chapterSummary: Array<{ from: number; to: number; theme: string; clips: number; nasa: number }> = [];
 
-  for (let i = 0; i < maxAttempts && selected.length < desiredCount; i++) {
-    const candidate = candidates[i]!;
-    const downloaded = await downloadRawClip(candidate);
-    if (!downloaded) continue;
+  for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
+    const ch = chapters[chIdx]!;
+    const isLastChapter = chIdx === chapters.length - 1;
+    // Add FADE_SEC overlap into the next chapter so the dissolve lands on the ayah boundary.
+    const neededChapterDur = ch.durationSec + (isLastChapter ? 0 : FADE_SEC);
+    const remainingBudget = Math.max(1, MAX_UNIQUE_CLIPS - selected.length);
+    const candidates = rankCandidatesForChapter(
+      allClips,
+      ch,
+      opts.aspect,
+      `${opts.key}:${opts.aspect}:ch${chIdx}:${ch.theme}`,
+      usedClipIds,
+      recentHistory,
+    );
 
-    // Pick a deterministic segment duration in [7, 9] seconds (clamped to clip duration).
-    const hashByte = createHash("sha256")
-      .update(`${opts.key}:dur:${candidate.id}`)
-      .digest()[0]!;
-    const targetSeg = 7 + (hashByte / 255) * 2;
-    const segDuration = Math.min(targetSeg, Math.max(1.5, downloaded.duration - 0.1));
-    selected.push({ clip: candidate, file: downloaded.file, segDuration });
+    const chapterClips: Array<{ clip: ClipRecord; file: string; segDuration: number }> = [];
+    let covered = 0;
+    const maxAttempts = Math.min(candidates.length, Math.max(remainingBudget * 4, 32));
+
+    for (let i = 0; i < maxAttempts && covered < neededChapterDur - 0.15; i++) {
+      if (selected.length + chapterClips.length >= MAX_UNIQUE_CLIPS) break;
+      const candidate = candidates[i]!;
+      const sourceKey = `${candidate.source}:${candidate.sourceId}`;
+      if (usedClipIds.has(candidate.id) || usedSourceKeys.has(sourceKey)) continue;
+
+      const downloaded = await downloadRawClip(candidate);
+      if (!downloaded) continue;
+
+      // Pick a natural segment duration around TARGET_SEG_SEC (7.2–9.4s), clamped to clip length
+      // and remaining chapter duration so chapter boundaries stay tightly synced to ayahs.
+      const remaining = neededChapterDur - covered;
+      const jitter = hashUnit(`${opts.key}:dur`, candidate.id) * 2.2;
+      const naturalSeg = 7.2 + jitter;
+      const maxUsable = Math.max(MIN_SEG_SEC, downloaded.duration - 0.1);
+      let segDuration: number;
+
+      if (remaining <= naturalSeg + FADE_SEC + 1.8 && maxUsable >= remaining) {
+        // Finish this chapter cleanly in one shot instead of leaving a tiny 1–2s tail clip.
+        segDuration = Math.min(maxUsable, remaining + (chapterClips.length > 0 ? FADE_SEC : 0));
+      } else {
+        segDuration = Math.min(naturalSeg, maxUsable);
+      }
+
+      usedClipIds.add(candidate.id);
+      usedSourceKeys.add(sourceKey);
+      chapterClips.push({ clip: candidate, file: downloaded.file, segDuration });
+
+      const effectiveAdd = chapterClips.length === 1 ? segDuration : Math.max(0.5, segDuration - FADE_SEC);
+      covered += effectiveAdd;
+    }
+
+    selected.push(...chapterClips);
+    chapterSummary.push({
+      from: ch.from,
+      to: ch.to,
+      theme: ch.theme,
+      clips: chapterClips.length,
+      nasa: chapterClips.filter((c) => c.clip.source === "nasa").length,
+    });
   }
 
   if (!selected.length) {
@@ -624,15 +966,38 @@ export async function buildScenicBackground(opts: {
   }
 
   const clipsUsed = selected.map((s) => s.clip.id);
+  const totalNasa = selected.filter((s) => s.clip.source === "nasa").length;
+  const maxScrim = Math.max(resolved.scrim, ...chapters.map((c) => c.scrim));
+
+  recordRecentHistory(clipsUsed);
+
   writeFileSync(
     metaPath,
-    `${JSON.stringify({ theme: resolved.primaryTheme, scrim: resolved.scrim, clipsUsed }, null, 2)}\n`,
+    `${JSON.stringify(
+      {
+        chooserVersion: CHOOSER_VERSION,
+        theme: resolved.primaryTheme,
+        scrim: maxScrim,
+        clipsUsed,
+        nasaClips: totalNasa,
+        chapters: chapterSummary,
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  console.error(
+    `[scenic] v${CHOOSER_VERSION} ${opts.aspect}: ${clipsUsed.length} unique clips (${totalNasa} NASA) across ${chapterSummary.length} chapter(s): ${chapterSummary
+      .map((c) => `${opts.surah}:${c.from}-${c.to} ${c.theme} (${c.clips} clips, ${c.nasa} NASA)`)
+      .join(" | ")}`,
   );
 
   return {
     relPath,
     theme: resolved.primaryTheme,
-    scrim: resolved.scrim,
+    scrim: maxScrim,
     clipsUsed,
+    chapters: chapterSummary,
   };
 }
