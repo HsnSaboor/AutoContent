@@ -51,3 +51,5 @@ Workflows for this group: `daily`, `post`, `recitations`, `recitations-long`,
 
 - `remotion/public/cache/` is fetched from the CDN at render time, never committed.
 - Renders are CPU-bound; GPU flags are irrelevant here.
+- **Scenic backgrounds (`--background=scenic`, default)**: `build-clip.ts` resolves the exact ayah range in `../../catalog/scenic/quran-topics.json` (100% coverage across all 114 surahs / 6,236 ayahs), selects a unique non-repeating sequence from `../../catalog/scenic/clips.jsonl.gz` (Tier 1 Pixabay + Tier 2 NASA/Wikimedia/Internet Archive), and stitches one local `bg-<aspect>.mp4` via `ffmpeg` for `ScenicStage.tsx` (falls back to `BlackStage` if unavailable).
+- Catalog refresh & release tarball (`scenic-catalog-v1`) runs on GitHub Actions via `.github/workflows/harvest-scenic-catalog.yml` (`PIXABAY_API_KEY` secret) and is verified by `bun ../../scripts/verify-scenic-catalog.ts`.
