@@ -49,7 +49,12 @@ export function captionFor(job: CaptionJob, surah: SurahMeta): Record<Platform, 
 }
 
 export function captionTitle(job: CaptionJob, surah: SurahMeta): string {
-  return `${surah.transliteration} ${rangeLabel(job)} · ${job.reciterName} · ${job.translationName} | Mualim.app`;
+  const suffix = " | Mualim.app";
+  const full = `${surah.transliteration} ${rangeLabel(job)} · ${job.reciterName} · ${job.translationName}${suffix}`;
+  if (full.length <= 100) return full;
+  const compact = `${surah.transliteration} ${rangeLabel(job)} · ${job.reciterName}${suffix}`;
+  if (compact.length <= 100) return compact;
+  return `${compact.slice(0, 99 - suffix.length).trimEnd()}…${suffix}`;
 }
 
 /** The platform caption sets, generated ahead of time for the posting step. */

@@ -142,8 +142,12 @@ async function uploadMedia(profile: string, file: string): Promise<string> {
   return url;
 }
 
-function findMp4(dir: string): string | null {
+function findMp4(dir: string, expectedFile?: string): string | null {
   if (!existsSync(dir)) return null;
+  if (expectedFile) {
+    const exact = join(dir, expectedFile);
+    if (existsSync(exact)) return exact;
+  }
   for (const name of readdirSync(dir)) if (name.endsWith(".mp4")) return join(dir, name);
   return null;
 }
@@ -166,18 +170,26 @@ for (const job of manifest.jobs) {
     (job.platforms ?? []).length === 1 && job.platforms?.includes("youtube")
       ? "long-final-youtube"
       : "long-final";
-  const mp4 = findMp4(join(artifacts, job.kind === "long" ? longArtifact : `clip-${job.key}`));
+  const expectedFile = job.kind === "long" ? `final-${job.key}.mp4` : `${job.key}.mp4`;
+  const mp4 = findMp4(join(artifacts, job.kind === "long" ? longArtifact : `clip-${job.key}`), expectedFile);
   if (!mp4) {
-    console.warn(`skip ${job.key}: no render under ${artifacts}`);
+    console.error(`missing render for ${job.key} under ${artifacts}`);
+    const allowedMissing = new Set(job.platforms ?? PLATFORMS.map((p) => p.platform));
+    for (const { platform } of PLATFORMS) {
+      if (!allowedMissing.has(platform)) continue;
+      if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
+      if (exclusionReason(platform, job)) continue;
+      expectedByPlatform[platform] = (expectedByPlatform[platform] ?? 0) + 1;
+      results.push({ job: job.key, platform, status: "missing-render" });
+    }
     continue;
   }
-  const expectedFile = job.kind === "long" ? `final-${job.key}.mp4` : `${job.key}.mp4`;
   if (basename(mp4) !== expectedFile) {
     throw new Error(`artifact mismatch for ${job.key}: expected ${expectedFile}, found ${basename(mp4)}`);
   }
   const seconds = durationOf(mp4);
-  // Scheduled posts keep the manifest time; --immediate publishes now.
-  let scheduledFor = immediate ? "" : (job.schedule ?? args.schedule ?? "");
+  // Scheduled posts keep the manifest time unless --schedule overrides it; --immediate publishes now.
+  let scheduledFor = immediate ? "" : (args.schedule ?? job.schedule ?? "");
   if (scheduledFor) {
     // A slot in the past makes Zernio publish at once, so roll it forward.
     let when = new Date(scheduledFor);
@@ -221,42 +233,48 @@ for (const job of manifest.jobs) {
       continue;
     }
 
-    const payload = {
-      content: caption,
-      title: job.title,
-      mediaItems: [{ url: await uploadMedia(profile, mp4) }],
-      platforms: [{ platform, accountId }],
-      // Without a future time the API saves a draft; publishNow sends it.
-      ...(scheduledFor ? { scheduledFor } : { publishNow: true }),
-    };
-    const tmp = mkdtempSync(join(tmpdir(), "post-")) + "/post.json";
-    writeFileSync(tmp, JSON.stringify(payload));
+    try {
+      const payload = {
+        content: caption,
+        title: job.title,
+        mediaItems: [{ url: await uploadMedia(profile, mp4) }],
+        platforms: [{ platform, accountId }],
+        // Without a future time the API saves a draft; publishNow sends it.
+        ...(scheduledFor ? { scheduledFor } : { publishNow: true }),
+      };
+      const tmp = mkdtempSync(join(tmpdir(), "post-")) + "/post.json";
+      writeFileSync(tmp, JSON.stringify(payload));
 
-    const check = JSON.parse(
-      await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "api", "POST", "/posts/validations", "--data", `@${tmp}`, "--json"]),
-    ) as { data?: { valid?: boolean; issues?: unknown[] } };
-    if (check.data?.valid === false) {
-      console.error(`invalid ${platform} ${job.key}: ${JSON.stringify(check.data.issues)}`);
-      results.push({ job: job.key, platform, status: "invalid", issues: check.data.issues });
-      continue;
-    }
+      const check = JSON.parse(
+        await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "api", "POST", "/posts/validations", "--data", `@${tmp}`, "--json"]),
+      ) as { data?: { valid?: boolean; issues?: unknown[] } };
+      if (check.data?.valid === false) {
+        console.error(`invalid ${platform} ${job.key}: ${JSON.stringify(check.data.issues)}`);
+        results.push({ job: job.key, platform, status: "invalid", issues: check.data.issues });
+        continue;
+      }
 
-    const body = JSON.parse(
-      await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
-    ) as { data?: { id?: string; post?: { _id?: string; id?: string } } };
-    const postId = body.data?.id ?? body.data?.post?._id ?? body.data?.post?.id;
-    if (!postId) {
-      console.error(`no post id for ${platform} ${job.key}: ${JSON.stringify(body)}`);
-      results.push({ job: job.key, platform, status: "no-id" });
-      continue;
+      const body = JSON.parse(
+        await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
+      ) as { data?: { id?: string; post?: { _id?: string; id?: string } } };
+      const postId = body.data?.id ?? body.data?.post?._id ?? body.data?.post?.id;
+      if (!postId) {
+        console.error(`no post id for ${platform} ${job.key}: ${JSON.stringify(body)}`);
+        results.push({ job: job.key, platform, status: "no-id" });
+        continue;
+      }
+      scheduledByPlatform[platform] = (scheduledByPlatform[platform] ?? 0) + 1;
+      console.log(`created ${platform} ${postId}`);
+      created.push({ profile, platform, jobKey: job.key, postId });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(`failed ${platform} ${job.key}: ${message}`);
+      results.push({ job: job.key, platform, status: "error", error: message });
     }
-    scheduledByPlatform[platform] = (scheduledByPlatform[platform] ?? 0) + 1;
-    console.log(`created ${platform} ${postId}`);
-    created.push({ profile, platform, jobKey: job.key, postId });
   }
 }
 
-if (!dryRun && created.length && !immediate && !args.schedule) {
+if (!dryRun && created.length && !immediate) {
   for (const c of created) results.push({ job: c.jobKey, platform: c.platform, postId: c.postId, status: "scheduled" });
 } else if (!dryRun && created.length) {
   // Poll until every platform has a URL or an error (bounded).
