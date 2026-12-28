@@ -27,6 +27,7 @@ import {
   translationVerses,
   type Seg,
 } from "./lib/quran";
+import { buildScenicBackground } from "./lib/scenic";
 
 const args: Record<string, string> = {};
 for (const arg of process.argv.slice(2)) {
@@ -45,6 +46,8 @@ const reciterSlug = args.reciter ?? "mishari-rashid-al-afasy-murattal";
 const translationSlug = args.translation ?? "english-saheeh-international";
 const audioMode = args.audio === "audio" ? "audio" : "text";
 const variant = (args.variant ?? "bilingual") as "recitation" | "translation" | "bilingual" | "arabic";
+const background = args.background === "black" ? "black" : "scenic";
+const aspect: "9x16" | "16x9" = args.aspect === "16x9" ? "16x9" : "9x16";
 
 const reciter = catalog("reciters").find((r) => r.cdnSlug === reciterSlug);
 const translation = catalog("translations").find((t) => t.slug === translationSlug);
@@ -140,6 +143,42 @@ for (let ayah = from; ayah <= to; ayah++) {
   verses.push(verse);
 }
 
+// ---- Scenic background ----------------------------------------------------
+const FPS = 30;
+const INTRO = 45;
+const TAIL = 18;
+const TRANS_GAP = 12;
+const OUTRO = 30;
+const END_CARD = 120;
+const totalFrames =
+  INTRO +
+  verses.reduce((sum, v) => {
+    const rec = Math.round(Number(v.recitationDurationSec ?? 0) * FPS);
+    const trans = v.translationAudio
+      ? TRANS_GAP + Math.round(Number(v.translationDurationSec ?? 0) * FPS)
+      : 0;
+    return sum + rec + trans + TAIL;
+  }, 0) +
+  OUTRO +
+  END_CARD;
+const totalDurationSec = totalFrames / FPS;
+
+let scenic: Awaited<ReturnType<typeof buildScenicBackground>> = null;
+if (background === "scenic") {
+  try {
+    scenic = await buildScenicBackground({
+      key,
+      surah,
+      from,
+      to,
+      aspect,
+      durationSec: totalDurationSec,
+    });
+  } catch (err) {
+    console.warn(`[scenic] failed to build background (${String(err)}); falling back to black stage`);
+  }
+}
+
 // ---- Language metadata ----------------------------------------------------
 const language = String(translation.language);
 const languageRow = LANGUAGES_DATA.find((row) => row.label === language);
@@ -154,6 +193,13 @@ const props = {
   translationName: String(translation.name),
   languageId: languageRow?.id ?? "en",
   countryCode: languageRow?.country ?? "",
+  ...(scenic
+    ? {
+        bgVideo: scenic.relPath,
+        scenicTheme: scenic.theme,
+        scenicScrim: scenic.scrim,
+      }
+    : {}),
   verses,
 };
 
@@ -165,5 +211,7 @@ console.log(
     props: propsPath,
     verses: verses.length,
     translationAudioVerses: verses.filter((v) => v.translationAudio).length,
+    background: scenic ? "scenic" : "black",
+    ...(scenic ? { scenicTheme: scenic.theme, bgVideo: scenic.relPath } : {}),
   }),
 );

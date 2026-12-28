@@ -109,12 +109,14 @@ jobs:
       - id: clip
         env:
           AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           JOB: ${{ needs.plan.outputs.job }}
         run: |
           out=$(bun scripts/build-clip.ts \
             --surah="$(jq -r .surah <<< "$JOB")" --from="$(jq -r .from <<< "$JOB")" \
             --to="$(jq -r .to <<< "$JOB")" --reciter="$(jq -r .reciter <<< "$JOB")" \
-            --translation="$(jq -r .translation <<< "$JOB")" --audio="$(jq -r .audio <<< "$JOB")")
+            --translation="$(jq -r .translation <<< "$JOB")" --audio="$(jq -r .audio <<< "$JOB")" \
+            --background=scenic --aspect=16x9)
           echo "$out"
           props=$(jq -r .props <<< "$out")
           mkdir -p out

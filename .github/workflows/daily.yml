@@ -103,6 +103,7 @@ jobs:
         id: clip
         env:
           AUDIO_SIGN_SECRET: ${{ secrets.AUDIO_SIGN_SECRET }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           SURAH: ${{ matrix.job.surah }}
           FROM: ${{ matrix.job.from }}
           TO: ${{ matrix.job.to }}
@@ -111,7 +112,8 @@ jobs:
           AUDIO_MODE: ${{ matrix.job.audio }}
         run: |
           out=$(bun scripts/build-clip.ts --surah="$SURAH" --from="$FROM" --to="$TO" \
-            --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE")
+            --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE" \
+            --background=scenic --aspect=9x16)
           echo "$out"
           echo "props=$(jq -r .props <<< "$out")" >> "$GITHUB_OUTPUT"
       - name: Render ${{ matrix.job.key }}

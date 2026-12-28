@@ -1,7 +1,8 @@
 import React from "react";
 import { Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { languageById } from "./recitationData";
-import { BlackStage, activeWord } from "./ParticleStage";
+import { activeWord } from "./ParticleStage";
+import { ScenicStage } from "./ScenicStage";
 import { font } from "../ds/tokens";
 import "../fonts";
 import { BottomRail, END_CARD, EndCard, GlassAyah, Header, TYPE } from "./variants";
@@ -30,6 +31,9 @@ export type ClipProps = {
   translationName?: string;
   languageId: string;
   countryCode?: string;
+  bgVideo?: string;
+  scenicTheme?: string;
+  scenicScrim?: number;
   verses: ClipVerse[];
 };
 
@@ -78,7 +82,8 @@ const VerseBody: React.FC<{
   visible: boolean;
   vertical: boolean;
   languageId: string;
-}> = ({ verse, visible, vertical, languageId }) => {
+  hasBgVideo?: boolean;
+}> = ({ verse, visible, vertical, languageId, hasBgVideo = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lang = languageById(languageId);
@@ -188,6 +193,7 @@ const VerseBody: React.FC<{
               color: "rgba(244,239,228,0.72)",
               textAlign: "center",
               direction: lang.dir,
+              textShadow: hasBgVideo ? "0 2px 14px rgba(0,0,0,0.75)" : undefined,
             }}
           >
             {pageWords.map((w, i) => (
@@ -218,9 +224,14 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
   const total = last ? (starts[starts.length - 1] ?? INTRO) + verseBlock(last) : INTRO;
   const lang = languageById(props.languageId);
   const showTranslation = props.variant !== "arabic";
+  const hasBgVideo = Boolean(props.bgVideo);
 
   return (
-    <BlackStage particles={vertical ? 110 : 150}>
+    <ScenicStage
+      bgVideo={props.bgVideo}
+      scrim={props.scenicScrim}
+      particles={vertical ? 110 : 150}
+    >
       <div
         style={{
           position: "absolute",
@@ -247,6 +258,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
               visible={showTranslation}
               vertical={vertical}
               languageId={props.languageId}
+              hasBgVideo={hasBgVideo}
             />
           </Sequence>
         ))}
@@ -261,6 +273,7 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
             letterSpacing: "0.3em",
             textTransform: "uppercase",
             color: "rgba(244,239,228,0.35)",
+            textShadow: hasBgVideo ? "0 2px 14px rgba(0,0,0,0.75)" : undefined,
           }}
         >
           <span>{props.reference}</span>
@@ -282,6 +295,6 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
       <Sequence from={total + OUTRO} durationInFrames={END_CARD}>
         <EndCard />
       </Sequence>
-    </BlackStage>
+    </ScenicStage>
   );
 };

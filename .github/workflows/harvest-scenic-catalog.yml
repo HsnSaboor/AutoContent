@@ -1,0 +1,76 @@
+name: Harvest scenic catalog
+
+# Runs on GitHub-hosted datacenter runners (zero local bandwidth) to harvest
+# 10,000+ HD/4K scenic video metadata records across narrow + broad queries
+# from Pixabay (Tier 1) + NASA, Wikimedia Commons, Internet Archive (Tier 2),
+# verify 100% Quran ayah coverage, commit the compressed catalog, and upload
+# a versioned tar.gz asset to GitHub Releases.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_clips:
+        description: Minimum unique clips target
+        default: "12000"
+      release_tag:
+        description: GitHub Release tag for the scenic catalog tarball
+        default: "scenic-catalog-v1"
+
+concurrency:
+  group: harvest-scenic-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Harvest 10,000+ scenic clips (Tier 1 Pixabay + Tier 2 Public APIs)
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TARGET_CLIPS: ${{ inputs.target_clips }}
+        run: |
+          bun projects/mualim.app/scripts/harvest-scenic-clips.ts --target="$TARGET_CLIPS"
+
+      - name: Verify 100% Quran coverage & 10,000+ clips catalog
+        run: |
+          bun projects/mualim.app/scripts/verify-scenic-catalog.ts
+
+      - name: Compress catalog & build GitHub Release tar.gz
+        run: |
+          gzip -kf -9 projects/mualim.app/catalog/scenic/clips.jsonl
+          tar -czf /tmp/scenic-catalog.tar.gz \
+            -C projects/mualim.app/catalog/scenic \
+            themes.json quran-topics.json clips.jsonl manifest.json
+          ls -lh /tmp/scenic-catalog.tar.gz projects/mualim.app/catalog/scenic/clips.jsonl.gz
+
+      - name: Upload scenic-catalog.tar.gz to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" /tmp/scenic-catalog.tar.gz --clobber
+          else
+            gh release create "$TAG" /tmp/scenic-catalog.tar.gz \
+              --title "Scenic Video Catalog ($TAG)" \
+              --notes "10,000+ HD/4K scenic video metadata catalog (Pixabay + NASA + Wikimedia Commons + Internet Archive) + 100% Quran ayah-range topic map (6,236/6,236 ayahs)."
+          fi
+
+      - name: Commit compressed catalog to repo
+        run: |
+          rm -f projects/mualim.app/catalog/scenic/clips.jsonl
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/mualim.app/catalog/scenic/clips.jsonl.gz projects/mualim.app/catalog/scenic/manifest.json
+          git commit -m "catalog: update scenic clips catalog ($(jq -r .totalClips projects/mualim.app/catalog/scenic/manifest.json) clips)" || exit 0
+          git pull --rebase origin main
+          git push

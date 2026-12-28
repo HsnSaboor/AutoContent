@@ -1,0 +1,1865 @@
+{
+  "meta": {
+    "count": 100,
+    "categories": 10
+  },
+  "items": [
+    {
+      "id": "cosmos-starry-night",
+      "category": "cosmos",
+      "label": "Starry Night Sky",
+      "mood": "awe",
+      "scrim": 0.42,
+      "pixabay": [
+        "starry night sky",
+        "stars timelapse",
+        "night sky stars"
+      ],
+      "nasa": [
+        "stars night sky",
+        "milky way timelapse"
+      ],
+      "wikimedia": [
+        "starry night sky timelapse"
+      ],
+      "archive": [
+        "starry night sky timelapse"
+      ]
+    },
+    {
+      "id": "cosmos-milky-way",
+      "category": "cosmos",
+      "label": "Milky Way Galaxy",
+      "mood": "majesty",
+      "scrim": 0.42,
+      "pixabay": [
+        "milky way",
+        "galaxy stars",
+        "cosmos space"
+      ],
+      "nasa": [
+        "galaxy stars",
+        "milky way"
+      ],
+      "wikimedia": [
+        "milky way timelapse"
+      ],
+      "archive": [
+        "milky way galaxy"
+      ]
+    },
+    {
+      "id": "cosmos-moonlit-clouds",
+      "category": "cosmos",
+      "label": "Moonlit Clouds",
+      "mood": "serenity",
+      "scrim": 0.44,
+      "pixabay": [
+        "full moon clouds",
+        "moon night sky",
+        "crescent moon"
+      ],
+      "nasa": [
+        "moon phases",
+        "lunar surface"
+      ],
+      "wikimedia": [
+        "moon clouds night"
+      ],
+      "archive": [
+        "moon night sky"
+      ]
+    },
+    {
+      "id": "cosmos-golden-dawn",
+      "category": "cosmos",
+      "label": "Golden Dawn & Sunrise",
+      "mood": "hope",
+      "scrim": 0.52,
+      "pixabay": [
+        "golden sunrise",
+        "dawn sky clouds",
+        "morning sunrise nature"
+      ],
+      "nasa": [
+        "sunrise from space",
+        "orbital sunrise"
+      ],
+      "wikimedia": [
+        "sunrise timelapse"
+      ],
+      "archive": [
+        "sunrise nature timelapse"
+      ]
+    },
+    {
+      "id": "cosmos-crimson-sunset",
+      "category": "cosmos",
+      "label": "Crimson Sunset & Dusk",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "sunset sky clouds",
+        "orange sunset horizon",
+        "dusk sky"
+      ],
+      "nasa": [
+        "sunset earth orbit"
+      ],
+      "wikimedia": [
+        "sunset timelapse"
+      ],
+      "archive": [
+        "sunset sky timelapse"
+      ]
+    },
+    {
+      "id": "cosmos-radiant-sunbeams",
+      "category": "cosmos",
+      "label": "Radiant Sunbeams",
+      "mood": "mercy",
+      "scrim": 0.54,
+      "pixabay": [
+        "sunbeams clouds",
+        "sun rays sky",
+        "golden sunlight clouds"
+      ],
+      "nasa": [
+        "solar flare sun",
+        "sun corona"
+      ],
+      "wikimedia": [
+        "sunbeams clouds"
+      ],
+      "archive": [
+        "sunlight clouds"
+      ]
+    },
+    {
+      "id": "cosmos-celestial-orbits",
+      "category": "cosmos",
+      "label": "Celestial Orbits & Eclipse",
+      "mood": "majesty",
+      "scrim": 0.42,
+      "pixabay": [
+        "solar eclipse",
+        "planet earth orbit",
+        "space universe"
+      ],
+      "nasa": [
+        "solar eclipse",
+        "earth orbit iss",
+        "planets orbit"
+      ],
+      "wikimedia": [
+        "solar eclipse"
+      ],
+      "archive": [
+        "solar eclipse space"
+      ]
+    },
+    {
+      "id": "cosmos-aurora-borealis",
+      "category": "cosmos",
+      "label": "Aurora Borealis",
+      "mood": "awe",
+      "scrim": 0.44,
+      "pixabay": [
+        "aurora borealis",
+        "northern lights",
+        "aurora night sky"
+      ],
+      "nasa": [
+        "aurora iss",
+        "aurora borealis space"
+      ],
+      "wikimedia": [
+        "aurora borealis timelapse"
+      ],
+      "archive": [
+        "aurora borealis"
+      ]
+    },
+    {
+      "id": "cosmos-earth-from-space",
+      "category": "cosmos",
+      "label": "Earth From Space",
+      "mood": "majesty",
+      "scrim": 0.44,
+      "pixabay": [
+        "earth from space",
+        "planet earth",
+        "globe space"
+      ],
+      "nasa": [
+        "earth from space",
+        "iss earth view",
+        "earth timelapse"
+      ],
+      "wikimedia": [
+        "earth from space"
+      ],
+      "archive": [
+        "earth from space iss"
+      ]
+    },
+    {
+      "id": "cosmos-deep-nebulae",
+      "category": "cosmos",
+      "label": "Deep Space & Nebulae",
+      "mood": "awe",
+      "scrim": 0.4,
+      "pixabay": [
+        "nebula space",
+        "deep space stars",
+        "universe cosmos"
+      ],
+      "nasa": [
+        "nebula hubble",
+        "james webb nebula",
+        "deep space"
+      ],
+      "wikimedia": [
+        "nebula space"
+      ],
+      "archive": [
+        "nebula deep space"
+      ]
+    },
+    {
+      "id": "water-calm-turquoise-sea",
+      "category": "water",
+      "label": "Calm Turquoise Sea",
+      "mood": "serenity",
+      "scrim": 0.52,
+      "pixabay": [
+        "calm turquoise sea",
+        "blue ocean aerial",
+        "peaceful sea water"
+      ],
+      "nasa": [
+        "ocean from space"
+      ],
+      "wikimedia": [
+        "calm sea ocean"
+      ],
+      "archive": [
+        "calm ocean waves"
+      ]
+    },
+    {
+      "id": "water-crashing-waves",
+      "category": "water",
+      "label": "Crashing Ocean Waves",
+      "mood": "awe",
+      "scrim": 0.5,
+      "pixabay": [
+        "crashing ocean waves",
+        "stormy sea waves",
+        "big ocean waves"
+      ],
+      "wikimedia": [
+        "ocean waves crashing"
+      ],
+      "archive": [
+        "ocean waves storm"
+      ]
+    },
+    {
+      "id": "water-underwater-rays",
+      "category": "water",
+      "label": "Underwater Light Rays",
+      "mood": "awe",
+      "scrim": 0.48,
+      "pixabay": [
+        "underwater sunlight",
+        "deep sea underwater",
+        "ocean rays underwater"
+      ],
+      "wikimedia": [
+        "underwater ocean"
+      ],
+      "archive": [
+        "underwater ocean"
+      ]
+    },
+    {
+      "id": "water-paradise-rivers",
+      "category": "water",
+      "label": "Flowing Paradise Rivers",
+      "mood": "mercy",
+      "scrim": 0.52,
+      "pixabay": [
+        "flowing river forest",
+        "green river valley",
+        "clear river nature"
+      ],
+      "wikimedia": [
+        "river forest nature"
+      ],
+      "archive": [
+        "flowing river nature"
+      ]
+    },
+    {
+      "id": "water-mountain-waterfall",
+      "category": "water",
+      "label": "Majestic Waterfall",
+      "mood": "majesty",
+      "scrim": 0.5,
+      "pixabay": [
+        "waterfall nature",
+        "mountain waterfall",
+        "forest waterfall"
+      ],
+      "wikimedia": [
+        "waterfall nature"
+      ],
+      "archive": [
+        "waterfall nature"
+      ]
+    },
+    {
+      "id": "water-misty-lake",
+      "category": "water",
+      "label": "Misty Morning Lake",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "misty lake morning",
+        "calm lake reflection",
+        "foggy lake mountains"
+      ],
+      "wikimedia": [
+        "lake morning mist"
+      ],
+      "archive": [
+        "calm lake nature"
+      ]
+    },
+    {
+      "id": "water-forest-stream",
+      "category": "water",
+      "label": "Crystal Forest Stream",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "forest stream water",
+        "creek rocks nature",
+        "mountain brook"
+      ],
+      "wikimedia": [
+        "forest stream creek"
+      ],
+      "archive": [
+        "forest stream water"
+      ]
+    },
+    {
+      "id": "water-rain-ripples",
+      "category": "water",
+      "label": "Rain Ripples on Water",
+      "mood": "reflection",
+      "scrim": 0.48,
+      "pixabay": [
+        "rain ripples water",
+        "raindrops pond",
+        "water ripples calm"
+      ],
+      "wikimedia": [
+        "rain water ripples"
+      ],
+      "archive": [
+        "raindrops water"
+      ]
+    },
+    {
+      "id": "water-sailing-ship",
+      "category": "water",
+      "label": "Ship Sailing the Open Sea",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "sailing ship ocean",
+        "sailboat sea sunset",
+        "boat open sea"
+      ],
+      "wikimedia": [
+        "sailing ship sea"
+      ],
+      "archive": [
+        "sailing ship ocean"
+      ]
+    },
+    {
+      "id": "water-coral-marine",
+      "category": "water",
+      "label": "Coral Reef & Marine Life",
+      "mood": "gratitude",
+      "scrim": 0.48,
+      "pixabay": [
+        "coral reef fish",
+        "tropical sea underwater",
+        "marine life ocean"
+      ],
+      "wikimedia": [
+        "coral reef underwater"
+      ],
+      "archive": [
+        "coral reef marine"
+      ]
+    },
+    {
+      "id": "earth-snow-peaks",
+      "category": "earth",
+      "label": "Towering Snow Peaks",
+      "mood": "majesty",
+      "scrim": 0.54,
+      "pixabay": [
+        "snow mountains aerial",
+        "alps peaks clouds",
+        "mountain summit snow"
+      ],
+      "wikimedia": [
+        "snow mountains alps"
+      ],
+      "archive": [
+        "snow mountains aerial"
+      ]
+    },
+    {
+      "id": "earth-misty-valleys",
+      "category": "earth",
+      "label": "Misty Green Valleys",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "misty valley mountains",
+        "foggy valley aerial",
+        "green valley clouds"
+      ],
+      "wikimedia": [
+        "misty valley mountains"
+      ],
+      "archive": [
+        "mountain valley fog"
+      ]
+    },
+    {
+      "id": "earth-canyon-cliffs",
+      "category": "earth",
+      "label": "Dramatic Canyon Cliffs",
+      "mood": "awe",
+      "scrim": 0.5,
+      "pixabay": [
+        "grand canyon aerial",
+        "rocky cliffs canyon",
+        "red rock canyon"
+      ],
+      "wikimedia": [
+        "canyon cliffs"
+      ],
+      "archive": [
+        "grand canyon aerial"
+      ]
+    },
+    {
+      "id": "earth-volcanic-lava",
+      "category": "earth",
+      "label": "Volcanic Earth & Lava",
+      "mood": "warning",
+      "scrim": 0.46,
+      "pixabay": [
+        "volcano lava",
+        "molten lava glowing",
+        "volcanic eruption smoke"
+      ],
+      "nasa": [
+        "volcano eruption earth"
+      ],
+      "wikimedia": [
+        "volcano lava"
+      ],
+      "archive": [
+        "volcano lava eruption"
+      ]
+    },
+    {
+      "id": "earth-emerald-hills",
+      "category": "earth",
+      "label": "Rolling Emerald Hills",
+      "mood": "gratitude",
+      "scrim": 0.52,
+      "pixabay": [
+        "green hills landscape",
+        "rolling hills aerial",
+        "emerald mountains"
+      ],
+      "wikimedia": [
+        "green hills landscape"
+      ],
+      "archive": [
+        "green hills nature"
+      ]
+    },
+    {
+      "id": "earth-autumn-forest",
+      "category": "earth",
+      "label": "Golden Autumn Forest",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "autumn forest aerial",
+        "golden fall trees",
+        "autumn leaves woods"
+      ],
+      "wikimedia": [
+        "autumn forest"
+      ],
+      "archive": [
+        "autumn forest trees"
+      ]
+    },
+    {
+      "id": "earth-ancient-pines",
+      "category": "earth",
+      "label": "Ancient Pine Forest",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "pine forest aerial",
+        "evergreen woods mist",
+        "deep forest trees"
+      ],
+      "wikimedia": [
+        "pine forest"
+      ],
+      "archive": [
+        "pine forest nature"
+      ]
+    },
+    {
+      "id": "earth-cave-sanctuary",
+      "category": "earth",
+      "label": "Cave & Rock Sanctuary",
+      "mood": "reflection",
+      "scrim": 0.44,
+      "pixabay": [
+        "cave light rays",
+        "rock cave nature",
+        "cavern sunlight"
+      ],
+      "wikimedia": [
+        "cave rock nature"
+      ],
+      "archive": [
+        "cave nature"
+      ]
+    },
+    {
+      "id": "earth-sunlit-meadow",
+      "category": "earth",
+      "label": "Sunlit Meadow",
+      "mood": "hope",
+      "scrim": 0.52,
+      "pixabay": [
+        "sunlit meadow flowers",
+        "green pasture sunrise",
+        "wildflower field"
+      ],
+      "wikimedia": [
+        "meadow wildflowers"
+      ],
+      "archive": [
+        "meadow nature"
+      ]
+    },
+    {
+      "id": "earth-coastal-cliffs",
+      "category": "earth",
+      "label": "Dramatic Coastal Cliffs",
+      "mood": "majesty",
+      "scrim": 0.5,
+      "pixabay": [
+        "coastal cliffs ocean",
+        "sea cliffs aerial",
+        "rocky coast waves"
+      ],
+      "wikimedia": [
+        "coastal cliffs"
+      ],
+      "archive": [
+        "coastal cliffs ocean"
+      ]
+    },
+    {
+      "id": "desert-golden-dunes",
+      "category": "desert",
+      "label": "Sweeping Golden Dunes",
+      "mood": "majesty",
+      "scrim": 0.52,
+      "pixabay": [
+        "desert sand dunes",
+        "sahara dunes aerial",
+        "golden desert"
+      ],
+      "wikimedia": [
+        "sand dunes desert"
+      ],
+      "archive": [
+        "desert sand dunes"
+      ]
+    },
+    {
+      "id": "desert-night-stars",
+      "category": "desert",
+      "label": "Desert Night Under Stars",
+      "mood": "awe",
+      "scrim": 0.42,
+      "pixabay": [
+        "desert night stars",
+        "sahara night sky",
+        "night dunes"
+      ],
+      "wikimedia": [
+        "desert night sky"
+      ],
+      "archive": [
+        "desert night stars"
+      ]
+    },
+    {
+      "id": "desert-oasis-palms",
+      "category": "desert",
+      "label": "Desert Oasis & Palms",
+      "mood": "mercy",
+      "scrim": 0.52,
+      "pixabay": [
+        "desert oasis palms",
+        "palm trees desert",
+        "oasis water sand"
+      ],
+      "wikimedia": [
+        "desert oasis"
+      ],
+      "archive": [
+        "desert oasis"
+      ]
+    },
+    {
+      "id": "desert-wind-sandstorm",
+      "category": "desert",
+      "label": "Desert Wind & Blowing Sand",
+      "mood": "warning",
+      "scrim": 0.5,
+      "pixabay": [
+        "desert wind sand",
+        "blowing sand dunes",
+        "sandstorm desert"
+      ],
+      "wikimedia": [
+        "desert wind sand"
+      ],
+      "archive": [
+        "desert wind sand"
+      ]
+    },
+    {
+      "id": "desert-ancient-ruins",
+      "category": "desert",
+      "label": "Ancient Stone Ruins",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "ancient ruins desert",
+        "old stone ruins",
+        "archaeological ruins"
+      ],
+      "wikimedia": [
+        "ancient ruins"
+      ],
+      "archive": [
+        "ancient ruins desert"
+      ]
+    },
+    {
+      "id": "desert-sandstone-canyon",
+      "category": "desert",
+      "label": "Sandstone Canyon",
+      "mood": "awe",
+      "scrim": 0.5,
+      "pixabay": [
+        "wadi rum desert",
+        "red desert canyon",
+        "sandstone cliffs"
+      ],
+      "wikimedia": [
+        "sandstone canyon"
+      ],
+      "archive": [
+        "red rock desert"
+      ]
+    },
+    {
+      "id": "desert-caravan-horizon",
+      "category": "desert",
+      "label": "Desert Horizon & Caravan",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "camel caravan desert",
+        "desert sunset horizon",
+        "arabian desert"
+      ],
+      "wikimedia": [
+        "camel desert"
+      ],
+      "archive": [
+        "desert caravan"
+      ]
+    },
+    {
+      "id": "desert-sunrise-glow",
+      "category": "desert",
+      "label": "Desert Sunrise Glow",
+      "mood": "hope",
+      "scrim": 0.52,
+      "pixabay": [
+        "desert sunrise",
+        "sahara sunrise",
+        "morning desert dunes"
+      ],
+      "wikimedia": [
+        "desert sunrise"
+      ],
+      "archive": [
+        "desert sunrise"
+      ]
+    },
+    {
+      "id": "desert-cracked-earth",
+      "category": "desert",
+      "label": "Arid Cracked Earth",
+      "mood": "warning",
+      "scrim": 0.5,
+      "pixabay": [
+        "cracked dry earth",
+        "drought desert ground",
+        "arid land"
+      ],
+      "wikimedia": [
+        "dry cracked earth"
+      ],
+      "archive": [
+        "drought cracked earth"
+      ]
+    },
+    {
+      "id": "desert-dry-riverbed",
+      "category": "desert",
+      "label": "Dry Valley & Rocky Terrain",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "dry valley rocks",
+        "rocky desert mountains",
+        "barren mountains"
+      ],
+      "wikimedia": [
+        "rocky desert"
+      ],
+      "archive": [
+        "rocky desert valley"
+      ]
+    },
+    {
+      "id": "weather-gentle-rain",
+      "category": "weather",
+      "label": "Life-Giving Rain",
+      "mood": "mercy",
+      "scrim": 0.5,
+      "pixabay": [
+        "rain forest leaves",
+        "gentle rain nature",
+        "raindrops nature"
+      ],
+      "wikimedia": [
+        "rain nature"
+      ],
+      "archive": [
+        "rain forest nature"
+      ]
+    },
+    {
+      "id": "weather-lightning-thunder",
+      "category": "weather",
+      "label": "Lightning & Thunderclouds",
+      "mood": "warning",
+      "scrim": 0.44,
+      "pixabay": [
+        "lightning storm clouds",
+        "thunderstorm sky",
+        "lightning night"
+      ],
+      "nasa": [
+        "lightning from space"
+      ],
+      "wikimedia": [
+        "lightning thunderstorm"
+      ],
+      "archive": [
+        "lightning thunderstorm"
+      ]
+    },
+    {
+      "id": "weather-storm-clouds",
+      "category": "weather",
+      "label": "Rolling Storm Clouds",
+      "mood": "warning",
+      "scrim": 0.48,
+      "pixabay": [
+        "dark storm clouds",
+        "dramatic clouds timelapse",
+        "heavy rain clouds"
+      ],
+      "nasa": [
+        "hurricane storm earth"
+      ],
+      "wikimedia": [
+        "storm clouds timelapse"
+      ],
+      "archive": [
+        "storm clouds timelapse"
+      ]
+    },
+    {
+      "id": "weather-morning-mist",
+      "category": "weather",
+      "label": "Morning Mist & Fog",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "morning mist forest",
+        "foggy sunrise nature",
+        "mist rising trees"
+      ],
+      "wikimedia": [
+        "morning fog forest"
+      ],
+      "archive": [
+        "morning mist nature"
+      ]
+    },
+    {
+      "id": "weather-drifting-clouds",
+      "category": "weather",
+      "label": "Drifting White Clouds",
+      "mood": "serenity",
+      "scrim": 0.54,
+      "pixabay": [
+        "drifting clouds blue sky",
+        "clouds timelapse",
+        "above clouds aerial"
+      ],
+      "nasa": [
+        "earth clouds orbit"
+      ],
+      "wikimedia": [
+        "clouds timelapse"
+      ],
+      "archive": [
+        "clouds sky timelapse"
+      ]
+    },
+    {
+      "id": "weather-falling-snow",
+      "category": "weather",
+      "label": "Falling Snow & Winter Stillness",
+      "mood": "serenity",
+      "scrim": 0.52,
+      "pixabay": [
+        "falling snow forest",
+        "snowy pine trees",
+        "winter snowfall calm"
+      ],
+      "wikimedia": [
+        "snowfall winter forest"
+      ],
+      "archive": [
+        "snow falling winter"
+      ]
+    },
+    {
+      "id": "weather-rainbow-valley",
+      "category": "weather",
+      "label": "Rainbow Over Valley",
+      "mood": "hope",
+      "scrim": 0.52,
+      "pixabay": [
+        "rainbow mountains",
+        "rainbow nature sky",
+        "rainbow after rain"
+      ],
+      "wikimedia": [
+        "rainbow nature"
+      ],
+      "archive": [
+        "rainbow nature"
+      ]
+    },
+    {
+      "id": "weather-wind-grass",
+      "category": "weather",
+      "label": "Wind Sweeping Tall Grass",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "wind tall grass",
+        "meadow grass breeze",
+        "golden grass wind"
+      ],
+      "wikimedia": [
+        "grass wind field"
+      ],
+      "archive": [
+        "wind grass field"
+      ]
+    },
+    {
+      "id": "weather-golden-haze",
+      "category": "weather",
+      "label": "Golden Hour Haze",
+      "mood": "mercy",
+      "scrim": 0.52,
+      "pixabay": [
+        "golden hour landscape",
+        "warm sunlight haze",
+        "golden light nature"
+      ],
+      "wikimedia": [
+        "golden hour landscape"
+      ],
+      "archive": [
+        "golden hour nature"
+      ]
+    },
+    {
+      "id": "weather-twilight-sky",
+      "category": "weather",
+      "label": "Dramatic Twilight Sky",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "twilight sky clouds",
+        "blue hour sky",
+        "evening dusk clouds"
+      ],
+      "wikimedia": [
+        "twilight sky"
+      ],
+      "archive": [
+        "twilight sky timelapse"
+      ]
+    },
+    {
+      "id": "flora-lush-gardens",
+      "category": "flora",
+      "label": "Lush Paradise Gardens",
+      "mood": "mercy",
+      "scrim": 0.5,
+      "pixabay": [
+        "lush green garden",
+        "botanical garden nature",
+        "paradise garden flowers"
+      ],
+      "wikimedia": [
+        "botanical garden"
+      ],
+      "archive": [
+        "garden flowers nature"
+      ]
+    },
+    {
+      "id": "flora-blooming-roses",
+      "category": "flora",
+      "label": "Blooming Roses & Flowers",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "blooming flowers timelapse",
+        "roses garden sunlight",
+        "blossom petals"
+      ],
+      "wikimedia": [
+        "blooming flowers timelapse"
+      ],
+      "archive": [
+        "flowers blooming"
+      ]
+    },
+    {
+      "id": "flora-olive-trees",
+      "category": "flora",
+      "label": "Olive Trees in Sunlight",
+      "mood": "mercy",
+      "scrim": 0.5,
+      "pixabay": [
+        "olive tree grove",
+        "olive branches sunlight",
+        "mediterranean olive trees"
+      ],
+      "wikimedia": [
+        "olive trees"
+      ],
+      "archive": [
+        "olive grove"
+      ]
+    },
+    {
+      "id": "flora-date-palms",
+      "category": "flora",
+      "label": "Swaying Date Palms",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "date palm trees",
+        "palm grove sunlight",
+        "palm leaves breeze"
+      ],
+      "wikimedia": [
+        "date palm trees"
+      ],
+      "archive": [
+        "palm trees wind"
+      ]
+    },
+    {
+      "id": "flora-grapevines-orchard",
+      "category": "flora",
+      "label": "Grapevines & Vineyard",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "vineyard grapes sunlight",
+        "grapevines orchard",
+        "green vineyard hills"
+      ],
+      "wikimedia": [
+        "vineyard grapes"
+      ],
+      "archive": [
+        "vineyard grapes"
+      ]
+    },
+    {
+      "id": "flora-wheat-fields",
+      "category": "flora",
+      "label": "Golden Wheat Fields",
+      "mood": "gratitude",
+      "scrim": 0.52,
+      "pixabay": [
+        "golden wheat field wind",
+        "harvest grain field",
+        "barley field sunset"
+      ],
+      "wikimedia": [
+        "wheat field wind"
+      ],
+      "archive": [
+        "wheat field"
+      ]
+    },
+    {
+      "id": "flora-fruit-trees",
+      "category": "flora",
+      "label": "Orchards & Fruit Trees",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "fruit orchard trees",
+        "pomegranate tree",
+        "blossoming fruit trees"
+      ],
+      "wikimedia": [
+        "fruit orchard"
+      ],
+      "archive": [
+        "fruit trees orchard"
+      ]
+    },
+    {
+      "id": "flora-morning-dew-leaves",
+      "category": "flora",
+      "label": "Green Leaves & Morning Dew",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "morning dew leaves",
+        "water droplets leaf",
+        "green foliage sunlight"
+      ],
+      "wikimedia": [
+        "dew drops leaves"
+      ],
+      "archive": [
+        "dew leaves nature"
+      ]
+    },
+    {
+      "id": "flora-sprouting-seeds",
+      "category": "flora",
+      "label": "Sprouting Seeds & Growth",
+      "mood": "hope",
+      "scrim": 0.5,
+      "pixabay": [
+        "plant growing timelapse",
+        "sprouting seed",
+        "spring blossoms growth"
+      ],
+      "wikimedia": [
+        "plant growth timelapse"
+      ],
+      "archive": [
+        "plant growing timelapse"
+      ]
+    },
+    {
+      "id": "flora-forest-canopy",
+      "category": "flora",
+      "label": "Shaded Forest Canopy",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "forest canopy sunlight",
+        "looking up trees",
+        "green canopy woods"
+      ],
+      "wikimedia": [
+        "forest canopy"
+      ],
+      "archive": [
+        "forest trees canopy"
+      ]
+    },
+    {
+      "id": "wildlife-soaring-birds",
+      "category": "wildlife",
+      "label": "Birds Soaring in Formation",
+      "mood": "awe",
+      "scrim": 0.52,
+      "pixabay": [
+        "birds flying sky",
+        "flock of birds sunset",
+        "birds soaring clouds"
+      ],
+      "wikimedia": [
+        "birds flying sky"
+      ],
+      "archive": [
+        "birds flying flock"
+      ]
+    },
+    {
+      "id": "wildlife-honeybees",
+      "category": "wildlife",
+      "label": "Honeybees on Blossoms",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "honeybee flower",
+        "bees pollinating blossoms",
+        "bee nature closeup"
+      ],
+      "wikimedia": [
+        "honeybee flower"
+      ],
+      "archive": [
+        "honeybee flower"
+      ]
+    },
+    {
+      "id": "wildlife-galloping-horses",
+      "category": "wildlife",
+      "label": "Galloping Horses",
+      "mood": "majesty",
+      "scrim": 0.5,
+      "pixabay": [
+        "horses running field",
+        "galloping horses sunset",
+        "wild horses nature"
+      ],
+      "wikimedia": [
+        "horses running"
+      ],
+      "archive": [
+        "horses running"
+      ]
+    },
+    {
+      "id": "wildlife-forest-deer",
+      "category": "wildlife",
+      "label": "Deer in Misty Forest",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "deer forest mist",
+        "stag meadow morning",
+        "wildlife deer nature"
+      ],
+      "wikimedia": [
+        "deer forest"
+      ],
+      "archive": [
+        "deer wildlife"
+      ]
+    },
+    {
+      "id": "wildlife-mountain-eagle",
+      "category": "wildlife",
+      "label": "Eagle Over Mountain Peaks",
+      "mood": "majesty",
+      "scrim": 0.5,
+      "pixabay": [
+        "eagle flying mountains",
+        "hawk soaring sky",
+        "bird of prey flight"
+      ],
+      "wikimedia": [
+        "eagle flying"
+      ],
+      "archive": [
+        "eagle flying"
+      ]
+    },
+    {
+      "id": "wildlife-garden-butterflies",
+      "category": "wildlife",
+      "label": "Butterflies in Garden",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "butterfly flower garden",
+        "butterflies meadow",
+        "monarch butterfly nature"
+      ],
+      "wikimedia": [
+        "butterfly flower"
+      ],
+      "archive": [
+        "butterfly garden"
+      ]
+    },
+    {
+      "id": "wildlife-desert-camels",
+      "category": "wildlife",
+      "label": "Camels in the Desert",
+      "mood": "awe",
+      "scrim": 0.5,
+      "pixabay": [
+        "camels desert dunes",
+        "camel walking sand",
+        "arabian camels"
+      ],
+      "wikimedia": [
+        "camels desert"
+      ],
+      "archive": [
+        "camels desert"
+      ]
+    },
+    {
+      "id": "wildlife-grazing-flock",
+      "category": "wildlife",
+      "label": "Flock Grazing in Pasture",
+      "mood": "gratitude",
+      "scrim": 0.5,
+      "pixabay": [
+        "sheep grazing green hills",
+        "flock pasture morning",
+        "cattle meadow"
+      ],
+      "wikimedia": [
+        "sheep grazing"
+      ],
+      "archive": [
+        "sheep pasture"
+      ]
+    },
+    {
+      "id": "wildlife-swimming-fish",
+      "category": "wildlife",
+      "label": "Fish in Clear Waters",
+      "mood": "gratitude",
+      "scrim": 0.48,
+      "pixabay": [
+        "school of fish underwater",
+        "clear river fish",
+        "ocean fish swimming"
+      ],
+      "wikimedia": [
+        "fish underwater"
+      ],
+      "archive": [
+        "fish underwater"
+      ]
+    },
+    {
+      "id": "wildlife-morning-spiderweb",
+      "category": "wildlife",
+      "label": "Dew-Covered Spider Web",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "spider web morning dew",
+        "cobweb sunlight",
+        "spider web nature"
+      ],
+      "wikimedia": [
+        "spider web dew"
+      ],
+      "archive": [
+        "spider web"
+      ]
+    },
+    {
+      "id": "light-lantern-glow",
+      "category": "light",
+      "label": "Warm Lantern Glow",
+      "mood": "serenity",
+      "scrim": 0.44,
+      "pixabay": [
+        "islamic lantern glow",
+        "candlelight warm dark",
+        "ramadan lantern"
+      ],
+      "wikimedia": [
+        "lantern candlelight"
+      ],
+      "archive": [
+        "candlelight warm"
+      ]
+    },
+    {
+      "id": "light-roaring-fire",
+      "category": "light",
+      "label": "Roaring Fire & Flames",
+      "mood": "warning",
+      "scrim": 0.46,
+      "pixabay": [
+        "fire flames dark",
+        "burning fire embers",
+        "bonfire flames slow motion"
+      ],
+      "wikimedia": [
+        "fire flames"
+      ],
+      "archive": [
+        "fire flames"
+      ]
+    },
+    {
+      "id": "light-oil-lamp-niche",
+      "category": "light",
+      "label": "Radiant Lamp in Darkness",
+      "mood": "awe",
+      "scrim": 0.44,
+      "pixabay": [
+        "oil lamp flame",
+        "glowing lamp dark",
+        "warm light dark room"
+      ],
+      "wikimedia": [
+        "oil lamp flame"
+      ],
+      "archive": [
+        "lamp light dark"
+      ]
+    },
+    {
+      "id": "light-sunbeams-forest",
+      "category": "light",
+      "label": "Sunbeams Through Trees",
+      "mood": "hope",
+      "scrim": 0.48,
+      "pixabay": [
+        "sunbeams forest",
+        "light rays trees",
+        "god rays woods"
+      ],
+      "wikimedia": [
+        "sunbeams forest"
+      ],
+      "archive": [
+        "sunbeams forest"
+      ]
+    },
+    {
+      "id": "light-clouds-parting",
+      "category": "light",
+      "label": "Light Breaking Through Dark Clouds",
+      "mood": "hope",
+      "scrim": 0.5,
+      "pixabay": [
+        "sun breaking clouds",
+        "light rays dark clouds",
+        "crepuscular rays sky"
+      ],
+      "wikimedia": [
+        "sun rays clouds"
+      ],
+      "archive": [
+        "light through clouds"
+      ]
+    },
+    {
+      "id": "light-glowing-embers",
+      "category": "light",
+      "label": "Glowing Embers & Sparks",
+      "mood": "warning",
+      "scrim": 0.44,
+      "pixabay": [
+        "glowing embers fire",
+        "fire sparks night",
+        "burning charcoal"
+      ],
+      "wikimedia": [
+        "glowing embers"
+      ],
+      "archive": [
+        "fire sparks embers"
+      ]
+    },
+    {
+      "id": "light-water-reflections",
+      "category": "light",
+      "label": "Shimmering Water Reflections",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "golden sunlight water reflection",
+        "shimmering ocean light",
+        "sunset water sparkles"
+      ],
+      "wikimedia": [
+        "water reflection sunlight"
+      ],
+      "archive": [
+        "water reflection sunset"
+      ]
+    },
+    {
+      "id": "light-golden-particles",
+      "category": "light",
+      "label": "Golden Dust & Soft Bokeh",
+      "mood": "serenity",
+      "scrim": 0.44,
+      "pixabay": [
+        "golden bokeh particles",
+        "warm light dust",
+        "floating gold light"
+      ],
+      "wikimedia": [
+        "golden bokeh"
+      ],
+      "archive": [
+        "golden light bokeh"
+      ]
+    },
+    {
+      "id": "light-dusk-silhouettes",
+      "category": "light",
+      "label": "Peaceful Dusk Silhouettes",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "trees silhouette sunset",
+        "mountains silhouette dusk",
+        "horizon twilight silhouette"
+      ],
+      "wikimedia": [
+        "sunset silhouette"
+      ],
+      "archive": [
+        "sunset silhouette"
+      ]
+    },
+    {
+      "id": "light-dawn-breaking",
+      "category": "light",
+      "label": "Dawn Breaking Over Darkness",
+      "mood": "hope",
+      "scrim": 0.48,
+      "pixabay": [
+        "dawn breaking horizon",
+        "night to day timelapse",
+        "first light morning"
+      ],
+      "wikimedia": [
+        "dawn timelapse"
+      ],
+      "archive": [
+        "dawn sunrise timelapse"
+      ]
+    },
+    {
+      "id": "sacred-makkah-kaaba",
+      "category": "sacred",
+      "label": "Makkah & Sacred Sanctuary",
+      "mood": "majesty",
+      "scrim": 0.48,
+      "pixabay": [
+        "mecca kaaba",
+        "makkah mosque",
+        "masjid al haram"
+      ],
+      "wikimedia": [
+        "kaaba mecca"
+      ],
+      "archive": [
+        "mecca kaaba"
+      ]
+    },
+    {
+      "id": "sacred-madinah-courtyard",
+      "category": "sacred",
+      "label": "Madinah & Mosque Courtyard",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "medina mosque",
+        "nabawi mosque",
+        "islamic mosque courtyard"
+      ],
+      "wikimedia": [
+        "medina mosque"
+      ],
+      "archive": [
+        "medina mosque"
+      ]
+    },
+    {
+      "id": "sacred-islamic-arches",
+      "category": "sacred",
+      "label": "Islamic Arches & Geometry",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "islamic architecture arches",
+        "moroccan arches sunlight",
+        "andalusian courtyard"
+      ],
+      "wikimedia": [
+        "islamic architecture"
+      ],
+      "archive": [
+        "islamic architecture"
+      ]
+    },
+    {
+      "id": "sacred-mosque-sunset",
+      "category": "sacred",
+      "label": "Mosque Silhouette at Sunset",
+      "mood": "reflection",
+      "scrim": 0.48,
+      "pixabay": [
+        "mosque sunset silhouette",
+        "istanbul mosque dusk",
+        "mosque dome sunset"
+      ],
+      "wikimedia": [
+        "mosque sunset"
+      ],
+      "archive": [
+        "mosque sunset"
+      ]
+    },
+    {
+      "id": "sacred-marble-courtyard",
+      "category": "sacred",
+      "label": "Sunlit Marble Courtyard",
+      "mood": "serenity",
+      "scrim": 0.52,
+      "pixabay": [
+        "white mosque architecture",
+        "grand mosque courtyard",
+        "abu dhabi mosque"
+      ],
+      "wikimedia": [
+        "grand mosque"
+      ],
+      "archive": [
+        "mosque architecture"
+      ]
+    },
+    {
+      "id": "sacred-calligraphy-heritage",
+      "category": "sacred",
+      "label": "Quran & Heritage Art",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "quran book pages",
+        "islamic calligraphy",
+        "holy quran"
+      ],
+      "wikimedia": [
+        "quran calligraphy"
+      ],
+      "archive": [
+        "islamic calligraphy"
+      ]
+    },
+    {
+      "id": "sacred-minaret-twilight",
+      "category": "sacred",
+      "label": "Minaret Against Twilight Sky",
+      "mood": "awe",
+      "scrim": 0.46,
+      "pixabay": [
+        "mosque minaret night",
+        "minaret twilight sky",
+        "mosque dome clouds"
+      ],
+      "wikimedia": [
+        "mosque minaret"
+      ],
+      "archive": [
+        "mosque minaret"
+      ]
+    },
+    {
+      "id": "sacred-lantern-corridor",
+      "category": "sacred",
+      "label": "Lantern-Lit Arched Corridor",
+      "mood": "serenity",
+      "scrim": 0.44,
+      "pixabay": [
+        "moroccan lanterns arch",
+        "islamic lamp mosque",
+        "ornate lantern light"
+      ],
+      "wikimedia": [
+        "mosque lantern"
+      ],
+      "archive": [
+        "lantern arch"
+      ]
+    },
+    {
+      "id": "sacred-prayer-hall-light",
+      "category": "sacred",
+      "label": "Sunlight in Prayer Hall",
+      "mood": "mercy",
+      "scrim": 0.48,
+      "pixabay": [
+        "mosque interior light",
+        "mosque dome ceiling",
+        "sunlight mosque window"
+      ],
+      "wikimedia": [
+        "mosque interior"
+      ],
+      "archive": [
+        "mosque interior"
+      ]
+    },
+    {
+      "id": "sacred-jerusalem-skyline",
+      "category": "sacred",
+      "label": "Al-Aqsa & Historic Jerusalem",
+      "mood": "majesty",
+      "scrim": 0.5,
+      "pixabay": [
+        "jerusalem dome of the rock",
+        "al aqsa mosque",
+        "old city jerusalem sunset"
+      ],
+      "wikimedia": [
+        "dome of the rock jerusalem"
+      ],
+      "archive": [
+        "jerusalem old city"
+      ]
+    },
+    {
+      "id": "journey-forest-path",
+      "category": "journey",
+      "label": "Quiet Forest Path",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "forest path sunlight",
+        "winding trail woods",
+        "peaceful forest walk"
+      ],
+      "wikimedia": [
+        "forest path"
+      ],
+      "archive": [
+        "forest trail"
+      ]
+    },
+    {
+      "id": "journey-open-road-dawn",
+      "category": "journey",
+      "label": "Open Road at Dawn",
+      "mood": "hope",
+      "scrim": 0.5,
+      "pixabay": [
+        "empty road sunrise",
+        "straight road desert",
+        "mountain road dawn"
+      ],
+      "wikimedia": [
+        "road sunrise"
+      ],
+      "archive": [
+        "open road sunrise"
+      ]
+    },
+    {
+      "id": "journey-quiet-prayer-silhouette",
+      "category": "journey",
+      "label": "Contemplation & Prayer Silhouette",
+      "mood": "serenity",
+      "scrim": 0.46,
+      "pixabay": [
+        "muslim praying silhouette",
+        "dua hands sunset",
+        "peaceful prayer"
+      ],
+      "wikimedia": [
+        "prayer silhouette"
+      ],
+      "archive": [
+        "prayer silhouette"
+      ]
+    },
+    {
+      "id": "journey-window-contemplation",
+      "category": "journey",
+      "label": "Rain on Window & Reflection",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "rain on window",
+        "window sunlight curtains",
+        "quiet morning window"
+      ],
+      "wikimedia": [
+        "rain window"
+      ],
+      "archive": [
+        "rain window"
+      ]
+    },
+    {
+      "id": "journey-drifting-boat",
+      "category": "journey",
+      "label": "Wooden Boat on Calm Water",
+      "mood": "serenity",
+      "scrim": 0.5,
+      "pixabay": [
+        "wooden boat calm lake",
+        "rowboat misty water",
+        "lone boat sunset"
+      ],
+      "wikimedia": [
+        "wooden boat lake"
+      ],
+      "archive": [
+        "boat calm lake"
+      ]
+    },
+    {
+      "id": "journey-hourglass-sand",
+      "category": "journey",
+      "label": "Hourglass & Flowing Sand",
+      "mood": "reflection",
+      "scrim": 0.46,
+      "pixabay": [
+        "hourglass sand flowing",
+        "time sand closeup",
+        "falling sand slow motion"
+      ],
+      "wikimedia": [
+        "hourglass sand"
+      ],
+      "archive": [
+        "hourglass sand"
+      ]
+    },
+    {
+      "id": "journey-beach-footsteps",
+      "category": "journey",
+      "label": "Footsteps on Quiet Shore",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "empty beach waves",
+        "shoreline sunset calm",
+        "sand beach morning"
+      ],
+      "wikimedia": [
+        "beach shoreline"
+      ],
+      "archive": [
+        "beach waves calm"
+      ]
+    },
+    {
+      "id": "journey-misty-bridge",
+      "category": "journey",
+      "label": "Bridge Over Misty River",
+      "mood": "reflection",
+      "scrim": 0.5,
+      "pixabay": [
+        "bridge fog river",
+        "stone bridge forest",
+        "misty bridge morning"
+      ],
+      "wikimedia": [
+        "stone bridge forest"
+      ],
+      "archive": [
+        "bridge river fog"
+      ]
+    },
+    {
+      "id": "journey-summit-sunrise",
+      "category": "journey",
+      "label": "Mountain Summit Above Clouds",
+      "mood": "hope",
+      "scrim": 0.5,
+      "pixabay": [
+        "mountain peak above clouds",
+        "sunrise above clouds",
+        "high summit view"
+      ],
+      "wikimedia": [
+        "above clouds mountain"
+      ],
+      "archive": [
+        "mountain summit clouds"
+      ]
+    },
+    {
+      "id": "journey-peaceful-village",
+      "category": "journey",
+      "label": "Peaceful Village at Dusk",
+      "mood": "serenity",
+      "scrim": 0.48,
+      "pixabay": [
+        "mountain village dusk",
+        "peaceful valley village",
+        "countryside sunset"
+      ],
+      "wikimedia": [
+        "mountain village"
+      ],
+      "archive": [
+        "countryside village sunset"
+      ]
+    }
+  ]
+}
