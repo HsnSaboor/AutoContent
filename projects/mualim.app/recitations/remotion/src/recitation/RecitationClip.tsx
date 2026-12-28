@@ -108,12 +108,13 @@ const VerseBody: React.FC<{
     : -1;
   const blockFrames = verseBlock(verse);
   const enter = spring({ frame, fps, config: { damping: 20, stiffness: 170, mass: 0.7 }, durationInFrames: 16 });
-  const exit = interpolate(frame, [Math.max(16, blockFrames - 8), blockFrames], [1, 0], {
+  const exitStart = Math.max(0, blockFrames - 8);
+  const exit = interpolate(frame, [exitStart, Math.max(exitStart + 1, blockFrames)], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const verseOpacity = enter * exit;
-  const verseY = interpolate(enter, [0, 1], [16, 0]) + interpolate(exit, [1, 0], [0, -10]);
+  const verseY = interpolate(enter, [0, 1], [16, 0]) + interpolate(exit, [0, 1], [-10, 0]);
   const verseScale = interpolate(enter, [0, 1], [0.985, 1]);
   const words = verse.translationText.split(/\s+/).filter(Boolean);
 
