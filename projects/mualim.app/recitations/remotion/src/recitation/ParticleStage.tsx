@@ -7,21 +7,21 @@ import { font } from "../ds/tokens";
  * circles, suns, rub-el-hizb). The PWA renders them with its page fonts; in
  * the video they read as artifacts, so they are dropped.
  */
-// eslint-disable-next-line no-misleading-character-class -- Quranic combining marks we strip on purpose
-export const QURAN_ORNAMENTS = /[\u06DD\u06DE\u06DF\u06E0\u06E5\u06E6\u06E9]/g;
+// eslint-disable-next-line no-misleading-character-class -- Quranic standalone ornaments we strip (keep U+06E5/U+06E6 madd letters)
+export const QURAN_ORNAMENTS = /[\u06DD\u06DE\u06DF\u06E0\u06E9]/g;
 
 /**
  * Trim, drop bidi/zero-width controls that Uthmani-Hafs renders as boxes, and
  * strip legacy KFGQPC/Tanzil tanween-modifier meems (U+06ED / U+06E2) when they
- * follow tanween (U+064B–U+064D) — Uthmanic_Neo-COLOR lacks those GSUB ligatures
- * and stamps the small meem straight through the base letter. Genuine Iqlab on
- * noon (e.g. ذَنۢبِكَ, مِنۢ) is preserved intact.
+ * follow tanween (U+064B–U+064D, with optional shadda U+0651) — Uthmanic_Neo-COLOR
+ * lacks those GSUB ligatures and stamps the small meem straight through the base
+ * letter. Genuine Iqlab on noon (e.g. ذَنۢبِكَ, مِنۢ) is preserved intact.
  */
 export const cleanArabic = (word: string) =>
   word
     .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
     .replace(QURAN_ORNAMENTS, "")
-    .replace(/([\u064B-\u064D])[\u06E2\u06ED]/g, "$1")
+    .replace(/([\u064B-\u064D]\u0651?)[\u06E2\u06ED]/g, "$1")
     .trim();
 
 
@@ -155,7 +155,7 @@ export const TranslationLine: React.FC<{
   >
     {words.map((w, i) => (
       <span key={i} style={{ color: i === active ? accent : undefined, fontWeight: i === active ? 600 : 400 }}>
-        {cleanArabic(w)}
+        {w.trim()}
       </span>
     ))}
   </div>

@@ -121,10 +121,13 @@ const VerseBody: React.FC<{
   // One line at a time: 5 words on 9:16, 10 on 16:9, for Arabic and translation.
   const perPage = vertical ? 5 : 10;
   const arabicPages = Math.max(1, Math.ceil(verse.arabicWords.length / perPage));
+  const lastWordEndMs = verse.words[verse.words.length - 1]?.end ?? 0;
+  const afterRecitation =
+    inTranslation || (verse.words.length > 0 && (frame / fps) * 1000 > lastWordEndMs);
   const arabicPage =
     active >= 0
       ? Math.min(arabicPages - 1, Math.floor(active / perPage))
-      : inTranslation
+      : afterRecitation
         ? arabicPages - 1
         : 0;
   const arabicFrom = arabicPage * perPage;
