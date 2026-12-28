@@ -137,7 +137,8 @@ function loadClips(): ClipRecord[] | null {
     if (!trimmed) continue;
     try {
       const parsed = JSON.parse(trimmed) as ClipRecord;
-      if (parsed.id && parsed.url && Array.isArray(parsed.themes)) {
+      const minDim = Math.min(Number(parsed.width ?? 0), Number(parsed.height ?? 0));
+      if (parsed.id && parsed.url && Array.isArray(parsed.themes) && minDim >= 720) {
         clips.push(parsed);
       }
     } catch {

@@ -7,12 +7,14 @@ export const ScenicStage: React.FC<{
   scrim?: number;
   particles?: number;
   children?: React.ReactNode;
-}> = ({ bgVideo, scrim = 0.5, particles = 90, children }) => {
+}> = ({ bgVideo, scrim = 0.54, particles = 90, children }) => {
   if (!bgVideo) {
     return <BlackStage particles={particles}>{children}</BlackStage>;
   }
 
-  const veil = Math.min(0.85, Math.max(0.2, scrim));
+  // Enforce a contrast floor so white/gold/emerald typography stays readable
+  // even over bright snow, sunlit skies, or window highlights.
+  const veil = Math.min(0.82, Math.max(0.5, scrim));
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
@@ -36,15 +38,15 @@ export const ScenicStage: React.FC<{
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(4, 10, 9, 0.55) 0%, rgba(4, 10, 9, 0) 24%, rgba(4, 10, 9, 0) 74%, rgba(4, 10, 9, 0.62) 100%)",
+            "linear-gradient(180deg, rgba(3, 8, 7, 0.72) 0%, rgba(3, 8, 7, 0.14) 22%, rgba(3, 8, 7, 0.18) 70%, rgba(3, 8, 7, 0.78) 100%)",
           pointerEvents: "none",
         }}
       />
-      {/* Subtle radial vignette focusing attention on the center ayah */}
+      {/* Center readability cushion + subtle outer vignette */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(115% 80% at 50% 48%, transparent 38%, rgba(2, 6, 5, 0.58) 100%)",
+            "radial-gradient(95% 58% at 50% 45%, rgba(2, 7, 6, 0.28) 0%, rgba(2, 7, 6, 0.12) 55%, rgba(2, 6, 5, 0.56) 100%)",
           pointerEvents: "none",
         }}
       />

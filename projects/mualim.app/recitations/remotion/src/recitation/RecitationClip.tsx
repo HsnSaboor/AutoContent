@@ -3,9 +3,19 @@ import { Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } 
 import { languageById } from "./recitationData";
 import { activeWord } from "./ParticleStage";
 import { ScenicStage } from "./ScenicStage";
+import { EngagementPrompt } from "./EngagementPrompt";
 import { font } from "../ds/tokens";
 import "../fonts";
-import { BottomRail, END_CARD, EndCard, GlassAyah, Header, TYPE } from "./variants";
+import {
+  BottomRail,
+  END_CARD,
+  EndCard,
+  GlassAyah,
+  Header,
+  TEXT_SHADOW_STRONG,
+  TEXT_SHADOW_SUBTLE,
+  TYPE,
+} from "./variants";
 
 export type WordTimingProp = { w: number; start: number; end: number };
 
@@ -82,8 +92,7 @@ const VerseBody: React.FC<{
   visible: boolean;
   vertical: boolean;
   languageId: string;
-  hasBgVideo?: boolean;
-}> = ({ verse, visible, vertical, languageId, hasBgVideo = false }) => {
+}> = ({ verse, visible, vertical, languageId }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lang = languageById(languageId);
@@ -126,12 +135,12 @@ const VerseBody: React.FC<{
   const transFromIdx = transPage * perPage;
   const pageWords = words.slice(transFromIdx, transFromIdx + perPage);
 
-  // Fit the page inside the space between the header and the footer.
+  // Fit the page inside the space between the header and the elevated footer/engagement area.
   const { width, height } = useVideoConfig();
   const availW = width - (vertical ? 144 : 220);
-  const availH = height - (vertical ? 90 + 120 : 70 + 90) - (vertical ? 180 : 160);
+  const availH = height - (vertical ? 90 + 300 : 68 + 140) - (vertical ? 180 : 150);
   const baseArabic = TYPE(vertical).ayah;
-  const baseTrans = TYPE(vertical).trans * (lang.dir === "rtl" ? 1.25 : 1);
+  const baseTrans = TYPE(vertical).trans * (lang.dir === "rtl" ? 1.18 : 1);
   const arabicChars = pageArabic.join(" ").length;
   const transChars = visible ? pageWords.join(" ").length : 0;
   const scale = React.useMemo(() => {
@@ -141,8 +150,8 @@ const VerseBody: React.FC<{
       const arabicLines = Math.max(1, Math.ceil((arabicChars * 0.52 * af) / availW));
       const transLines = transChars ? Math.max(1, Math.ceil((transChars * 0.5 * tf) / availW)) : 0;
       const needed =
-        arabicLines * af * 1.6 + (transChars ? 40 * s + transLines * tf * 1.7 : 0);
-      if (needed <= availH * 0.95) return s;
+        arabicLines * af * 1.62 + (transChars ? 44 * s + transLines * tf * 1.55 : 0);
+      if (needed <= availH * 0.94) return s;
     }
     return 0.3;
   }, [availW, availH, baseArabic, baseTrans, arabicChars, transChars]);
@@ -158,7 +167,7 @@ const VerseBody: React.FC<{
         // Top-anchored: the ayah must not move when the translation line
         // grows from one line to two.
         justifyContent: "flex-start",
-        paddingTop: availH * 0.18,
+        paddingTop: availH * (vertical ? 0.16 : 0.12),
         opacity: enter,
       }}
     >
@@ -167,15 +176,15 @@ const VerseBody: React.FC<{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: (vertical ? 40 : 28) * scale,
-          maxWidth: vertical ? 940 : 1600,
+          gap: (vertical ? 44 : 32) * scale,
+          maxWidth: vertical ? 940 : 1620,
         }}
       >
         <GlassAyah
           words={pageArabic}
           active={activeLocal}
           fontSize={baseArabic * scale}
-          pastColor="#2f8f6f"
+          pastColor="#52e0aa"
           ayahNumber={arabicPage === arabicPages - 1 ? verse.ayah : undefined}
           wordStarts={verse.words.slice(arabicFrom, arabicFrom + perPage).map((w) => w.start)}
         />
@@ -185,15 +194,17 @@ const VerseBody: React.FC<{
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "center",
-              gap: "0.25em",
-              maxWidth: vertical ? 880 : 1400,
+              gap: "0.26em",
+              maxWidth: vertical ? 900 : 1480,
               fontFamily: lang.font,
               fontSize: baseTrans * scale,
-              lineHeight: 1.7,
-              color: "rgba(244,239,228,0.72)",
+              fontWeight: 600,
+              lineHeight: 1.55,
+              letterSpacing: "-0.005em",
+              color: "rgba(255, 252, 245, 0.96)",
               textAlign: "center",
               direction: lang.dir,
-              textShadow: hasBgVideo ? "0 2px 14px rgba(0,0,0,0.75)" : undefined,
+              textShadow: TEXT_SHADOW_STRONG,
             }}
           >
             {pageWords.map((w, i) => (
@@ -201,7 +212,7 @@ const VerseBody: React.FC<{
                 key={i}
                 style={{
                   // Color only: a weight change reflows the line and flickers.
-                  color: i + transFromIdx === activeGloss ? "#dca54c" : undefined,
+                  color: i + transFromIdx === activeGloss ? "#ffd57a" : undefined,
                 }}
               >
                 {w}
@@ -224,7 +235,15 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
   const total = last ? (starts[starts.length - 1] ?? INTRO) + verseBlock(last) : INTRO;
   const lang = languageById(props.languageId);
   const showTranslation = props.variant !== "arabic";
-  const hasBgVideo = Boolean(props.bgVideo);
+
+  // Schedule the Follow + Like motion graphic cleanly for both Shorts and Longs.
+  const ENGAGE_DURATION = 135;
+  const isLongVideo = total > FPS * 180;
+  const engageStarts = isLongVideo
+    ? [Math.round(total * 0.15), Math.round(total * 0.75)]
+    : total > INTRO + ENGAGE_DURATION + 30
+      ? [Math.max(INTRO + 45, Math.round(total * 0.52))]
+      : [];
 
   return (
     <ScenicStage
@@ -235,7 +254,9 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
       <div
         style={{
           position: "absolute",
-          inset: vertical ? "90px 72px 120px" : "70px 110px 90px",
+          // Lifted bottom inset moves reference • www.mualim.app toward vertical center
+          // and keeps it clear of Shorts/Reels/TikTok bottom overlays.
+          inset: vertical ? "90px 72px 260px" : "68px 110px 96px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -258,27 +279,54 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
               visible={showTranslation}
               vertical={vertical}
               languageId={props.languageId}
-              hasBgVideo={hasBgVideo}
             />
           </Sequence>
         ))}
         <div
           style={{
             display: "flex",
-            justifyContent: "center",
+            flexDirection: "column",
             alignItems: "center",
-            gap: 18,
-            fontFamily: font.sans,
-            fontSize: TYPE(vertical).footer,
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-            color: "rgba(244,239,228,0.35)",
-            textShadow: hasBgVideo ? "0 2px 14px rgba(0,0,0,0.75)" : undefined,
+            gap: vertical ? 24 : 16,
           }}
         >
-          <span>{props.reference}</span>
-          <span style={{ width: 4, height: 4, borderRadius: 4, backgroundColor: "rgba(220,165,76,0.7)" }} />
-          <span style={{ color: "rgba(220,165,76,0.85)" }}>www.mualim.app</span>
+          <div
+            style={{
+              display: "inline-flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 18,
+              padding: vertical ? "12px 30px" : "10px 28px",
+              borderRadius: 999,
+              backgroundColor: "rgba(6, 13, 11, 0.66)",
+              border: "1px solid rgba(255, 224, 150, 0.32)",
+              boxShadow: "0 10px 28px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.18)",
+              backdropFilter: "blur(14px) saturate(150%)",
+              fontFamily: font.sans,
+              fontSize: TYPE(vertical).footer,
+              fontWeight: 700,
+              letterSpacing: "0.24em",
+              textTransform: "uppercase",
+              color: "#f8f4ec",
+              textShadow: TEXT_SHADOW_SUBTLE,
+            }}
+          >
+            <span>{props.reference}</span>
+            <span style={{ width: 5, height: 5, borderRadius: 5, backgroundColor: "#ffd57a" }} />
+            <span style={{ color: "#ffd57a" }}>www.mualim.app</span>
+          </div>
+          <div style={{ minHeight: vertical ? 72 : 64, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            {engageStarts.map((fromFrame, idx) => (
+              <Sequence
+                key={`engage-${idx}`}
+                from={fromFrame}
+                durationInFrames={ENGAGE_DURATION}
+                layout="none"
+              >
+                <EngagementPrompt vertical={vertical} durationInFrames={ENGAGE_DURATION} />
+              </Sequence>
+            ))}
+          </div>
         </div>
       </div>
       <BottomRail progress={frame / total} />

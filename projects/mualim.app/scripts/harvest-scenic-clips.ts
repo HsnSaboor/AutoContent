@@ -555,8 +555,11 @@ class PixabayHarvester {
       const large = hit.videos?.large;
       const medium = hit.videos?.medium;
 
-      const isHD = (v: any) =>
-        Boolean(v?.url) && (Number(v.width ?? 0) >= 1280 || Number(v.height ?? 0) >= 1280);
+      const isHD = (v: any) => {
+        const w = Number(v?.width ?? 0);
+        const h = Number(v?.height ?? 0);
+        return Boolean(v?.url) && Math.min(w, h) >= 720 && Math.max(w, h) >= 1280;
+      };
 
       const chosen = isHD(large) ? large : isHD(medium) ? medium : null;
       if (!chosen) continue;
@@ -785,7 +788,7 @@ async function harvestWikimedia(
         const height = Number(info.height ?? 0);
         const size = Number(info.size ?? 0);
         const duration = Math.round(Number(info.duration ?? 10));
-        if (width < 1280 && height < 1280) continue;
+        if (Math.min(width, height) < 720 || Math.max(width, height) < 1280) continue;
         if (size > MAX_FILE_SIZE_WIKI) continue;
         if (duration < 4) continue;
 
@@ -897,7 +900,7 @@ async function harvestArchive(
           const chosen = mp4Candidates[0];
           const width = Number(chosen.width || 1280);
           const height = Number(chosen.height || 720);
-          if (width < 1280 && height < 1280) continue;
+          if (Math.min(width, height) < 720 || Math.max(width, height) < 1280) continue;
 
           const duration = parseDuration(chosen.length) || 20;
           if (duration < 4) continue;

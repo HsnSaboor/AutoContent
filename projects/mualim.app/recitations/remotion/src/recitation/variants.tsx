@@ -49,13 +49,19 @@ export type ShortProps = {
  */
 export const TYPE = (vertical: boolean) =>
   vertical
-    ? { ayah: 104, ayahHero: 76, ayahLong: 104, trans: 38, transHero: 46, transLong: 40, brand: 26, name: 22, meta: 17, footer: 19 }
-    : { ayah: 104, ayahHero: 76, ayahLong: 112, trans: 42, transHero: 50, transLong: 44, brand: 24, name: 24, meta: 18, footer: 18 };
+    ? { ayah: 104, ayahHero: 76, ayahLong: 104, trans: 54, transHero: 56, transLong: 52, brand: 28, name: 24, meta: 18, footer: 21 }
+    : { ayah: 104, ayahHero: 76, ayahLong: 112, trans: 56, transHero: 58, transLong: 54, brand: 26, name: 26, meta: 19, footer: 21 };
 
-/** App emerald (lit for black), gold highlight, paper ink. */
-const EMERALD_LIT = "#2f8f6f";
-const YELLOW = "#dca54c";
-const CREAM = "#f4efe4";
+/** Multi-layer crisp shadows so text stays legible over any bright or dark scenic footage. */
+export const TEXT_SHADOW_STRONG =
+  "0 2px 10px rgba(0, 0, 0, 0.92), 0 4px 26px rgba(0, 0, 0, 0.76), 0 0 2px rgba(0, 0, 0, 0.95)";
+export const TEXT_SHADOW_SUBTLE =
+  "0 1px 6px rgba(0, 0, 0, 0.90), 0 3px 16px rgba(0, 0, 0, 0.68)";
+
+/** App emerald (lit for dark glass), luminous gold highlight, warm cream ink. */
+const EMERALD_LIT = "#38c993";
+const YELLOW = "#ffd57a";
+const CREAM = "#f8f4ec";
 
 const flag = (cc: string) =>
   cc.toUpperCase().replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
@@ -166,9 +172,10 @@ export const Header: React.FC<{
           style={{
             fontFamily: font.sans,
             fontSize: TYPE(vertical).brand * scale,
-            fontWeight: 600,
+            fontWeight: 700,
             letterSpacing: "-0.02em",
             color: CREAM,
+            textShadow: TEXT_SHADOW_SUBTLE,
           }}
         >
           Mualim
@@ -177,16 +184,26 @@ export const Header: React.FC<{
       <div style={{ display: "flex", alignItems: "center", gap: 14 * scale }}>
         <Avatar src={reciterAvatarUrl} name={reciterName} size={54 * scale} />
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <span style={{ fontFamily: font.sans, fontSize: TYPE(vertical).name * scale, fontWeight: 600, color: CREAM }}>
+          <span
+            style={{
+              fontFamily: font.sans,
+              fontSize: TYPE(vertical).name * scale,
+              fontWeight: 700,
+              color: CREAM,
+              textShadow: TEXT_SHADOW_SUBTLE,
+            }}
+          >
             {reciterName}
           </span>
           <span
             style={{
               fontFamily: font.sans,
               fontSize: TYPE(vertical).meta * scale,
+              fontWeight: 600,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "rgba(244,239,228,0.5)",
+              color: "rgba(248,244,236,0.86)",
+              textShadow: TEXT_SHADOW_SUBTLE,
             }}
           >
             {reciterStyle}
@@ -198,18 +215,36 @@ export const Header: React.FC<{
           display: "flex",
           alignItems: "center",
           gap: 10 * scale,
-          padding: `${8 * scale}px ${16 * scale}px`,
+          padding: `${9 * scale}px ${18 * scale}px`,
           borderRadius: 999,
-          border: "1px solid rgba(244,239,228,0.18)",
-          backgroundColor: "rgba(244,239,228,0.05)",
+          border: "1px solid rgba(255,224,150,0.34)",
+          backgroundColor: "rgba(6,13,11,0.68)",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.20)",
+          backdropFilter: "blur(14px) saturate(150%)",
         }}
       >
         <span style={{ fontSize: 22 * scale }}>{countryCode ? flag(countryCode) : ""}</span>
-        <span style={{ fontFamily: font.sans, fontSize: TYPE(vertical).meta * scale, fontWeight: 600, color: CREAM }}>
+        <span
+          style={{
+            fontFamily: font.sans,
+            fontSize: TYPE(vertical).meta * scale,
+            fontWeight: 700,
+            color: CREAM,
+            textShadow: TEXT_SHADOW_SUBTLE,
+          }}
+        >
           {lang.label}
         </span>
         {translationName ? (
-          <span style={{ fontFamily: font.sans, fontSize: TYPE(vertical).meta * scale - 1, color: "rgba(244,239,228,0.55)" }}>
+          <span
+            style={{
+              fontFamily: font.sans,
+              fontSize: TYPE(vertical).meta * scale - 1,
+              fontWeight: 600,
+              color: "rgba(248,244,236,0.86)",
+              textShadow: TEXT_SHADOW_SUBTLE,
+            }}
+          >
             {translationName}
           </span>
         ) : null}
@@ -234,15 +269,15 @@ export const GlassAyah: React.FC<{
 }> = ({ words, active, fontSize, pastColor, ayahNumber, wordStarts }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  // A fixed height keeps the pill from jumping between words or pages.
-  const pillHeight = fontSize * 1.8;
+  // Tighter, sculpted height so the liquid-glass capsule frames the active word cleanly.
+  const pillHeight = fontSize * 1.48;
   // Deterministic spring clock: time since the active word started.
   const activeStart = active >= 0 ? ((wordStarts?.[active] ?? 0) / 1000) * fps : 0;
   const pill = spring({
     frame: frame - activeStart,
     fps,
-    config: { damping: 22, stiffness: 160, mass: 0.5 },
-    durationInFrames: 10,
+    config: { damping: 20, stiffness: 185, mass: 0.45 },
+    durationInFrames: 12,
   });
 
   return (
@@ -253,11 +288,11 @@ export const GlassAyah: React.FC<{
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
-        gap: fontSize * 0.3,
+        gap: fontSize * 0.34,
         fontFamily: font.quran,
         fontSize,
-        lineHeight: 1.6,
-        padding: "10px 0",
+        lineHeight: 1.62,
+        padding: "12px 0",
       }}
     >
       {words.map((w, i) => {
@@ -273,7 +308,9 @@ export const GlassAyah: React.FC<{
               position: "relative",
               display: "inline-block",
               color: on ? YELLOW : i < active ? pastColor : CREAM,
-              textShadow: on ? "0 0 34px rgba(220,165,76,0.55)" : "none",
+              textShadow: on
+                ? "0 2px 12px rgba(0,0,0,0.96), 0 0 28px rgba(255,213,122,0.52)"
+                : TEXT_SHADOW_STRONG,
             }}
           >
             {on ? (
@@ -281,35 +318,36 @@ export const GlassAyah: React.FC<{
                 className="squircle-pill"
                 style={{
                   position: "absolute",
-                  left: "-0.22em",
-                  right: "-0.22em",
+                  left: "-0.26em",
+                  right: "-0.26em",
                   top: "50%",
                   height: pillHeight,
                   translate: "0 -50%",
-                  borderRadius: 999,
+                  borderRadius: Math.round(fontSize * 0.36),
                   overflow: "hidden",
-                  // Glass: a specular pool top-left over a warm tint, with a lit rim.
+                  // Smoked obsidian-gold liquid glass: dark core for high Arabic contrast,
+                  // delicate top specular rim & warm gold refraction at the base.
                   background:
-                    "radial-gradient(120% 90% at 28% 4%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 36%, rgba(255,255,255,0.02) 62%), linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.03) 22%, rgba(255,255,255,0.02) 78%, rgba(220,165,76,0.16) 100%), linear-gradient(140deg, rgba(220,165,76,0.20) 0%, rgba(255,255,255,0.06) 48%, rgba(220,165,76,0.14) 100%)",
-                  border: "1px solid rgba(255,255,255,0.34)",
+                    "radial-gradient(125% 75% at 50% 0%, rgba(255,244,214,0.16) 0%, rgba(255,244,214,0.03) 42%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(16,28,24,0.82) 0%, rgba(7,14,12,0.88) 58%, rgba(28,22,10,0.86) 100%)",
+                  border: "1.5px solid rgba(255,218,138,0.62)",
                   boxShadow:
-                    "0 10px 34px rgba(0,0,0,0.35), 0 0 26px rgba(220,165,76,0.20), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -10px 18px rgba(255,255,255,0.06)",
-                  backdropFilter: "blur(12px) saturate(150%)",
-                  scale: `${0.7 + pill * 0.3}`,
+                    "0 14px 36px rgba(0,0,0,0.62), 0 0 32px rgba(220,165,76,0.28), inset 0 1.5px 0 rgba(255,248,230,0.44), inset 0 -10px 22px rgba(220,165,76,0.16)",
+                  backdropFilter: "blur(18px) saturate(160%)",
+                  scale: `${0.82 + pill * 0.18}`,
                   opacity: pill,
                 }}
               >
-                {/* One sheen sweep per word change. Transform only, no repaint. */}
+                {/* Delicate specular sheen sweep on word change. */}
                 <span
                   style={{
                     position: "absolute",
-                    top: "-20%",
-                    bottom: "-20%",
-                    width: "52%",
-                    rotate: "8deg",
-                    translate: `${-70 + pill * 190}% 0`,
+                    top: "-25%",
+                    bottom: "-25%",
+                    width: "44%",
+                    rotate: "12deg",
+                    translate: `${-90 + pill * 230}% 0`,
                     background:
-                      "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.30) 38%, rgba(255,255,255,0.62) 50%, rgba(255,255,255,0.30) 62%, rgba(255,255,255,0) 100%)",
+                      "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,244,214,0.18) 42%, rgba(255,255,255,0.34) 50%, rgba(255,244,214,0.18) 58%, rgba(255,255,255,0) 100%)",
                   }}
                 />
               </span>
@@ -319,21 +357,23 @@ export const GlassAyah: React.FC<{
         );
       })}
       {ayahNumber ? (
-        // One marker, monochrome gold: a ring around the ayah number. The mushaf
-        // ۝ glyph is a color font (pink and teal), so it is not used here.
+        // One marker, monochrome gold: a smoked-glass ring around the ayah number.
         <span
           style={{
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            width: fontSize * 0.62,
-            height: fontSize * 0.62,
+            width: fontSize * 0.64,
+            height: fontSize * 0.64,
             borderRadius: "50%",
-            border: "1px solid rgba(220,165,76,0.55)",
-            boxShadow: "inset 0 0 18px rgba(220,165,76,0.18)",
+            backgroundColor: "rgba(6, 13, 11, 0.72)",
+            border: "1.5px solid rgba(255,218,138,0.72)",
+            boxShadow: "0 6px 18px rgba(0,0,0,0.55), inset 0 0 18px rgba(220,165,76,0.22)",
             color: YELLOW,
             fontFamily: font.sans,
-            fontSize: fontSize * 0.3,
+            fontSize: fontSize * 0.31,
+            fontWeight: 700,
+            textShadow: TEXT_SHADOW_SUBTLE,
             marginInlineStart: fontSize * 0.16,
             alignSelf: "center",
           }}
@@ -382,10 +422,11 @@ export const EndCard: React.FC = () => {
         style={{
           fontFamily: font.sans,
           fontSize: 104,
-          fontWeight: 600,
+          fontWeight: 700,
           letterSpacing: "-0.03em",
           color: CREAM,
           textAlign: "center",
+          textShadow: TEXT_SHADOW_STRONG,
         }}
       >
         Read, listen, memorize.
@@ -399,7 +440,8 @@ export const EndCard: React.FC = () => {
             color: "#04120d",
             fontFamily: font.sans,
             fontSize: 32,
-            fontWeight: 600,
+            fontWeight: 700,
+            boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
           }}
         >
           Start reading free
@@ -412,6 +454,7 @@ export const EndCard: React.FC = () => {
             backgroundColor: "#f7f2e7",
             padding: 12,
             display: "flex",
+            boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
           }}
         >
           <svg viewBox={qrViewBox} width="100%" height="100%" shapeRendering="crispEdges">
@@ -423,9 +466,11 @@ export const EndCard: React.FC = () => {
         style={{
           fontFamily: font.sans,
           fontSize: 26,
+          fontWeight: 600,
           letterSpacing: "0.2em",
           textTransform: "uppercase",
-          color: "rgba(244,239,228,0.5)",
+          color: "rgba(248,244,236,0.88)",
+          textShadow: TEXT_SHADOW_SUBTLE,
         }}
       >
         mualim.app · free on Google Play

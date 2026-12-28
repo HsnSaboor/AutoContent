@@ -153,6 +153,7 @@ if (existsSync(jsonlPath)) {
 
 const bySource: Record<string, number> = {};
 const byOrientation: Record<string, number> = {};
+const byResolution: Record<string, number> = { "4K (2160p+)": 0, "1440p": 0, "1080p": 0, "720p": 0, "<720p": 0 };
 const byTheme: Record<string, number> = {};
 for (const id of themeIds) byTheme[id] = 0;
 
@@ -167,6 +168,19 @@ if (rawClips) {
       continue;
     }
     seenIds.add(clip.id);
+    const minDim = Math.min(Number(clip.width ?? 0), Number(clip.height ?? 0));
+    if (minDim < 720) {
+      byResolution["<720p"]++;
+      errors.push(`Clip ${clip.id} below 720p floor (${clip.width}x${clip.height})`);
+    } else if (minDim >= 2160) {
+      byResolution["4K (2160p+)"]++;
+    } else if (minDim >= 1440) {
+      byResolution["1440p"]++;
+    } else if (minDim >= 1080) {
+      byResolution["1080p"]++;
+    } else {
+      byResolution["720p"]++;
+    }
     bySource[clip.source] = (bySource[clip.source] ?? 0) + 1;
     byOrientation[clip.orientation] = (byOrientation[clip.orientation] ?? 0) + 1;
     for (const t of clip.themes) {
@@ -199,6 +213,7 @@ const summary = {
   uniqueClips: seenIds.size,
   bySource,
   byOrientation,
+  byResolution,
   minClipsPerTheme: minThemeCount,
   errors: errors.length,
 };
