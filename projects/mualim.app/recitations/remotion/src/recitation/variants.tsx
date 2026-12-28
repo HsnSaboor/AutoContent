@@ -10,7 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { languageById } from "./recitationData";
-import { BlackStage, QURAN_ORNAMENTS, ReciterChip, activeWord } from "./ParticleStage";
+import { BlackStage, ReciterChip, activeWord, cleanArabic } from "./ParticleStage";
 import { font } from "../ds/tokens";
 import "../fonts";
 import {
@@ -297,10 +297,7 @@ export const GlassAyah: React.FC<{
     >
       {words.map((w, i) => {
         const on = i === active;
-        const clean = w
-          .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
-          .replace(QURAN_ORNAMENTS, "")
-          .trim();
+        const clean = cleanArabic(w);
         return (
           <span
             key={i}

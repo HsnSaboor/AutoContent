@@ -10,11 +10,18 @@ import { font } from "../ds/tokens";
 // eslint-disable-next-line no-misleading-character-class -- Quranic combining marks we strip on purpose
 export const QURAN_ORNAMENTS = /[\u06DD\u06DE\u06DF\u06E0\u06E5\u06E6\u06E9]/g;
 
-/** Trim and drop bidi/zero-width controls that Uthmani-Hafs renders as boxes. */
+/**
+ * Trim, drop bidi/zero-width controls that Uthmani-Hafs renders as boxes, and
+ * strip legacy KFGQPC/Tanzil tanween-modifier meems (U+06ED / U+06E2) when they
+ * follow tanween (U+064B–U+064D) — Uthmanic_Neo-COLOR lacks those GSUB ligatures
+ * and stamps the small meem straight through the base letter. Genuine Iqlab on
+ * noon (e.g. ذَنۢبِكَ, مِنۢ) is preserved intact.
+ */
 export const cleanArabic = (word: string) =>
   word
     .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
     .replace(QURAN_ORNAMENTS, "")
+    .replace(/([\u064B-\u064D])[\u06E2\u06ED]/g, "$1")
     .trim();
 
 
