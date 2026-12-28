@@ -1,6 +1,7 @@
 {
   "youtube": {
     "reciters": ["mishari-rashid-al-afasy-murattal", "ahmad-alnufais-murattal"],
+    "rules": [],
     "reason": "Content ID claim blocks longer uploads of this recitation; other platforms are unaffected"
   }
 }

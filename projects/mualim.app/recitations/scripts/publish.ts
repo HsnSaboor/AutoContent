@@ -32,10 +32,31 @@ const immediate = args.immediate === "true";
 const resultsPath = args.results ?? "post-results.json";
 const exclusionsPath =
   args.exclusions ?? join(import.meta.dir, "../../catalog/platformExclusions.json");
-type Exclusion = { reciters?: string[]; reason?: string };
+type ExclusionRule = {
+  reciter: string;
+  surahs?: number[];
+  ranges?: string[];
+  kind?: "short" | "long";
+  reason?: string;
+};
+type Exclusion = { reciters?: string[]; rules?: ExclusionRule[]; reason?: string };
 const exclusions: Record<string, Exclusion> = existsSync(exclusionsPath)
   ? (JSON.parse(readFileSync(exclusionsPath, "utf8")) as Record<string, Exclusion>)
   : {};
+function exclusionReason(platform: string, job: ManifestJob): string | null {
+  const ex = exclusions[platform];
+  if (!ex || !job.reciter) return null;
+  if (ex.reciters?.includes(job.reciter)) return ex.reason ?? "excluded reciter";
+  const rangeKey = job.surah !== undefined && job.from !== undefined && job.to !== undefined ? `${job.surah}:${job.from}-${job.to}` : "";
+  for (const rule of ex.rules ?? []) {
+    if (rule.reciter !== job.reciter) continue;
+    if (rule.kind && rule.kind !== job.kind) continue;
+    const surahMatch = !rule.surahs?.length || (job.surah !== undefined && rule.surahs.includes(job.surah));
+    const rangeMatch = !rule.ranges?.length || (rangeKey !== "" && rule.ranges.includes(rangeKey));
+    if (surahMatch && rangeMatch) return rule.reason ?? ex.reason ?? "excluded video rule";
+  }
+  return null;
+}
 const SMC = process.env.SMC_BIN ?? "smc";
 const BASE_ARGS = (process.env.SMC_BASE_ARGS ?? "").split(" ").filter(Boolean);
 
@@ -62,6 +83,9 @@ if (!manifestPath) throw new Error("usage: bun scripts/publish.ts --manifest=<jo
 type ManifestJob = {
   key: string;
   kind: "short" | "long";
+  surah?: number;
+  from?: number;
+  to?: number;
   title: string;
   schedule?: string;
   platforms?: string[];
@@ -71,6 +95,21 @@ type ManifestJob = {
 
 const run = (cmd: string[]) =>
   execFileSync(cmd[0]!, cmd.slice(1), { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+
+async function runWithRetry(cmd: string[], attempts = 3): Promise<string> {
+  const delays = [0, 5000, 12000];
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    if (delays[i]! > 0) await sleep(delays[i]!);
+    try {
+      return run(cmd);
+    } catch (err) {
+      lastErr = err;
+      console.warn(`command failed (attempt ${i + 1}/${attempts}): ${cmd.slice(0, 5).join(" ")}`);
+    }
+  }
+  throw lastErr;
+}
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -92,11 +131,11 @@ function accounts(profile: string): Record<string, string> {
 // One upload per workspace and file: the same clip goes to two platforms in a
 // workspace, but a different clip must never reuse the first upload.
 const mediaCache = new Map<string, string>();
-function uploadMedia(profile: string, file: string): string {
+async function uploadMedia(profile: string, file: string): Promise<string> {
   const cacheKey = `${profile}\u0000${file}`;
   const cached = mediaCache.get(cacheKey);
   if (cached) return cached;
-  const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "media", "upload", file, "--json"]);
+  const raw = await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "media", "upload", file, "--json"]);
   const url = (JSON.parse(raw) as { data?: { url?: string } }).data?.url;
   if (!url) throw new Error(`media upload returned no url for ${file}`);
   mediaCache.set(cacheKey, url);
@@ -112,6 +151,8 @@ function findMp4(dir: string): string | null {
 type Created = { profile: string; platform: string; jobKey: string; postId: string };
 const created: Created[] = [];
 const results: Array<Record<string, unknown>> = [];
+const expectedByPlatform: Record<string, number> = {};
+const scheduledByPlatform: Record<string, number> = {};
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { jobs: ManifestJob[] };
 const durationOf = (file: string) =>
   Number(
@@ -151,18 +192,21 @@ for (const job of manifest.jobs) {
   for (const { platform, profile } of PLATFORMS) {
     if (!allowed.has(platform)) continue;
     if (job.kind === "long" && SHORTS_ONLY.has(platform)) continue;
-    if (exclusions[platform]?.reciters?.includes(job.reciter ?? "")) {
-      console.warn(`skip ${job.key}/${platform}: ${exclusions[platform]?.reason ?? "excluded reciter"}`);
+    const exReason = exclusionReason(platform, job);
+    if (exReason) {
+      console.warn(`skip ${job.key}/${platform}: ${exReason}`);
       continue;
     }
     if (seconds > (MAX_SECONDS[platform] ?? Infinity)) {
       console.warn(`skip ${job.key}/${platform}: ${Math.round(seconds)}s exceeds the platform limit`);
       continue;
     }
+    expectedByPlatform[platform] = (expectedByPlatform[platform] ?? 0) + 1;
     const caption = job.captions[platform];
     const accountId = accounts(profile)[platform];
     if (!caption || !accountId) {
       console.warn(`skip ${job.key}/${platform}: ${!caption ? "no caption" : "no connected account"}`);
+      results.push({ job: job.key, platform, status: !caption ? "no-caption" : "no-account" });
       continue;
     }
     if (dryRun) {
@@ -172,6 +216,7 @@ for (const job of manifest.jobs) {
         "--title", job.title,
         "--body", caption,
       ]);
+      scheduledByPlatform[platform] = (scheduledByPlatform[platform] ?? 0) + 1;
       console.log(`draft ${platform} ${job.key}`);
       continue;
     }
@@ -179,7 +224,7 @@ for (const job of manifest.jobs) {
     const payload = {
       content: caption,
       title: job.title,
-      mediaItems: [{ url: uploadMedia(profile, mp4) }],
+      mediaItems: [{ url: await uploadMedia(profile, mp4) }],
       platforms: [{ platform, accountId }],
       // Without a future time the API saves a draft; publishNow sends it.
       ...(scheduledFor ? { scheduledFor } : { publishNow: true }),
@@ -188,7 +233,7 @@ for (const job of manifest.jobs) {
     writeFileSync(tmp, JSON.stringify(payload));
 
     const check = JSON.parse(
-      run([SMC, "--profile", profile, ...BASE_ARGS, "api", "POST", "/posts/validations", "--data", `@${tmp}`, "--json"]),
+      await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "api", "POST", "/posts/validations", "--data", `@${tmp}`, "--json"]),
     ) as { data?: { valid?: boolean; issues?: unknown[] } };
     if (check.data?.valid === false) {
       console.error(`invalid ${platform} ${job.key}: ${JSON.stringify(check.data.issues)}`);
@@ -197,7 +242,7 @@ for (const job of manifest.jobs) {
     }
 
     const body = JSON.parse(
-      run([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
+      await runWithRetry([SMC, "--profile", profile, ...BASE_ARGS, "posts", "create", "--file", tmp, "--json"]),
     ) as { data?: { id?: string; post?: { _id?: string; id?: string } } };
     const postId = body.data?.id ?? body.data?.post?._id ?? body.data?.post?.id;
     if (!postId) {
@@ -205,6 +250,7 @@ for (const job of manifest.jobs) {
       results.push({ job: job.key, platform, status: "no-id" });
       continue;
     }
+    scheduledByPlatform[platform] = (scheduledByPlatform[platform] ?? 0) + 1;
     console.log(`created ${platform} ${postId}`);
     created.push({ profile, platform, jobKey: job.key, postId });
   }
@@ -242,5 +288,12 @@ if (!dryRun && created.length && !immediate && !args.schedule) {
   for (const c of pending.values()) results.push({ job: c.jobKey, platform: c.platform, postId: c.postId, status: "timeout" });
 }
 
-writeFileSync(resultsPath, `${JSON.stringify({ dryRun, results }, null, 2)}\n`);
-console.log(JSON.stringify({ dryRun, created: created.length, results: results.length, file: resultsPath }));
+const summary = { dryRun, expectedByPlatform, scheduledByPlatform, results };
+writeFileSync(resultsPath, `${JSON.stringify(summary, null, 2)}\n`);
+console.log(JSON.stringify({ dryRun, created: created.length, expectedByPlatform, scheduledByPlatform, file: resultsPath }));
+const shortfalls = Object.entries(expectedByPlatform)
+  .filter(([p, exp]) => (scheduledByPlatform[p] ?? 0) < exp)
+  .map(([p, exp]) => `${p}: ${scheduledByPlatform[p] ?? 0}/${exp}`);
+if (!dryRun && shortfalls.length > 0) {
+  throw new Error(`platform post shortfall detected (${shortfalls.join(", ")})`);
+}

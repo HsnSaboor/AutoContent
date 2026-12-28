@@ -250,15 +250,23 @@ export async function translationPage(slug: string, page: number): Promise<ToonR
       `https://raw.githubusercontent.com/HsnSaboor/quran-api-toon/main/translations/${slug}/pages/${page}.toon`,
     ];
     let last = 0;
-    for (const url of urls) {
-      const res = await fetch(url);
-      if (res.ok) {
-        mkdirSync(dirname(dest), { recursive: true });
-        writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
-        last = 200;
-        break;
+    const delays = [0, 600, 1800, 4000];
+    outer: for (let attempt = 0; attempt < delays.length; attempt++) {
+      if (delays[attempt]! > 0) await new Promise((r) => setTimeout(r, delays[attempt]!));
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            mkdirSync(dirname(dest), { recursive: true });
+            writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+            last = 200;
+            break outer;
+          }
+          last = res.status;
+        } catch {
+          last = 599;
+        }
       }
-      last = res.status;
     }
     if (last !== 200) throw new Error(`${slug} page ${page} -> ${last}`);
   }

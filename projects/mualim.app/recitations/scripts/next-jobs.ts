@@ -26,15 +26,41 @@ for (const arg of process.argv.slice(2)) {
 }
 
 type Range = { id: string; surah: number; from: number; to: number; title: string; priority: number };
-type Exclusion = { reciters?: string[]; reason?: string };
+type ExclusionRule = {
+  reciter: string;
+  surahs?: number[];
+  ranges?: string[];
+  kind?: "short" | "long";
+  reason?: string;
+};
+type Exclusion = { reciters?: string[]; rules?: ExclusionRule[]; reason?: string };
 
 const STATE = join(import.meta.dir, "../state/recitations.json");
 const ranges = JSON.parse(readFileSync(join(CATALOG, "popularRanges.json"), "utf8")) as Range[];
 const reciters = catalog("reciters");
 const translations = catalog("translations");
 const exclusions = JSON.parse(readFileSync(join(CATALOG, "platformExclusions.json"), "utf8")) as Record<string, Exclusion>;
-const excludedOn = (platform: string, slug: string) =>
-  exclusions[platform]?.reciters?.includes(slug) ?? false;
+const excludedOn = (
+  platform: string,
+  slug: string,
+  surah?: number,
+  from?: number,
+  to?: number,
+  kind?: "short" | "long",
+): boolean => {
+  const ex = exclusions[platform];
+  if (!ex) return false;
+  if (ex.reciters?.includes(slug)) return true;
+  const rangeKey = surah !== undefined && from !== undefined && to !== undefined ? `${surah}:${from}-${to}` : "";
+  for (const rule of ex.rules ?? []) {
+    if (rule.reciter !== slug) continue;
+    if (rule.kind && kind && rule.kind !== kind) continue;
+    const surahMatch = !rule.surahs?.length || (surah !== undefined && rule.surahs.includes(surah));
+    const rangeMatch = !rule.ranges?.length || (rangeKey !== "" && rule.ranges.includes(rangeKey));
+    if (surahMatch && rangeMatch) return true;
+  }
+  return false;
+};
 
 const ordered: CatalogItem[] =
   (args.order ?? "audio-first") === "audio-first"
@@ -70,10 +96,17 @@ function platformsFor(kind: "short" | "long", dailyShortIndex: number): string[]
   return kind === "long" ? ALL_LONG : ALL_SHORT;
 }
 
-function nextSafeReciter(fromIndex: number, platform: string) {
+function nextSafeReciter(
+  fromIndex: number,
+  platform: string,
+  surah?: number,
+  from?: number,
+  to?: number,
+  kind?: "short" | "long",
+) {
   for (let step = 1; step <= R; step++) {
     const candidate = reciters[(fromIndex + step) % R]!;
-    if (!excludedOn(platform, String(candidate.cdnSlug))) return candidate;
+    if (!excludedOn(platform, String(candidate.cdnSlug), surah, from, to, kind)) return candidate;
   }
   return reciters[fromIndex % R]!;
 }
@@ -149,12 +182,15 @@ function makeJobs(kind: "short" | "long", index: number, dailyShortIndex = -1): 
   const slotIndex = dailyShortIndex >= 0 ? dailyShortIndex : index;
   const schedule = kind === "long" ? slot(18) : slot(SHORT_SLOTS[slotIndex % SHORT_SLOTS.length]!);
   const base = platformsFor(kind, dailyShortIndex);
-  const allowed = base.filter((platform) => !excludedOn(platform, String(reciter.cdnSlug)));
+  const allowed = base.filter((platform) => !excludedOn(platform, String(reciter.cdnSlug), surah, from, to, kind));
 
-  const jobs = [jobFor(kind, translation, reciter, surah, from, to, schedule, allowed)];
+  const jobs: Job[] = [];
+  if (allowed.length > 0) {
+    jobs.push(jobFor(kind, translation, reciter, surah, from, to, schedule, allowed));
+  }
   for (const platform of base.filter((p) => !allowed.includes(p))) {
-    const safe = nextSafeReciter(r, platform);
-    console.error(`# ${platform}: ${String(reciter.cdnSlug)} excluded, using ${String(safe.cdnSlug)}`);
+    const safe = nextSafeReciter(r, platform, surah, from, to, kind);
+    console.error(`# ${platform}: ${String(reciter.cdnSlug)} excluded for ${surah}:${from}-${to}, using ${String(safe.cdnSlug)}`);
     jobs.push(jobFor(kind, translation, safe, surah, from, to, schedule, [platform]));
   }
   return jobs;
@@ -170,6 +206,16 @@ if (mode === "daily") {
   const start = offset ?? state.shortCursor;
   for (let i = 0; i < 5; i++) jobs.push(...makeJobs("short", start + i, i));
   jobs.push(...makeJobs("long", state.longCursor));
+  // Guarantee every platform has its full 5 daily slots planned (4 shorts + 1 long for long-capable, 5 shorts for shorts-only).
+  const plannedCounts: Record<string, number> = {};
+  for (const j of jobs) {
+    for (const p of j.platforms) plannedCounts[p] = (plannedCounts[p] ?? 0) + 1;
+  }
+  for (const p of ALL_SHORT) {
+    if ((plannedCounts[p] ?? 0) !== 5) {
+      throw new Error(`daily plan invariant failed: ${p} has ${plannedCounts[p] ?? 0} posts (expected 5)`);
+    }
+  }
   next = { shortCursor: start + 5, longCursor: state.longCursor + 1 };
 } else if (mode === "shorts") {
   const start = offset ?? state.shortCursor;
@@ -180,7 +226,7 @@ if (mode === "daily") {
   for (let i = 0; i < count; i++) jobs.push(...makeJobs("long", start + i));
   next = { ...state, longCursor: start + count };
 } else {
-  const batch = offset ?? Math.max(state.shortCursor / 4, state.longCursor);
+  const batch = offset ?? Math.max(Math.floor(state.shortCursor / 4), state.longCursor);
   for (let i = 0; i < 4; i++) jobs.push(...makeJobs("short", batch * 4 + i));
   jobs.push(...makeJobs("long", batch));
   next = { shortCursor: batch * 4 + 4, longCursor: batch + 1 };
