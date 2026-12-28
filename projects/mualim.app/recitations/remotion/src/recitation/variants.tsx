@@ -309,7 +309,7 @@ export const GlassAyah: React.FC<{
               display: "inline-block",
               color: on ? YELLOW : i < active ? pastColor : CREAM,
               textShadow: on
-                ? "0 2px 12px rgba(0,0,0,0.96), 0 0 28px rgba(255,213,122,0.52)"
+                ? "0 2px 6px rgba(0,0,0,0.95), 0 4px 18px rgba(0,0,0,0.85), 0 0 22px rgba(255,213,122,0.58)"
                 : TEXT_SHADOW_STRONG,
             }}
           >
@@ -323,31 +323,32 @@ export const GlassAyah: React.FC<{
                   top: "50%",
                   height: pillHeight,
                   translate: "0 -50%",
-                  borderRadius: Math.round(fontSize * 0.36),
+                  borderRadius: Math.round(fontSize * 0.38),
                   overflow: "hidden",
-                  // Smoked obsidian-gold liquid glass: dark core for high Arabic contrast,
-                  // delicate top specular rim & warm gold refraction at the base.
+                  // True translucent liquid glass: frosted clarity letting scenic colors
+                  // refract through, razor-thin top/bottom glass speculars, and a soft
+                  // dark center tint so the gold Arabic glyph stays crisp on any frame.
                   background:
-                    "radial-gradient(125% 75% at 50% 0%, rgba(255,244,214,0.16) 0%, rgba(255,244,214,0.03) 42%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(16,28,24,0.82) 0%, rgba(7,14,12,0.88) 58%, rgba(28,22,10,0.86) 100%)",
-                  border: "1.5px solid rgba(255,218,138,0.62)",
+                    "radial-gradient(110% 55% at 24% 0%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0) 68%), radial-gradient(90% 55% at 80% 100%, rgba(255,213,122,0.24) 0%, rgba(255,213,122,0.04) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(10,18,16,0.44) 26%, rgba(8,15,13,0.52) 74%, rgba(255,218,138,0.18) 100%)",
+                  border: "1.5px solid rgba(255,244,218,0.52)",
                   boxShadow:
-                    "0 14px 36px rgba(0,0,0,0.62), 0 0 32px rgba(220,165,76,0.28), inset 0 1.5px 0 rgba(255,248,230,0.44), inset 0 -10px 22px rgba(220,165,76,0.16)",
-                  backdropFilter: "blur(18px) saturate(160%)",
+                    "0 12px 34px rgba(0,0,0,0.44), 0 0 28px rgba(220,165,76,0.24), inset 0 1.5px 1px rgba(255,255,255,0.68), inset 0 -1.5px 1px rgba(255,218,138,0.38), inset 0 10px 22px rgba(255,255,255,0.08)",
+                  backdropFilter: "blur(20px) saturate(185%) brightness(1.06)",
                   scale: `${0.82 + pill * 0.18}`,
                   opacity: pill,
                 }}
               >
-                {/* Delicate specular sheen sweep on word change. */}
+                {/* Liquid glass sheen sweep on word change. */}
                 <span
                   style={{
                     position: "absolute",
                     top: "-25%",
                     bottom: "-25%",
-                    width: "44%",
+                    width: "46%",
                     rotate: "12deg",
                     translate: `${-90 + pill * 230}% 0`,
                     background:
-                      "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,244,214,0.18) 42%, rgba(255,255,255,0.34) 50%, rgba(255,244,214,0.18) 58%, rgba(255,255,255,0) 100%)",
+                      "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 42%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0.22) 58%, rgba(255,255,255,0) 100%)",
                   }}
                 />
               </span>
