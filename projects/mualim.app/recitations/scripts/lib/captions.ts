@@ -28,6 +28,31 @@ const TAGS: Record<Platform, string[]> = {
   pinterest: ["#Quran", "#QuranRecitation"],
 };
 
+/** Native-language discovery tags so platform classifiers route clips to native speakers. */
+const LANGUAGE_TAGS: Record<string, string[]> = {
+  English: ["#QuranTranslation"],
+  Urdu: ["#QuranUrdu", "#اردو_ترجمہ"],
+  Indonesian: ["#QuranTerjemahan", "#Tilawah"],
+  Bengali: ["#BanglaQuran", "#বাংলা_কোরআন"],
+  French: ["#Coran", "#CoranTraduit"],
+  German: ["#Koran", "#KoranDeutsch"],
+  Persian: ["#قرآن", "#ترجمه_قرآن"],
+  Pashto: ["#پښتو_قرآن", "#PashtoQuran"],
+  Punjabi: ["#PunjabiQuran", "#پنجابی_قرآن"],
+  Sindhi: ["#SindhiQuran", "#سنڌي_قرآن"],
+  Saraiki: ["#SaraikiQuran", "#سرائیکی_قرآن"],
+  Russian: ["#Коран", "#КоранНаРусском"],
+  Bosnian: ["#Kuran", "#KuranBosanski"],
+  Azerbaijani: ["#QuranAz", "#QuranTərcümə"],
+  Portuguese: ["#Alcorao", "#Corao"],
+  Italian: ["#Corano", "#CoranoItaliano"],
+  Chinese: ["#古兰经", "#QuranChinese"],
+  Korean: ["#쿠란", "#QuranKorean"],
+  Marathi: ["#MarathiQuran", "#मराठी_कुराण"],
+  Kashmiri: ["#KashmiriQuran"],
+  Gojri: ["#GojriQuran"],
+};
+
 const rangeLabel = (job: CaptionJob) =>
   job.from === job.to ? `${job.from}` : `${job.from}-${job.to}`;
 
@@ -37,14 +62,16 @@ export function captionFor(job: CaptionJob, surah: SurahMeta): Record<Platform, 
   const cta = "Read, listen, memorize at Mualim.app";
   const base = [head, native, cta];
   const title = `${head} | Mualim.app`;
+  const langTags = LANGUAGE_TAGS[job.language] ?? [];
+  const tagsFor = (p: Platform) => [...TAGS[p], ...langTags].join(" ");
   return {
-    youtube: `${base.join("\n")}\n${TAGS.youtube.join(" ")}`,
-    instagram: `${base.join("\n")}\n${TAGS.instagram.join(" ")}`,
-    tiktok: `${base.join("\n")}\n${TAGS.tiktok.join(" ")}`,
-    facebook: `${base.join("\n")}\n${TAGS.facebook.join(" ")}`,
-    threads: `${head}\n${cta}\n${TAGS.threads.join(" ")}`,
+    youtube: `${base.join("\n")}\n${tagsFor("youtube")}`,
+    instagram: `${base.join("\n")}\n${tagsFor("instagram")}`,
+    tiktok: `${base.join("\n")}\n${tagsFor("tiktok")}`,
+    facebook: `${base.join("\n")}\n${tagsFor("facebook")}`,
+    threads: `${head}\n${cta}\n${[...TAGS.threads, ...langTags.slice(0, 1)].join(" ")}`,
     // Pinterest is search-first: keywords in the title, tags are just words.
-    pinterest: `${title}\n${TAGS.pinterest.join(" ")}`,
+    pinterest: `${title}\n${tagsFor("pinterest")}`,
   };
 }
 
