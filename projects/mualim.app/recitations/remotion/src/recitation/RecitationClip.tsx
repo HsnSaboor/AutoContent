@@ -153,7 +153,7 @@ const VerseBody: React.FC<{
               Math.floor(
                 (verse.arabicWords.length > 1
                   ? active / (verse.arabicWords.length - 1)
-                  : 1) * transPages,
+                  : Math.min(1, frame / Math.max(1, rec))) * transPages,
               ),
             )
           : afterRecitation
