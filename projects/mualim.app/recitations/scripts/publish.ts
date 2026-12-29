@@ -29,6 +29,7 @@ const manifestPath = args.manifest;
 const artifacts = args.artifacts ?? "artifacts";
 const dryRun = args["dry-run"] !== "false";
 const immediate = args.immediate === "true";
+const onlyKind = args.kind === "short" || args.kind === "long" ? args.kind : "";
 const resultsPath = args.results ?? "post-results.json";
 const exclusionsPath =
   args.exclusions ?? join(import.meta.dir, "../../catalog/platformExclusions.json");
@@ -166,6 +167,7 @@ const durationOf = (file: string) =>
   );
 
 for (const job of manifest.jobs) {
+  if (onlyKind && job.kind !== onlyKind) continue;
   const longArtifact =
     (job.platforms ?? []).length === 1 && job.platforms?.includes("youtube")
       ? "long-final-youtube"

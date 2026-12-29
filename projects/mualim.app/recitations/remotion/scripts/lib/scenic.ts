@@ -881,6 +881,12 @@ function stitchBatch(
   targetDurationSec?: number,
 ): number {
   const vfNorm = `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},fps=30,settb=AVTB,format=yuv420p,setsar=1`;
+  // Cap background bitrate so 30-90 min 16:9 scenic tracks stay well under
+  // webpack's 2 GB signed int32 wasm-hash limit (and upload/download 4x faster).
+  const isLandscape = width > height;
+  const encodeFlags = isLandscape
+    ? ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "2500k", "-bufsize", "5000k"]
+    : ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "4500k", "-bufsize", "9000k"];
 
   if (segments.length === 1) {
     const only = segments[0]!;
@@ -900,12 +906,7 @@ function stitchBatch(
       "-an",
       "-vf",
       vfNorm,
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "23",
+      ...encodeFlags,
       "-pix_fmt",
       "yuv420p",
       "-movflags",
@@ -985,12 +986,7 @@ function stitchBatch(
     "-map",
     `[${prevLabel}]`,
     "-an",
-    "-c:v",
-    "libx264",
-    "-preset",
-    "veryfast",
-    "-crf",
-    "23",
+    ...encodeFlags,
     "-pix_fmt",
     "yuv420p",
     "-movflags",

@@ -157,11 +157,11 @@ jobs:
       artifact: long-final-youtube
     secrets: inherit
 
-  post:
-    needs: [plan, shorts, long, long-youtube]
-    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.shorts.result == 'success' && needs.long.result == 'success' && (needs.long-youtube.result == 'success' || needs.long-youtube.result == 'skipped') && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+  post-shorts:
+    needs: [plan, shorts]
+    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.shorts.result == 'success' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -180,6 +180,42 @@ jobs:
         with:
           name: manifest
           path: artifacts/manifest
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Publish shorts (scheduled by Zernio)
+        run: |
+          bun projects/mualim.app/recitations/scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
+            --artifacts=artifacts --kind=short --dry-run=false --results=post-results-shorts.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post-results-shorts
+          path: post-results-shorts.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  post-long:
+    needs: [plan, long, long-youtube]
+    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.long.result == 'success' && (needs.long-youtube.result == 'success' || needs.long-youtube.result == 'skipped') && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: ./.github/actions/setup-smc
+        with:
+          key_mualim: ${{ secrets.ZERNIO_KEY_MUALIM }}
+          key_mualim_2: ${{ secrets.ZERNIO_KEY_MUALIM_2 }}
+          key_mualim_3: ${{ secrets.ZERNIO_KEY_MUALIM_3 }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: manifest
+          path: artifacts/manifest
       - uses: actions/download-artifact@v4
         with:
           name: long-final
@@ -194,21 +230,20 @@ jobs:
           if ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
-
-      - name: Publish (scheduled by Zernio)
+      - name: Publish longs (scheduled by Zernio)
         run: |
           bun projects/mualim.app/recitations/scripts/publish.ts --manifest=artifacts/manifest/jobs.json \
-            --artifacts=artifacts --dry-run=false --results=post-results.json
+            --artifacts=artifacts --kind=long --dry-run=false --results=post-results-long.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: post-results
-          path: post-results.json
+          name: post-results-long
+          path: post-results-long.json
           retention-days: 7
           if-no-files-found: ignore
 
   persist:
-    needs: [plan, post]
+    needs: [plan, post-shorts, post-long]
     if: ${{ success() }}
     runs-on: ubuntu-latest
     permissions:
