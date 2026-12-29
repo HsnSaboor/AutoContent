@@ -104,11 +104,26 @@ function nextSafeReciter(
   to?: number,
   kind?: "short" | "long",
 ) {
-  for (let step = 1; step <= R; step++) {
-    const candidate = reciters[(fromIndex + step) % R]!;
-    if (!excludedOn(platform, String(candidate.cdnSlug), surah, from, to, kind)) return candidate;
+  // Offset by how many earlier reciters are also excluded on this platform so
+  // consecutive excluded reciters (e.g. rank 0 Afasy and rank 1 Alnufais) each
+  // map to a distinct safe companion instead of colliding on the same reciter.
+  const idx = ((fromIndex % R) + R) % R;
+  let excludedBefore = 0;
+  for (let i = 0; i < idx; i++) {
+    if (excludedOn(platform, String(reciters[i]!.cdnSlug), surah, from, to, kind)) excludedBefore++;
   }
-  return reciters[fromIndex % R]!;
+  let skipped = 0;
+  for (let step = 1; step <= R; step++) {
+    const candidate = reciters[(idx + step) % R]!;
+    if (!excludedOn(platform, String(candidate.cdnSlug), surah, from, to, kind)) {
+      if (skipped < excludedBefore) {
+        skipped++;
+        continue;
+      }
+      return candidate;
+    }
+  }
+  return reciters[idx]!;
 }
 
 function jobFor(

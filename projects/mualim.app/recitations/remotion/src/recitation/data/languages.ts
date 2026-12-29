@@ -368,9 +368,9 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "dari",
     "label": "Dari",
-    "font": "Inter, system-ui, sans-serif",
-    "dir": "ltr",
-    "country": ""
+    "font": "\"Vazirmatn\", \"Noto Naskh Arabic\", serif",
+    "dir": "rtl",
+    "country": "AF"
   },
   {
     "id": "dayak",
@@ -439,7 +439,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
     "id": "hebrew",
     "label": "Hebrew",
     "font": "Inter, system-ui, sans-serif",
-    "dir": "ltr",
+    "dir": "rtl",
     "country": ""
   },
   {
@@ -662,9 +662,9 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "saraiki",
     "label": "Saraiki",
-    "font": "Inter, system-ui, sans-serif",
-    "dir": "ltr",
-    "country": ""
+    "font": "\"Mehr Nastaliq Web\", \"Gulzar\", \"Lateef\", serif",
+    "dir": "rtl",
+    "country": "PK"
   },
   {
     "id": "serbian",
@@ -753,7 +753,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "uyghur",
     "label": "Uyghur",
-    "font": "Inter, system-ui, sans-serif",
+    "font": "\"Noto Naskh Arabic\", \"Amiri\", serif",
     "dir": "rtl",
     "country": ""
   },

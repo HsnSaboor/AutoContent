@@ -31,7 +31,7 @@ const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
 const FADE_SEC = 1.1;
 const MIN_SEG_SEC = 2.4;
-const MAX_UNIQUE_CLIPS = 96;
+const MAX_UNIQUE_CLIPS = 320;
 const STITCH_BATCH_SIZE = 16;
 const HISTORY_MAX_ENTRIES = 250;
 const DOWNLOAD_TIMEOUT_MS = 30_000;
@@ -883,10 +883,10 @@ function stitchBatch(
   if (segments.length === 1) {
     const only = segments[0]!;
     const dur = targetDurationSec ?? only.segDuration;
+    const needsLoop = only.segDuration < dur - 0.05;
+    const sliceDur = needsLoop ? only.segDuration : dur;
+    const sliceOut = needsLoop ? `${outPath}.slice.mp4` : outPath;
     const args = ["-y", "-v", "error"];
-    if (only.segDuration < dur) {
-      args.push("-stream_loop", "-1");
-    }
     if (only.trimStart > 0.05) {
       args.push("-ss", only.trimStart.toFixed(3));
     }
@@ -894,7 +894,7 @@ function stitchBatch(
       "-i",
       only.file,
       "-t",
-      dur.toFixed(3),
+      sliceDur.toFixed(3),
       "-an",
       "-vf",
       vfNorm,
@@ -908,9 +908,37 @@ function stitchBatch(
       "yuv420p",
       "-movflags",
       "+faststart",
-      outPath,
+      sliceOut,
     );
     execFileSync("ffmpeg", args, { stdio: ["ignore", "pipe", "pipe"] });
+    if (needsLoop) {
+      try {
+        execFileSync(
+          "ffmpeg",
+          [
+            "-y",
+            "-v",
+            "error",
+            "-stream_loop",
+            "-1",
+            "-i",
+            sliceOut,
+            "-t",
+            dur.toFixed(3),
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            outPath,
+          ],
+          { stdio: ["ignore", "pipe", "pipe"] },
+        );
+      } finally {
+        try {
+          unlinkSync(sliceOut);
+        } catch {}
+      }
+    }
     return dur;
   }
 
