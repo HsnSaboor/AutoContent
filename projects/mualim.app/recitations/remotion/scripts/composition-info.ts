@@ -16,7 +16,7 @@ const inputProps = propsPath ? (JSON.parse(readFileSync(propsPath, "utf8")) as R
 
 // Fast-path RecitationClip compositions directly without running webpack bundle()
 // or headless Chromium — instant (~50ms) and immune to large public/ asset hashing.
-if ((id === "RecitationClip" || id === "RecitationClip-169") && inputProps && Array.isArray(inputProps.verses)) {
+if ((id === "RecitationClip-916" || id === "RecitationClip-169") && inputProps && Array.isArray(inputProps.verses)) {
   const is169 = id === "RecitationClip-169";
   console.log(
     JSON.stringify({

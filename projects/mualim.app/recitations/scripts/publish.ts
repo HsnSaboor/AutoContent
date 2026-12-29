@@ -29,7 +29,10 @@ const manifestPath = args.manifest;
 const artifacts = args.artifacts ?? "artifacts";
 const dryRun = args["dry-run"] !== "false";
 const immediate = args.immediate === "true";
-const onlyKind = args.kind === "short" || args.kind === "long" ? args.kind : "";
+if (args.kind !== undefined && args.kind !== "short" && args.kind !== "long") {
+  throw new Error(`invalid --kind=${args.kind} (expected "short" or "long")`);
+}
+const onlyKind = args.kind ?? "";
 const resultsPath = args.results ?? "post-results.json";
 const exclusionsPath =
   args.exclusions ?? join(import.meta.dir, "../../catalog/platformExclusions.json");
@@ -115,18 +118,27 @@ async function runWithRetry(cmd: string[], attempts = 3): Promise<string> {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const accountCache = new Map<string, Record<string, string>>();
-function accounts(profile: string): Record<string, string> {
+async function accounts(profile: string): Promise<Record<string, string>> {
   const cached = accountCache.get(profile);
   if (cached) return cached;
-  const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "accounts", "list", "--json"]);
-  const data = (JSON.parse(raw) as { data: { Headers: string[]; Rows: string[][] } }).data;
-  const map: Record<string, string> = {};
-  for (const row of data.Rows) {
-    const item = Object.fromEntries(data.Headers.map((h, i) => [h, row[i]]));
-    if (item.PLATFORM && item.ID) map[item.PLATFORM] = item.ID;
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const raw = run([SMC, "--profile", profile, ...BASE_ARGS, "accounts", "list", "--json"]);
+      const data = (JSON.parse(raw) as { data: { Headers: string[]; Rows: string[][] } }).data;
+      const map: Record<string, string> = {};
+      for (const row of data.Rows) {
+        const item = Object.fromEntries(data.Headers.map((h, i) => [h, row[i]]));
+        if (item.PLATFORM && item.ID) map[item.PLATFORM] = item.ID;
+      }
+      accountCache.set(profile, map);
+      return map;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) await sleep(2000 * (attempt + 1));
+    }
   }
-  accountCache.set(profile, map);
-  return map;
+  throw lastErr;
 }
 
 // One upload per workspace and file: the same clip goes to two platforms in a
@@ -217,7 +229,15 @@ for (const job of manifest.jobs) {
     }
     expectedByPlatform[platform] = (expectedByPlatform[platform] ?? 0) + 1;
     const caption = job.captions[platform];
-    const accountId = accounts(profile)[platform];
+    let accountId: string | undefined;
+    try {
+      accountId = (await accounts(profile))[platform];
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(`failed ${platform} ${job.key} (accounts list): ${message}`);
+      results.push({ job: job.key, platform, status: "error", error: message });
+      continue;
+    }
     if (!caption || !accountId) {
       console.warn(`skip ${job.key}/${platform}: ${!caption ? "no caption" : "no connected account"}`);
       results.push({ job: job.key, platform, status: !caption ? "no-caption" : "no-account" });

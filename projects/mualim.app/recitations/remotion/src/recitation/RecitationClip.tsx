@@ -135,15 +135,28 @@ const VerseBody: React.FC<{
   const activeLocal = active >= 0 ? active - arabicFrom : -1;
 
   const transPages = Math.max(1, Math.ceil(words.length / perPage));
+  const lastTransEndSec = verse.translationTimings?.[verse.translationTimings.length - 1]?.end ?? 0;
+  const afterTranslation =
+    inTranslation &&
+    (verse.translationTimings?.length ?? 0) > 0 &&
+    (frame - transFrom) / fps > lastTransEndSec;
   const transPage =
     inTranslation && activeGloss >= 0
       ? Math.min(transPages - 1, Math.floor(activeGloss / perPage))
-      : Math.min(
-          transPages - 1,
-          Math.floor(
-            ((Math.max(0, active) / Math.max(1, verse.arabicWords.length)) * words.length) / perPage,
-          ),
-        );
+      : inTranslation
+        ? afterTranslation
+          ? transPages - 1
+          : 0
+        : active >= 0
+          ? Math.min(
+              transPages - 1,
+              Math.floor(
+                ((active / Math.max(1, verse.arabicWords.length)) * words.length) / perPage,
+              ),
+            )
+          : afterRecitation
+            ? transPages - 1
+            : 0;
   const transFromIdx = transPage * perPage;
   const pageWords = words.slice(transFromIdx, transFromIdx + perPage);
 

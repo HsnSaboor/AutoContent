@@ -41,6 +41,8 @@ jobs:
       longOffset: ${{ steps.plan.outputs.longOffset }}
       next: ${{ steps.plan.outputs.next }}
       ran: ${{ steps.plan.outputs.ran }}
+      runShorts: ${{ steps.plan.outputs.runShorts }}
+      runLong: ${{ steps.plan.outputs.runLong }}
       youtubeLong: ${{ steps.plan.outputs.youtubeLong }}
     steps:
       - uses: actions/checkout@v4
@@ -52,24 +54,39 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           today=$(date -u +%F)
-          last=$(jq -r '.date // ""' projects/mualim.app/recitations/state/last-daily.json 2>/dev/null || true)
+          lastShorts=$(jq -r '.shortsDate // .date // ""' projects/mualim.app/recitations/state/last-daily.json 2>/dev/null || true)
+          lastLong=$(jq -r '.longDate // .date // ""' projects/mualim.app/recitations/state/last-daily.json 2>/dev/null || true)
+          runShorts=false
+          runLong=false
+          if [ "$lastShorts" != "$today" ] || [ "$FORCE" = "true" ]; then runShorts=true; fi
+          if [ "$lastLong" != "$today" ] || [ "$FORCE" = "true" ]; then runLong=true; fi
           echo "date=$today" >> "$GITHUB_OUTPUT"
-          echo "ran=true" >> "$GITHUB_OUTPUT"
-          if [ "$last" = "$today" ] && [ "$FORCE" != "true" ]; then
-            echo "already ran for $today"
+          echo "runShorts=$runShorts" >> "$GITHUB_OUTPUT"
+          echo "runLong=$runLong" >> "$GITHUB_OUTPUT"
+          if [ "$runShorts" != "true" ] && [ "$runLong" != "true" ]; then
+            echo "already ran shorts and long for $today"
             echo "ran=false" >> "$GITHUB_OUTPUT"
             echo "shorts=[]" >> "$GITHUB_OUTPUT"
             echo "longOffset=" >> "$GITHUB_OUTPUT"
             echo "youtubeLong=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "ran=true" >> "$GITHUB_OUTPUT"
           longOffset=$(jq -r .longCursor projects/mualim.app/recitations/state/recitations.json)
           bun projects/mualim.app/recitations/scripts/next-jobs.ts --mode=daily --date="$today" --write=jobs.json > /dev/null
           jq -c '.jobs[] | {kind, key, schedule}' jobs.json
-          echo "shorts=$(jq -c '[.jobs[] | select(.kind=="short")]' jobs.json)" >> "$GITHUB_OUTPUT"
+          if [ "$runShorts" = "true" ]; then
+            echo "shorts=$(jq -c '[.jobs[] | select(.kind=="short")]' jobs.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "shorts=[]" >> "$GITHUB_OUTPUT"
+          fi
           echo "longOffset=$longOffset" >> "$GITHUB_OUTPUT"
           echo "next=$(jq -c .next jobs.json)" >> "$GITHUB_OUTPUT"
-          echo "youtubeLong=$(jq -r '[.jobs[] | select(.kind=="long" and (.platforms|length)==1 and (.platforms|index("youtube")))] | length > 0' jobs.json)" >> "$GITHUB_OUTPUT"
+          if [ "$runLong" = "true" ]; then
+            echo "youtubeLong=$(jq -r '[.jobs[] | select(.kind=="long" and (.platforms|length)==1 and (.platforms|index("youtube")))] | length > 0' jobs.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "youtubeLong=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.ran == 'true'
         with:
@@ -79,7 +96,7 @@ jobs:
 
   shorts:
     needs: plan
-    if: ${{ needs.plan.outputs.ran == 'true' }}
+    if: ${{ needs.plan.outputs.runShorts == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -136,7 +153,7 @@ jobs:
 
   long:
     needs: plan
-    if: ${{ needs.plan.outputs.ran == 'true' }}
+    if: ${{ needs.plan.outputs.runLong == 'true' }}
     uses: ./.github/workflows/recitations-long.yml
     with:
       offset: ${{ needs.plan.outputs.longOffset }}
@@ -147,7 +164,7 @@ jobs:
 
   long-youtube:
     needs: plan
-    if: ${{ needs.plan.outputs.ran == 'true' && needs.plan.outputs.youtubeLong == 'true' }}
+    if: ${{ needs.plan.outputs.runLong == 'true' && needs.plan.outputs.youtubeLong == 'true' }}
     uses: ./.github/workflows/recitations-long.yml
     with:
       offset: ${{ needs.plan.outputs.longOffset }}
@@ -159,7 +176,7 @@ jobs:
 
   post-shorts:
     needs: [plan, shorts]
-    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.shorts.result == 'success' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    if: ${{ !cancelled() && needs.plan.outputs.runShorts == 'true' && needs.shorts.result == 'success' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -199,7 +216,7 @@ jobs:
 
   post-long:
     needs: [plan, long, long-youtube]
-    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && needs.long.result == 'success' && (needs.long-youtube.result == 'success' || needs.long-youtube.result == 'skipped') && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
+    if: ${{ !cancelled() && needs.plan.outputs.runLong == 'true' && needs.long.result == 'success' && (needs.long-youtube.result == 'success' || needs.long-youtube.result == 'skipped') && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.post) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -244,7 +261,7 @@ jobs:
 
   persist:
     needs: [plan, post-shorts, post-long]
-    if: ${{ success() }}
+    if: ${{ !cancelled() && needs.plan.outputs.ran == 'true' && (needs.post-shorts.result == 'success' || needs.post-long.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -254,12 +271,36 @@ jobs:
         env:
           NEXT: ${{ needs.plan.outputs.next }}
           RUN_DATE: ${{ needs.plan.outputs.date }}
+          SHORTS_OK: ${{ needs.post-shorts.result == 'success' }}
+          LONG_OK: ${{ needs.post-long.result == 'success' }}
         run: |
-          printf '%s\n' "$NEXT" > projects/mualim.app/recitations/state/recitations.json
-          printf '{"date": "%s"}\n' "$RUN_DATE" > projects/mualim.app/recitations/state/last-daily.json
+          stateFile="projects/mualim.app/recitations/state/recitations.json"
+          dailyFile="projects/mualim.app/recitations/state/last-daily.json"
+          cur=$(cat "$stateFile")
+          if [ "$SHORTS_OK" = "true" ]; then
+            cur=$(jq -c --argjson next "$NEXT" '.shortCursor = $next.shortCursor' <<< "$cur")
+          fi
+          if [ "$LONG_OK" = "true" ]; then
+            cur=$(jq -c --argjson next "$NEXT" '.longCursor = $next.longCursor' <<< "$cur")
+          fi
+          printf '%s\n' "$cur" > "$stateFile"
+
+          prev=$(cat "$dailyFile" 2>/dev/null || echo '{}')
+          shortsDate=$(jq -r '.shortsDate // .date // ""' <<< "$prev")
+          longDate=$(jq -r '.longDate // .date // ""' <<< "$prev")
+          if [ "$SHORTS_OK" = "true" ]; then shortsDate="$RUN_DATE"; fi
+          if [ "$LONG_OK" = "true" ]; then longDate="$RUN_DATE"; fi
+          if [ "$shortsDate" = "$RUN_DATE" ] && [ "$longDate" = "$RUN_DATE" ]; then
+            jq -n --arg d "$RUN_DATE" --arg s "$shortsDate" --arg l "$longDate" \
+              '{date: $d, shortsDate: $s, longDate: $l}' > "$dailyFile"
+          else
+            jq -n --arg d "$(jq -r '.date // ""' <<< "$prev")" --arg s "$shortsDate" --arg l "$longDate" \
+              '{date: $d, shortsDate: $s, longDate: $l}' > "$dailyFile"
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/mualim.app/recitations/state/recitations.json projects/mualim.app/recitations/state/last-daily.json
+          git add "$stateFile" "$dailyFile"
           git commit -m "state: daily recitations cursor" || exit 0
           # main can move while a long render runs; rebase before pushing.
           git pull --rebase origin main

@@ -112,7 +112,9 @@ function detectAudioBounds(audioPath: string, totalDur: number): { trimStart: nu
   let trimEnd = totalDur;
 
   // Leading silence: silence_start near 0 (including negative Opus pre-skip)
-  const leadMatch = log.match(/silence_start:\s*(-?[0-9.]+)\s*\n[^\n]*silence_end:\s*([0-9.]+)/);
+  const leadMatch = log.match(
+    /silence_start:\s*(-?[0-9.]+(?:e[+-]?[0-9]+)?)\s*\n[^\n]*silence_end:\s*([0-9.]+(?:e[+-]?[0-9]+)?)/i,
+  );
   if (leadMatch) {
     const s = Number(leadMatch[1]);
     const e = Number(leadMatch[2]);
@@ -122,8 +124,12 @@ function detectAudioBounds(audioPath: string, totalDur: number): { trimStart: nu
   }
 
   // Trailing silence: last silence_start with no end or end near totalDur
-  const starts = [...log.matchAll(/silence_start:\s*(-?[0-9.]+)/g)].map((m) => Number(m[1]));
-  const ends = [...log.matchAll(/silence_end:\s*([0-9.]+)/g)].map((m) => Number(m[1]));
+  const starts = [...log.matchAll(/silence_start:\s*(-?[0-9.]+(?:e[+-]?[0-9]+)?)/gi)].map((m) =>
+    Number(m[1]),
+  );
+  const ends = [...log.matchAll(/silence_end:\s*([0-9.]+(?:e[+-]?[0-9]+)?)/gi)].map((m) =>
+    Number(m[1]),
+  );
   if (starts.length > 0) {
     const lastStart = starts[starts.length - 1]!;
     const lastEnd = ends.length >= starts.length ? ends[starts.length - 1]! : totalDur;

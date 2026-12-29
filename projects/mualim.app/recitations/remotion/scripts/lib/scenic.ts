@@ -16,7 +16,16 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -25,10 +34,10 @@ import { APP, CACHE, CATALOG, env } from "./quran";
 const SCENIC_DIR = join(CATALOG, "scenic");
 // Keep raw downloaded scenic source files outside public/cache so Remotion's
 // webpack bundler and CI artifact uploads never hash or copy gigabytes of raw clips.
-const RAW_CACHE_DIR = join(tmpdir(), "mualim-scenic-raw");
+const RAW_CACHE_DIR = join(tmpdir(), `mualim-scenic-raw-${process.getuid?.() ?? "u"}`);
 const HISTORY_PATH = join(APP, "recitations/state/scenic-history.json");
 
-const CHOOSER_VERSION = 3;
+const CHOOSER_VERSION = 4;
 const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
 const FADE_SEC = 1.1;
@@ -636,7 +645,9 @@ async function downloadRawClip(clip: ClipRecord): Promise<{ file: string; durati
 
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.length < 10_000) return null;
-      writeFileSync(dest, buf);
+      const tmpDest = `${dest}.tmp.${process.pid}`;
+      writeFileSync(tmpDest, buf);
+      renameSync(tmpDest, dest);
 
       const dur = probeVideoDuration(dest);
       if (dur && dur >= 1.5) {
@@ -881,12 +892,39 @@ function stitchBatch(
   targetDurationSec?: number,
 ): number {
   const vfNorm = `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},fps=30,settb=AVTB,format=yuv420p,setsar=1`;
-  // Cap background bitrate so 30-90 min 16:9 scenic tracks stay well under
-  // webpack's 2 GB signed int32 wasm-hash limit (and upload/download 4x faster).
+  // Cap background bitrate dynamically so even 120-240 min 16:9 scenic tracks stay
+  // strictly under webpack's 2 GB signed int32 wasm-hash limit (target < 1.7 GiB).
   const isLandscape = width > height;
+  const durationCapKbps =
+    targetDurationSec && targetDurationSec > 60
+      ? Math.floor((1700 * 8000) / targetDurationSec)
+      : 2500;
+  const maxrateKbps = isLandscape ? Math.min(2500, Math.max(800, durationCapKbps)) : 4500;
   const encodeFlags = isLandscape
-    ? ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "2500k", "-bufsize", "5000k"]
-    : ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "4500k", "-bufsize", "9000k"];
+    ? [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "26",
+        "-maxrate",
+        `${maxrateKbps}k`,
+        "-bufsize",
+        `${maxrateKbps * 2}k`,
+      ]
+    : [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "23",
+        "-maxrate",
+        `${maxrateKbps}k`,
+        "-bufsize",
+        `${maxrateKbps * 2}k`,
+      ];
 
   if (segments.length === 1) {
     const only = segments[0]!;
@@ -1145,6 +1183,7 @@ export async function buildScenicBackground(opts: {
   const chapterSummary: Array<{ from: number; to: number; theme: string; clips: number; nasa: number }> = [];
 
   for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
+    if (selected.length >= MAX_UNIQUE_CLIPS) break;
     const ch = chapters[chIdx]!;
     const isLastChapter = chIdx === chapters.length - 1;
     // Add FADE_SEC overlap into the next chapter so the dissolve lands on the ayah boundary.
@@ -1240,6 +1279,14 @@ export async function buildScenicBackground(opts: {
       }
     }
     return null;
+  } finally {
+    if (process.env.CI === "true") {
+      try {
+        rmSync(RAW_CACHE_DIR, { recursive: true, force: true });
+      } catch {
+        // ignore
+      }
+    }
   }
 
   const clipsUsed = selected.map((s) => s.clip.id);

@@ -145,6 +145,7 @@ const SHORT_SLOT_POOLS: CatalogItem[][] = [
       "urdu-kanzul-iman",
       "punjabi-roshan-kakar",
       "urdu-junagarhi",
+      "punjabi-hadayat-ullah",
       "sindhi-amroti",
       "urdu-jalandhari",
       "saraiki-dilshad-kalanchwi",
@@ -178,7 +179,6 @@ const SHORT_SLOT_POOLS: CatalogItem[][] = [
       "german-amir-zaidan",
       "french-muhammad-hamidullah",
       "bosnian-besim-korkut",
-      "french-muhammad-hamidullah",
       "italian-piccardo",
     ],
     defaultEnglish,
@@ -227,16 +227,16 @@ function nextSafeReciter(
   to?: number,
   kind?: "short" | "long",
 ) {
-  // Offset by how many earlier reciters are also excluded on this platform so
-  // consecutive excluded reciters (e.g. rank 0 Afasy and rank 1 Alnufais) each
-  // map to a distinct safe companion instead of colliding on the same reciter.
+  // Offset past the 5-slot daily window so YouTube companions for excluded reciters
+  // (e.g. rank 0 Afasy and rank 1 Alnufais) never duplicate reciters already scheduled
+  // in adjacent slots on the same day, and stay distinct from each other.
   const idx = ((fromIndex % R) + R) % R;
   let excludedBefore = 0;
   for (let i = 0; i < idx; i++) {
     if (excludedOn(platform, String(reciters[i]!.cdnSlug), surah, from, to, kind)) excludedBefore++;
   }
   let skipped = 0;
-  for (let step = 1; step <= R; step++) {
+  for (let step = SHORT_SLOTS.length; step < R + SHORT_SLOTS.length; step++) {
     const candidate = reciters[(idx + step) % R]!;
     if (!excludedOn(platform, String(candidate.cdnSlug), surah, from, to, kind)) {
       if (skipped < excludedBefore) {
@@ -305,8 +305,8 @@ function makeJobs(kind: "short" | "long", index: number, dailyShortIndex = -1): 
   if (kind === "short") {
     // 5 distinct reciters and 5 timezone-matched audio languages every day,
     // cycling cleanly across the top 40 reciters and all popular ranges.
-    // Stagger each slot's pool phase so secondary languages (e.g. Korean, Portuguese, Marathi)
-    // never land on the same day, keeping every day anchored on 3-4 flagship languages.
+    // Stagger each slot's pool phase with coprime lengths so secondary languages
+    // stay spread across days, keeping every day anchored on 3-4 flagship languages.
     const dayIndex = Math.floor(index / 5);
     const pool = SHORT_SLOT_POOLS[slotIndex % SHORT_SLOT_POOLS.length]!;
     translation = pool[(dayIndex + slotIndex * 2) % pool.length]!;

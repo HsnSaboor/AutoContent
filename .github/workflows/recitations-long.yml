@@ -179,15 +179,15 @@ jobs:
           EXPECTED_RECITER: ${{ fromJSON(needs.plan.outputs.job).reciterName }}
         run: |
           mkdir -p public
-          if [ -d "${{ github.workspace }}/assets/public/cache" ]; then cp -r "${{ github.workspace }}/assets/public/cache" public/; fi
-          if [ -d "${{ github.workspace }}/assets/cache" ]; then cp -r "${{ github.workspace }}/assets/cache" public/; fi
+          if [ -d "${{ github.workspace }}/assets/public/cache" ]; then mv "${{ github.workspace }}/assets/public/cache" public/; fi
+          if [ -d "${{ github.workspace }}/assets/cache" ]; then mv "${{ github.workspace }}/assets/cache" public/; fi
           props="$(find "${{ github.workspace }}/assets" -name 'clip.props.json' | head -1)"
           actual="$(jq -r .reciterName "$props")"
           if [ "$actual" != "$EXPECTED_RECITER" ]; then
             echo "reciter mismatch in props: expected '$EXPECTED_RECITER', got '$actual'" >&2
             exit 1
           fi
-          find public/cache -maxdepth 2 -type d | head
+          find public/cache -maxdepth 2 -type d | head -n 20 || true
       - name: Render frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
         run: |
           mkdir -p out
