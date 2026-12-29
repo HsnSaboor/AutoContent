@@ -305,8 +305,8 @@ function makeJobs(kind: "short" | "long", index: number, dailyShortIndex = -1): 
   if (kind === "short") {
     // 5 distinct reciters and 5 timezone-matched audio languages every day,
     // cycling cleanly across the top 40 reciters and all popular ranges.
-    // Stagger each slot's pool phase with coprime lengths so secondary languages
-    // stay spread across days, keeping every day anchored on 3-4 flagship languages.
+    // Stagger each slot's pool phase across days so secondary languages stay
+    // spread out, keeping every day anchored on 3-4 flagship languages.
     const dayIndex = Math.floor(index / 5);
     const pool = SHORT_SLOT_POOLS[slotIndex % SHORT_SLOT_POOLS.length]!;
     translation = pool[(dayIndex + slotIndex * 2) % pool.length]!;

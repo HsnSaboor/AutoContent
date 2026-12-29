@@ -252,11 +252,6 @@ if (maxSeconds > 0 && verses.length > 0) {
   while (verses.length > 1 && totalSecFor(verses) > maxSeconds) {
     verses.pop();
   }
-  if (verses.length < originalCount) {
-    console.warn(
-      `[cap] trimmed ${surah}:${from}-${to} to ${surah}:${from}-${String(verses[verses.length - 1]!.ayah)} (${totalSecFor(verses).toFixed(1)}s <= ${maxSeconds}s)`,
-    );
-  }
   if (verses.length === 1 && totalSecFor(verses) > maxSeconds && verses[0]!.translationAudio) {
     const before = totalSecFor(verses);
     delete verses[0]!.translationAudio;
@@ -264,6 +259,13 @@ if (maxSeconds > 0 && verses.length > 0) {
     delete verses[0]!.translationTimings;
     console.warn(
       `[cap] single ayah ${surah}:${String(verses[0]!.ayah)} exceeded ${maxSeconds}s with translation audio (${before.toFixed(1)}s); switched to text-only translation (${totalSecFor(verses).toFixed(1)}s)`,
+    );
+  }
+  if (verses.length < originalCount) {
+    const keptFrom = String(verses[0]!.ayah);
+    const keptTo = String(verses[verses.length - 1]!.ayah);
+    console.warn(
+      `[cap] trimmed ${surah}:${from}-${to} to ${surah}:${keptFrom}-${keptTo} (${totalSecFor(verses).toFixed(1)}s, cap ${maxSeconds}s)`,
     );
   }
 }
@@ -333,6 +335,8 @@ console.log(
     key,
     props: propsPath,
     verses: verses.length,
+    from: actualFrom,
+    to: actualTo,
     range: `${surah}:${actualFrom}${actualTo !== actualFrom ? `-${actualTo}` : ""}`,
     durationSec: round(totalDurationSec),
     translationAudioVerses: verses.filter((v) => v.translationAudio).length,

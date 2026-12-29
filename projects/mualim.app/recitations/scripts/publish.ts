@@ -17,7 +17,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
+import { surahMeta } from "../remotion/scripts/lib/quran";
+import { captionFor, captionTitle, type CaptionJob } from "./lib/captions";
 
 const args: Record<string, string> = {};
 for (const arg of process.argv.slice(2)) {
@@ -90,6 +92,9 @@ type ManifestJob = {
   surah?: number;
   from?: number;
   to?: number;
+  reciterName?: string;
+  translationName?: string;
+  language?: string;
   title: string;
   schedule?: string;
   platforms?: string[];
@@ -200,6 +205,49 @@ for (const job of manifest.jobs) {
   }
   if (basename(mp4) !== expectedFile) {
     throw new Error(`artifact mismatch for ${job.key}: expected ${expectedFile}, found ${basename(mp4)}`);
+  }
+  // If build-clip.ts trimmed trailing ayahs to stay under the <=58.5s YouTube
+  // Shorts ceiling, refresh title and platform captions from the sidecar meta
+  // so posted text matches the exact ayahs rendered in the video.
+  const sidecarPath = join(dirname(mp4), `${job.key}.meta.json`);
+  if (
+    existsSync(sidecarPath) &&
+    job.surah &&
+    job.reciterName &&
+    job.translationName &&
+    job.language
+  ) {
+    try {
+      const sidecar = JSON.parse(readFileSync(sidecarPath, "utf8")) as {
+        from?: number;
+        to?: number;
+      };
+      if (
+        typeof sidecar.from === "number" &&
+        typeof sidecar.to === "number" &&
+        (sidecar.from !== job.from || sidecar.to !== job.to)
+      ) {
+        const meta = surahMeta(job.surah);
+        const trimmed: CaptionJob = {
+          kind: job.kind,
+          surah: job.surah,
+          from: sidecar.from,
+          to: sidecar.to,
+          reciterName: job.reciterName,
+          translationName: job.translationName,
+          language: job.language,
+        };
+        job.from = sidecar.from;
+        job.to = sidecar.to;
+        job.title = captionTitle(trimmed, meta);
+        job.captions = captionFor(trimmed, meta);
+        console.log(
+          `refreshed captions for trimmed clip ${job.key}: ${job.surah}:${sidecar.from}-${sidecar.to}`,
+        );
+      }
+    } catch (err) {
+      console.warn(`failed reading sidecar ${sidecarPath}: ${String(err)}`);
+    }
   }
   const seconds = durationOf(mp4);
   // Scheduled posts keep the manifest time unless --schedule overrides it; --immediate publishes now.

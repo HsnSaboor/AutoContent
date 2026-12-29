@@ -46,6 +46,8 @@ jobs:
       youtubeLong: ${{ steps.plan.outputs.youtubeLong }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -138,6 +140,8 @@ jobs:
             --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE" \
             --background=scenic --aspect=9x16 --max-seconds=58.5)
           echo "$out"
+          mkdir -p out
+          printf '%s\n' "$out" > "out/${{ matrix.job.key }}.meta.json"
           echo "props=$(jq -r .props <<< "$out")" >> "$GITHUB_OUTPUT"
       - name: Render ${{ matrix.job.key }}
         run: |
@@ -147,7 +151,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clip-${{ matrix.job.key }}
-          path: projects/mualim.app/recitations/remotion/out/${{ matrix.job.key }}.mp4
+          path: |
+            projects/mualim.app/recitations/remotion/out/${{ matrix.job.key }}.mp4
+            projects/mualim.app/recitations/remotion/out/${{ matrix.job.key }}.meta.json
           retention-days: 1
           if-no-files-found: error
 
@@ -267,6 +273,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Advance cursors
         env:
           NEXT: ${{ needs.plan.outputs.next }}

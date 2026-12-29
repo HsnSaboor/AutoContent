@@ -179,8 +179,14 @@ jobs:
           EXPECTED_RECITER: ${{ fromJSON(needs.plan.outputs.job).reciterName }}
         run: |
           mkdir -p public
-          if [ -d "${{ github.workspace }}/assets/public/cache" ]; then mv "${{ github.workspace }}/assets/public/cache" public/; fi
-          if [ -d "${{ github.workspace }}/assets/cache" ]; then mv "${{ github.workspace }}/assets/cache" public/; fi
+          if [ -d "${{ github.workspace }}/assets/public/cache" ]; then
+            rm -rf public/cache
+            mv "${{ github.workspace }}/assets/public/cache" public/cache
+          elif [ -d "${{ github.workspace }}/assets/cache" ]; then
+            rm -rf public/cache
+            mv "${{ github.workspace }}/assets/cache" public/cache
+          fi
+          test -d public/cache
           props="$(find "${{ github.workspace }}/assets" -name 'clip.props.json' | head -1)"
           actual="$(jq -r .reciterName "$props")"
           if [ "$actual" != "$EXPECTED_RECITER" ]; then

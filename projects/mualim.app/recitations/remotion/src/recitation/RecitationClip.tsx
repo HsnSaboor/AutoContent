@@ -151,7 +151,9 @@ const VerseBody: React.FC<{
           ? Math.min(
               transPages - 1,
               Math.floor(
-                ((active / Math.max(1, verse.arabicWords.length)) * words.length) / perPage,
+                (verse.arabicWords.length > 1
+                  ? active / (verse.arabicWords.length - 1)
+                  : 1) * transPages,
               ),
             )
           : afterRecitation

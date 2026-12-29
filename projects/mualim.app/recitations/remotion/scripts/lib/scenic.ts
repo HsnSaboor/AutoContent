@@ -1133,6 +1133,8 @@ export async function buildScenicBackground(opts: {
     try {
       const saved = JSON.parse(readFileSync(metaPath, "utf8")) as {
         chooserVersion?: number;
+        from?: number;
+        to?: number;
         theme?: string;
         scrim?: number;
         clipsUsed?: string[];
@@ -1141,6 +1143,8 @@ export async function buildScenicBackground(opts: {
       const existingDur = probeVideoDuration(outPath);
       if (
         saved.chooserVersion === CHOOSER_VERSION &&
+        saved.from === opts.from &&
+        saved.to === opts.to &&
         existingDur &&
         existingDur >= opts.durationSec - 0.5
       ) {
@@ -1300,6 +1304,8 @@ export async function buildScenicBackground(opts: {
     `${JSON.stringify(
       {
         chooserVersion: CHOOSER_VERSION,
+        from: opts.from,
+        to: opts.to,
         theme: resolved.primaryTheme,
         scrim: maxScrim,
         clipsUsed,
