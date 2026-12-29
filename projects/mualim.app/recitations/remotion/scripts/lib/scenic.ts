@@ -23,7 +23,9 @@ import { gunzipSync } from "node:zlib";
 import { APP, CACHE, CATALOG, env } from "./quran";
 
 const SCENIC_DIR = join(CATALOG, "scenic");
-const RAW_CACHE_DIR = join(CACHE, "scenic/raw");
+// Keep raw downloaded scenic source files outside public/cache so Remotion's
+// webpack bundler and CI artifact uploads never hash or copy gigabytes of raw clips.
+const RAW_CACHE_DIR = join(tmpdir(), "mualim-scenic-raw");
 const HISTORY_PATH = join(APP, "recitations/state/scenic-history.json");
 
 const CHOOSER_VERSION = 3;
@@ -31,7 +33,7 @@ const DEFAULT_THEME = "cosmos-starry-night";
 const DEFAULT_SCRIM = 0.5;
 const FADE_SEC = 1.1;
 const MIN_SEG_SEC = 2.4;
-const MAX_UNIQUE_CLIPS = 320;
+const MAX_UNIQUE_CLIPS = 140;
 const STITCH_BATCH_SIZE = 16;
 const HISTORY_MAX_ENTRIES = 250;
 const DOWNLOAD_TIMEOUT_MS = 30_000;
@@ -1174,11 +1176,11 @@ export async function buildScenicBackground(opts: {
       const downloaded = await downloadRawClip(candidate);
       if (!downloaded) continue;
 
-      // Pick a natural segment duration around 7.2-9.4s, clamped to clip length
-      // and remaining chapter duration so chapter boundaries stay tightly synced to ayahs.
+      // Pick a natural segment duration (7.2-9.4s on 9:16 shorts; calmer 11-14s on 16:9 longs),
+      // clamped to clip length and remaining chapter duration so chapter boundaries stay synced.
       const remaining = neededChapterDur - covered;
       const jitter = hashUnit(`${opts.key}:dur`, candidate.id) * 2.2;
-      const naturalSeg = 7.2 + jitter;
+      const naturalSeg = opts.aspect === "16x9" ? 11.0 + jitter * 1.4 : 7.2 + jitter;
       const maxUsable = Math.max(MIN_SEG_SEC, downloaded.duration - 0.2);
       let segDuration: number;
 
