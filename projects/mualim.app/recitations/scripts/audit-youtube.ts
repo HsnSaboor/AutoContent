@@ -138,7 +138,8 @@ const listRaw = JSON.parse(
 const ytIds: string[] = [];
 for (const row of listRaw.data.Rows) {
   const item = Object.fromEntries(listRaw.data.Headers.map((h, i) => [h, row[i] ?? ""]));
-  if (item.PLATFORM === "youtube" && item.STATUS === "published" && item.ID) {
+  const plats = (item.PLATFORMS || item.PLATFORM || "").split(",").map((s) => s.trim());
+  if (plats.includes("youtube") && item.STATUS === "published" && item.ID) {
     ytIds.push(item.ID);
     if (ytIds.length >= limit) break;
   }
