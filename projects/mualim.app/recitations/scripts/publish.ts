@@ -227,6 +227,11 @@ for (const job of manifest.jobs) {
       console.warn(`skip ${job.key}/${platform}: ${Math.round(seconds)}s exceeds the platform limit`);
       continue;
     }
+    if (job.kind === "short" && platform === "youtube" && seconds > 59.5) {
+      console.warn(
+        `warn ${job.key}/youtube: ${seconds.toFixed(1)}s exceeds 59.5s YouTube Shorts Content ID safe ceiling`,
+      );
+    }
     expectedByPlatform[platform] = (expectedByPlatform[platform] ?? 0) + 1;
     const caption = job.captions[platform];
     let accountId: string | undefined;

@@ -136,7 +136,7 @@ jobs:
         run: |
           out=$(bun scripts/build-clip.ts --surah="$SURAH" --from="$FROM" --to="$TO" \
             --reciter="$RECITER" --translation="$TRANSLATION" --audio="$AUDIO_MODE" \
-            --background=scenic --aspect=9x16)
+            --background=scenic --aspect=9x16 --max-seconds=58.5)
           echo "$out"
           echo "props=$(jq -r .props <<< "$out")" >> "$GITHUB_OUTPUT"
       - name: Render ${{ matrix.job.key }}

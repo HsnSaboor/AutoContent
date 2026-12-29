@@ -48,6 +48,10 @@ const audioMode = args.audio === "audio" ? "audio" : "text";
 const variant = (args.variant ?? "bilingual") as "recitation" | "translation" | "bilingual" | "arabic";
 const background = args.background === "black" ? "black" : "scenic";
 const aspect: "9x16" | "16x9" = args.aspect === "16x9" ? "16x9" : "9x16";
+const maxSeconds = args["max-seconds"] ? Number(args["max-seconds"]) : 0;
+if (args["max-seconds"] && (!Number.isFinite(maxSeconds) || maxSeconds <= 0)) {
+  throw new Error(`invalid --max-seconds=${args["max-seconds"]}`);
+}
 
 const reciter = catalog("reciters").find((r) => r.cdnSlug === reciterSlug);
 const translation = catalog("translations").find((t) => t.slug === translationSlug);
@@ -222,14 +226,55 @@ const TAIL = 4;
 const TRANS_GAP = 6;
 const OUTRO = 12;
 const END_CARD = 120;
-let cursorFrames = INTRO;
-const ayahTimings: AyahTiming[] = [];
-for (const v of verses) {
+
+const verseBlockFrames = (v: Record<string, unknown>) => {
   const rec = Math.round(Number(v.recitationDurationSec ?? 0) * FPS);
   const trans = v.translationAudio
     ? TRANS_GAP + Math.round(Number(v.translationDurationSec ?? 0) * FPS)
     : 0;
-  const blockFrames = rec + trans + TAIL;
+  return rec + trans + TAIL;
+};
+const totalSecFor = (list: Array<Record<string, unknown>>) => {
+  let frames = INTRO;
+  for (const v of list) frames += verseBlockFrames(v);
+  return (frames + OUTRO + END_CARD) / FPS;
+};
+
+// Enforce YouTube Shorts <= 60s safe ceiling (--max-seconds=58.5) without ever
+// cutting a Quranic verse mid-ayah:
+// 1) Drop trailing whole ayahs until total duration fits under maxSeconds.
+// 2) If a single ayah with spoken translation audio still exceeds maxSeconds,
+//    keep the full Arabic recitation + synced on-screen translation text and
+//    drop only the spoken translation audio so the Short stays playable in all
+//    249 countries instead of hitting YouTube's >60s Shorts Content ID block.
+if (maxSeconds > 0 && verses.length > 0) {
+  const originalCount = verses.length;
+  while (verses.length > 1 && totalSecFor(verses) > maxSeconds) {
+    verses.pop();
+  }
+  if (verses.length < originalCount) {
+    console.warn(
+      `[cap] trimmed ${surah}:${from}-${to} to ${surah}:${from}-${String(verses[verses.length - 1]!.ayah)} (${totalSecFor(verses).toFixed(1)}s <= ${maxSeconds}s)`,
+    );
+  }
+  if (verses.length === 1 && totalSecFor(verses) > maxSeconds && verses[0]!.translationAudio) {
+    const before = totalSecFor(verses);
+    delete verses[0]!.translationAudio;
+    delete verses[0]!.translationDurationSec;
+    delete verses[0]!.translationTimings;
+    console.warn(
+      `[cap] single ayah ${surah}:${String(verses[0]!.ayah)} exceeded ${maxSeconds}s with translation audio (${before.toFixed(1)}s); switched to text-only translation (${totalSecFor(verses).toFixed(1)}s)`,
+    );
+  }
+}
+
+const actualFrom = verses.length > 0 ? Number(verses[0]!.ayah) : from;
+const actualTo = verses.length > 0 ? Number(verses[verses.length - 1]!.ayah) : to;
+
+let cursorFrames = INTRO;
+const ayahTimings: AyahTiming[] = [];
+for (const v of verses) {
+  const blockFrames = verseBlockFrames(v);
   ayahTimings.push({
     ayah: Number(v.ayah),
     startSec: cursorFrames / FPS,
@@ -246,8 +291,8 @@ if (background === "scenic") {
     scenic = await buildScenicBackground({
       key,
       surah,
-      from,
-      to,
+      from: actualFrom,
+      to: actualTo,
       aspect,
       durationSec: totalDurationSec,
       ayahTimings,
@@ -264,7 +309,7 @@ const languageRow = LANGUAGES_DATA.find((row) => row.label === language);
 const props = {
   variant,
   surahTitle: `Surah ${meta.transliteration}`,
-  reference: `${meta.transliteration} ${surah}:${from}${to !== from ? `-${to}` : ""}`,
+  reference: `${meta.transliteration} ${surah}:${actualFrom}${actualTo !== actualFrom ? `-${actualTo}` : ""}`,
   reciterName: String(reciter.name),
   reciterStyle: String(reciter.style ?? "Murattal"),
   reciterAvatarUrl: reciter.image ? `reciters/${String(reciter.image).split("/").pop()}` : "",
@@ -288,6 +333,8 @@ console.log(
     key,
     props: propsPath,
     verses: verses.length,
+    range: `${surah}:${actualFrom}${actualTo !== actualFrom ? `-${actualTo}` : ""}`,
+    durationSec: round(totalDurationSec),
     translationAudioVerses: verses.filter((v) => v.translationAudio).length,
     background: scenic ? "scenic" : "black",
     ...(scenic ? { scenicTheme: scenic.theme, bgVideo: scenic.relPath } : {}),
