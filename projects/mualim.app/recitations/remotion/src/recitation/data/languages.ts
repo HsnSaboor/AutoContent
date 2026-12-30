@@ -585,8 +585,8 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "manding",
     "label": "Manding",
-    "font": "Inter, \"Noto Sans\", system-ui, sans-serif",
-    "dir": "ltr",
+    "font": "\"Noto Sans NKo\", \"Inter\", \"Noto Sans\", sans-serif",
+    "dir": "rtl",
     "country": ""
   },
   {
