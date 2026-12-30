@@ -188,7 +188,7 @@ export const Header: React.FC<{
           alignItems: "center",
           gap: 14 * scale,
           minWidth: 0,
-          maxWidth: vertical ? 350 : 620,
+          maxWidth: vertical ? 410 : 640,
         }}
       >
         <div style={{ flexShrink: 0 }}>
@@ -237,7 +237,7 @@ export const Header: React.FC<{
           boxShadow: "0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.20)",
           backdropFilter: "blur(14px) saturate(150%)",
           minWidth: 0,
-          maxWidth: vertical ? 360 : 620,
+          maxWidth: vertical ? 410 : 640,
         }}
       >
         {countryCode ? (
