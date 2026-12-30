@@ -88,7 +88,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "ps",
     "label": "Pashto",
-    "font": "\"Mehr Nastaliq Web\", \"Gulzar\", \"Lateef\", serif",
+    "font": "Lateef, \"Noto Naskh Arabic\", serif",
     "dir": "rtl",
     "country": "AF"
   },
@@ -228,7 +228,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "seraiki",
     "label": "Seraiki",
-    "font": "\"Mehr Nastaliq Web\", \"Gulzar\", \"Lateef\", serif",
+    "font": "Lateef, \"Noto Naskh Arabic\", serif",
     "dir": "rtl",
     "country": "PK"
   },
@@ -607,7 +607,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
     "id": "n-ko",
     "label": "N-ko",
     "font": "\"Noto Sans NKo\", \"Inter\", \"Noto Sans\", sans-serif",
-    "dir": "ltr",
+    "dir": "rtl",
     "country": ""
   },
   {
@@ -662,7 +662,7 @@ export const LANGUAGES_DATA: LanguageRow[] = [
   {
     "id": "saraiki",
     "label": "Saraiki",
-    "font": "\"Mehr Nastaliq Web\", \"Gulzar\", \"Lateef\", serif",
+    "font": "Lateef, \"Noto Naskh Arabic\", serif",
     "dir": "rtl",
     "country": "PK"
   },

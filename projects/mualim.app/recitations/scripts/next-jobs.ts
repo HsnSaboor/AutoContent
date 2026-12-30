@@ -50,9 +50,15 @@ for (const r of allReciters) {
   if (reciters.length >= TOP_RECITER_POOL) break;
 }
 
-const translations = catalog("translations");
+const translations = catalog("translations").filter(
+  (t) => Boolean(t.slug) && Boolean(t.language),
+);
 const translationAudio = catalog("translationAudio");
-const audioTextIds = new Set(translationAudio.map((a) => Number(a.textResourceId)));
+const audioTextIds = new Set(
+  translationAudio
+    .filter((a) => typeof a.textResourceId === "number")
+    .map((a) => Number(a.textResourceId)),
+);
 const translationBySlug = new Map<string, CatalogItem>();
 for (const t of translations) {
   translationBySlug.set(String(t.slug), t);
@@ -265,7 +271,7 @@ function jobFor(
       ? "text"
       : args.audio === "audio"
         ? "audio"
-        : translation.hasAudio
+        : audioTextIds.has(Number(translation.id))
           ? "audio"
           : "text";
   const job: CaptionJob = {

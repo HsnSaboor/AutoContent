@@ -138,7 +138,7 @@
  * and the mushaf marks come out as boxes.
  */
 .mualim-quran,
-.mualim-quran * {
+.mualim-quran :not(.ayah-badge) {
   font-family: "Uthmani-Hafs", "Lateef", "Noto Naskh Arabic", "Traditional Arabic", serif !important;
   font-variant-ligatures: normal !important;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;

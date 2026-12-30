@@ -7,7 +7,7 @@
  */
 import { createHmac } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export const PROJECT = join(import.meta.dir, "../.."); // the Remotion project
@@ -42,14 +42,37 @@ export function signed(path: string): string {
   return `${CDN}/${path}?exp=${exp}&sig=${sig}`;
 }
 
-/** Download a CDN path (signed) or URL into dest; no-op when cached. */
+/** Download a CDN path (signed) or URL into dest with retries & atomic write; no-op when cached. */
 export async function download(pathOrUrl: string, dest: string): Promise<void> {
   if (existsSync(dest)) return;
-  const url = pathOrUrl.startsWith("http") ? pathOrUrl : signed(pathOrUrl);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${pathOrUrl} -> ${res.status}`);
-  mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+  const delays = [0, 600, 1800, 4000];
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < delays.length; attempt++) {
+    if (delays[attempt]! > 0) await new Promise((r) => setTimeout(r, delays[attempt]));
+    const url = pathOrUrl.startsWith("http") ? pathOrUrl : signed(pathOrUrl);
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (res.ok) {
+        mkdirSync(dirname(dest), { recursive: true });
+        const tmp = `${dest}.${process.pid}.${attempt}.tmp`;
+        try {
+          writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+          renameSync(tmp, dest);
+        } catch (err) {
+          try {
+            unlinkSync(tmp);
+          } catch {}
+          throw err;
+        }
+        return;
+      }
+      lastErr = new Error(`${pathOrUrl} -> ${res.status}`);
+      if (res.status === 404 || res.status === 403 || res.status === 401) break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(`${pathOrUrl}: ${String(lastErr)}`);
 }
 
 export function probe(file: string): number {

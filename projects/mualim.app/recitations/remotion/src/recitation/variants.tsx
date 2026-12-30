@@ -166,7 +166,7 @@ export const Header: React.FC<{
         width: "100%",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 12 * scale }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 * scale, flexShrink: 0 }}>
         <MualimMark size={52 * scale} />
         <span
           style={{
@@ -176,14 +176,25 @@ export const Header: React.FC<{
             letterSpacing: "-0.02em",
             color: CREAM,
             textShadow: TEXT_SHADOW_SUBTLE,
+            whiteSpace: "nowrap",
           }}
         >
           Mualim
         </span>
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 * scale }}>
-        <Avatar src={reciterAvatarUrl} name={reciterName} size={54 * scale} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14 * scale,
+          minWidth: 0,
+          maxWidth: vertical ? 350 : 620,
+        }}
+      >
+        <div style={{ flexShrink: 0 }}>
+          <Avatar src={reciterAvatarUrl} name={reciterName} size={54 * scale} />
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
           <span
             style={{
               fontFamily: font.sans,
@@ -191,6 +202,9 @@ export const Header: React.FC<{
               fontWeight: 700,
               color: CREAM,
               textShadow: TEXT_SHADOW_SUBTLE,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             {reciterName}
@@ -204,6 +218,7 @@ export const Header: React.FC<{
               textTransform: "uppercase",
               color: "rgba(248,244,236,0.86)",
               textShadow: TEXT_SHADOW_SUBTLE,
+              whiteSpace: "nowrap",
             }}
           >
             {reciterStyle}
@@ -221,9 +236,21 @@ export const Header: React.FC<{
           backgroundColor: "rgba(6,13,11,0.68)",
           boxShadow: "0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.20)",
           backdropFilter: "blur(14px) saturate(150%)",
+          minWidth: 0,
+          maxWidth: vertical ? 360 : 620,
         }}
       >
-        <span style={{ fontSize: 22 * scale }}>{countryCode ? flag(countryCode) : ""}</span>
+        {countryCode ? (
+          <span
+            style={{
+              fontSize: 22 * scale,
+              flexShrink: 0,
+              fontFamily: '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif',
+            }}
+          >
+            {flag(countryCode)}
+          </span>
+        ) : null}
         <span
           style={{
             fontFamily: font.sans,
@@ -231,6 +258,8 @@ export const Header: React.FC<{
             fontWeight: 700,
             color: CREAM,
             textShadow: TEXT_SHADOW_SUBTLE,
+            whiteSpace: "nowrap",
+            flexShrink: 0,
           }}
         >
           {lang.label}
@@ -243,6 +272,10 @@ export const Header: React.FC<{
               fontWeight: 600,
               color: "rgba(248,244,236,0.86)",
               textShadow: TEXT_SHADOW_SUBTLE,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minWidth: 0,
             }}
           >
             {translationName}
@@ -357,6 +390,7 @@ export const GlassAyah: React.FC<{
       {ayahNumber ? (
         // One marker, monochrome gold: a smoked-glass ring around the ayah number.
         <span
+          className="ayah-badge"
           style={{
             display: "inline-flex",
             alignItems: "center",

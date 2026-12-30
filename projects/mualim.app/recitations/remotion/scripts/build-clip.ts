@@ -199,11 +199,12 @@ for (let ayah = from; ayah <= to; ayah++) {
         break;
       }
     }
-    const cutEnd = nextKey
+    let cutEnd = nextKey
       ? spans[nextKey]!.first
       : ayah === meta.verses
         ? span.last + 120
         : transPack.totalMs;
+    if (cutEnd <= cutStart + 50) cutEnd = Math.max(span.last + 120, cutStart + 250);
     const dest = join(clipDir, `t${aaa(ayah)}.opus`);
     const duration = cut(transOpus, dest, cutStart / 1000, (cutEnd - cutStart) / 1000);
     verse.translationAudio = `cache/clips/${key}/t${aaa(ayah)}.opus`;
@@ -217,6 +218,10 @@ for (let ayah = from; ayah <= to; ayah++) {
     console.warn(`no translation audio for ${verseKey} (${translationSlug})`);
   }
   verses.push(verse);
+}
+
+if (verses.length === 0) {
+  throw new Error(`no recitation timings resolved for ${reciterSlug} ${surah}:${from}-${to}`);
 }
 
 // ---- Scenic background ----------------------------------------------------

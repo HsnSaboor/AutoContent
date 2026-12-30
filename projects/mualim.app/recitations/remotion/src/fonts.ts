@@ -14,7 +14,7 @@ const frauncesItalic = loadFraunces("italic", {
 });
 const inter = loadInter("normal", {
   weights: ["400", "500", "600", "700"],
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese"],
 });
 const jetBrainsMono = loadJetBrainsMono("normal", {
   weights: ["400", "500", "700"],

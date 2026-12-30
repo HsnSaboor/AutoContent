@@ -76,9 +76,58 @@ export const clipDuration = (props: ClipProps) => {
   return (starts[starts.length - 1] ?? INTRO) + verseBlock(last) + OUTRO + END_CARD;
 };
 
+const SPACE_LESS_LOCALES: Record<string, string> = {
+  zh: "zh",
+  japanese: "ja",
+  thai: "th",
+  khmer: "km",
+  burmese: "my",
+};
+
+const CJK_LANGS = new Set(["zh", "japanese", "ko"]);
+const TALL_INDIC_SEA_LANGS = new Set([
+  "bn",
+  "assamese",
+  "hi",
+  "mr",
+  "nepali",
+  "ta",
+  "telugu",
+  "gujarati",
+  "gurmukhi",
+  "kannada",
+  "malayalam",
+  "sinhala",
+  "thai",
+  "khmer",
+  "burmese",
+]);
+
+/** Split translation text into display/highlight tokens, handling space-less scripts via Intl.Segmenter. */
+const segmentTranslation = (text: string, languageId: string): string[] => {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const locale = SPACE_LESS_LOCALES[languageId];
+  if (!locale) return trimmed.split(/\s+/).filter(Boolean);
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    const seg = new Intl.Segmenter(locale, { granularity: "word" });
+    const tokens: string[] = [];
+    for (const part of seg.segment(trimmed)) {
+      const piece = part.segment.trim();
+      if (!piece) continue;
+      if (!part.isWordLike && tokens.length > 0) {
+        tokens[tokens.length - 1] += piece;
+      } else {
+        tokens.push(piece);
+      }
+    }
+    if (tokens.length > 0) return tokens;
+  }
+  return trimmed.match(/.{1,3}/gu) ?? [trimmed];
+};
+
 /** Spread narration word timings over the displayed translation words. */
-const glossWindows = (text: string, timings: WordTimingProp[]) => {
-  const words = text.split(/\s+/).filter(Boolean);
+const glossWindows = (words: string[], timings: WordTimingProp[]) => {
   if (!timings.length || !words.length) return [];
   return words.map((_, i) => {
     const a = timings[Math.floor((i * timings.length) / words.length)];
@@ -96,12 +145,29 @@ const VerseBody: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lang = languageById(languageId);
+  const spaceLess = Boolean(SPACE_LESS_LOCALES[lang.id]);
+  const isInter = lang.font.startsWith("Inter");
+  const isNastaliq = lang.font.includes("Nastaliq");
+  const transLineHeight = isNastaliq
+    ? 2.05
+    : lang.dir === "rtl" || TALL_INDIC_SEA_LANGS.has(lang.id)
+      ? 1.75
+      : 1.55;
+  const charWidthFactor = CJK_LANGS.has(lang.id)
+    ? 0.95
+    : TALL_INDIC_SEA_LANGS.has(lang.id)
+      ? 0.62
+      : 0.5;
   const rec = recFrames(verse);
   const audio = verse.translationAudio ? transFrames(verse) : 0;
   const transFrom = rec + TRANS_GAP;
   const inTranslation = audio > 0 && frame >= transFrom;
   const active = inTranslation ? -1 : activeWord(verse.words, frame, fps, 0);
-  const windows = glossWindows(verse.translationText, verse.translationTimings ?? []);
+  const words = React.useMemo(
+    () => segmentTranslation(verse.translationText, lang.id),
+    [verse.translationText, lang.id],
+  );
+  const windows = glossWindows(words, verse.translationTimings ?? []);
   const elapsed = (frame - transFrom) / fps;
   const activeGloss = inTranslation
     ? windows.reduce((best, w, i) => (elapsed >= w.start ? i : best), -1)
@@ -116,10 +182,10 @@ const VerseBody: React.FC<{
   const verseOpacity = enter * exit;
   const verseY = interpolate(enter, [0, 1], [16, 0]) + interpolate(exit, [0, 1], [-10, 0]);
   const verseScale = interpolate(enter, [0, 1], [0.985, 1]);
-  const words = verse.translationText.split(/\s+/).filter(Boolean);
 
   // One line at a time: 5 words on 9:16, 10 on 16:9, for Arabic and translation.
   const perPage = vertical ? 5 : 10;
+  const transPerPage = spaceLess ? (vertical ? 6 : 12) : perPage;
   const arabicPages = Math.max(1, Math.ceil(verse.arabicWords.length / perPage));
   const lastWordEndMs = verse.words[verse.words.length - 1]?.end ?? 0;
   const afterRecitation =
@@ -134,7 +200,7 @@ const VerseBody: React.FC<{
   const pageArabic = verse.arabicWords.slice(arabicFrom, arabicFrom + perPage);
   const activeLocal = active >= 0 ? active - arabicFrom : -1;
 
-  const transPages = Math.max(1, Math.ceil(words.length / perPage));
+  const transPages = Math.max(1, Math.ceil(words.length / transPerPage));
   const lastTransEndSec = verse.translationTimings?.[verse.translationTimings.length - 1]?.end ?? 0;
   const afterTranslation =
     inTranslation &&
@@ -142,7 +208,7 @@ const VerseBody: React.FC<{
     (frame - transFrom) / fps > lastTransEndSec;
   const transPage =
     inTranslation && activeGloss >= 0
-      ? Math.min(transPages - 1, Math.floor(activeGloss / perPage))
+      ? Math.min(transPages - 1, Math.floor(activeGloss / transPerPage))
       : inTranslation
         ? afterTranslation
           ? transPages - 1
@@ -159,8 +225,8 @@ const VerseBody: React.FC<{
           : afterRecitation
             ? transPages - 1
             : 0;
-  const transFromIdx = transPage * perPage;
-  const pageWords = words.slice(transFromIdx, transFromIdx + perPage);
+  const transFromIdx = transPage * transPerPage;
+  const pageWords = words.slice(transFromIdx, transFromIdx + transPerPage);
 
   // Fit the page inside the space between the header and the elevated footer/engagement area.
   const { width, height } = useVideoConfig();
@@ -169,19 +235,21 @@ const VerseBody: React.FC<{
   const baseArabic = TYPE(vertical).ayah;
   const baseTrans = TYPE(vertical).trans * (lang.dir === "rtl" ? 1.18 : 1);
   const arabicChars = pageArabic.join(" ").length;
-  const transChars = visible ? pageWords.join(" ").length : 0;
+  const transChars = visible ? pageWords.join(spaceLess ? "" : " ").length : 0;
   const scale = React.useMemo(() => {
     for (let s = 1; s >= 0.3; s -= 0.02) {
       const af = baseArabic * s;
       const tf = baseTrans * s;
       const arabicLines = Math.max(1, Math.ceil((arabicChars * 0.52 * af) / availW));
-      const transLines = transChars ? Math.max(1, Math.ceil((transChars * 0.5 * tf) / availW)) : 0;
+      const transLines = transChars
+        ? Math.max(1, Math.ceil((transChars * charWidthFactor * tf) / availW))
+        : 0;
       const needed =
-        arabicLines * af * 1.62 + (transChars ? 44 * s + transLines * tf * 1.55 : 0);
+        arabicLines * af * 1.62 + (transChars ? 44 * s + transLines * tf * transLineHeight : 0);
       if (needed <= availH * 0.94) return s;
     }
     return 0.3;
-  }, [availW, availH, baseArabic, baseTrans, arabicChars, transChars]);
+  }, [availW, availH, baseArabic, baseTrans, arabicChars, transChars, charWidthFactor, transLineHeight]);
 
   return (
     <div
@@ -222,13 +290,14 @@ const VerseBody: React.FC<{
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "center",
-              gap: "0.26em",
+              gap: spaceLess ? 0 : "0.26em",
               maxWidth: vertical ? 900 : 1480,
               fontFamily: lang.font,
               fontSize: baseTrans * scale,
-              fontWeight: 600,
-              lineHeight: 1.55,
-              letterSpacing: lang.font.startsWith("Inter") ? "-0.005em" : 0,
+              fontWeight: isInter ? 600 : 400,
+              fontSynthesis: isInter ? undefined : "none",
+              lineHeight: transLineHeight,
+              letterSpacing: isInter ? "-0.005em" : 0,
               color: "rgba(255, 252, 245, 0.96)",
               textAlign: "center",
               direction: lang.dir,
@@ -241,6 +310,8 @@ const VerseBody: React.FC<{
                 style={{
                   // Color only: a weight change reflows the line and flickers.
                   color: i + transFromIdx === activeGloss ? "#ffd57a" : undefined,
+                  maxWidth: "100%",
+                  overflowWrap: "anywhere",
                 }}
               >
                 {w}
@@ -338,7 +409,9 @@ export const RecitationClip: React.FC<ClipProps> = (props) => {
               fontFamily: font.sans,
               fontSize: TYPE(vertical).footer,
               fontWeight: 700,
-              letterSpacing: "0.24em",
+              letterSpacing: vertical ? "0.16em" : "0.22em",
+              whiteSpace: "nowrap",
+              maxWidth: "100%",
               textTransform: "uppercase",
               color: "#f8f4ec",
               textShadow: TEXT_SHADOW_SUBTLE,
