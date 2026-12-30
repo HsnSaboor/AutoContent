@@ -228,7 +228,7 @@ const VerseBody: React.FC<{
               fontSize: baseTrans * scale,
               fontWeight: 600,
               lineHeight: 1.55,
-              letterSpacing: "-0.005em",
+              letterSpacing: lang.font.startsWith("Inter") ? "-0.005em" : 0,
               color: "rgba(255, 252, 245, 0.96)",
               textAlign: "center",
               direction: lang.dir,

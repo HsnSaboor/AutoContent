@@ -116,13 +116,16 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bunx remotion browser ensure
-      - name: Ensure ffmpeg & tesseract
+      - name: Ensure ffmpeg, tesseract & Noto fonts
         run: |
           pkgs=()
           command -v ffprobe >/dev/null || pkgs+=(ffmpeg)
           command -v tesseract >/dev/null || pkgs+=(tesseract-ocr)
+          fc-list : family 2>/dev/null | grep -qi "Noto Sans Bengali" || pkgs+=(fonts-noto-core)
+          fc-list : family 2>/dev/null | grep -qi "Noto Sans CJK" || pkgs+=(fonts-noto-cjk)
           if [ ${#pkgs[@]} -gt 0 ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq "${pkgs[@]}"
+            fc-cache -f
           fi
       - name: Build ${{ matrix.job.key }}
         id: clip
